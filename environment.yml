@@ -9,6 +9,7 @@ dependencies:
   - scipy
   - pandas
   - pillow
+  - huggingface_hub
   - plyfile
   - trimesh
   - matplotlib-base
