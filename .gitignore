@@ -24,3 +24,5 @@ __pycache__/
 *.schem
 *.schematic
 *.mca
+node_modules/
+/third_party/objtoschematic/

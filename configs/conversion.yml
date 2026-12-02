@@ -1,0 +1,24 @@
+upstream:
+  repository: https://github.com/LucasDower/ObjToSchematic.git
+  revision: b611b52c7a87cad99127908598bab019fe9e7c3f
+  directory: third_party/objtoschematic
+  node_major: 22
+
+resolutions: [32, 64, 128]
+default_resolution: 64
+voxeliser: bvh-ray
+block_palette: ["minecraft:smooth_stone"]
+rotation_degrees: [0, 0, 0]
+scene: detroit-observatory
+
+scenes:
+  detroit-observatory:
+    source_up_axis: "+Y"
+    # Source-space boxes in x, y, z. One covers the dome and the other the annex.
+    crop_boxes:
+      - [[-0.45, -2.10, -4.20], [5.75, 3.60, 0.45]]
+      - [[-5.45, -2.10, -7.70], [5.75, 3.60, -4.20]]
+  haines-shoe-house:
+    source_up_axis: "+Y"
+  gyeongju-tower:
+    source_up_axis: "+Y"

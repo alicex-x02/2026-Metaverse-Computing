@@ -4,6 +4,7 @@ channels:
   - nodefaults
 dependencies:
   - python=3.11
+  - nodejs=22
   - pip
   - numpy>=2,<3
   - scipy
@@ -12,6 +13,7 @@ dependencies:
   - huggingface_hub
   - plyfile
   - trimesh
+  - shapely
   - matplotlib-base
   - python-dotenv
   - pydantic
