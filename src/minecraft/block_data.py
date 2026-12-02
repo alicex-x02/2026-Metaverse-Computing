@@ -124,3 +124,31 @@ def read_schematic(path: Path) -> BlockData:
         raise ValueError("Invalid schematic offset")
     return BlockData(np.column_stack((x, y, z)).astype(np.int32), indices[flat].astype(np.int32),
                      palette, (width, height, depth), offset)
+
+
+def write_schematic(data: BlockData, path: Path, data_version: int = 3105) -> None:
+    """Write Sponge v2 while preserving the declared dimensions and local origin."""
+    air = "minecraft:air"
+    states = (air, *(state for state in data.palette if state != air))
+    palette = {name: index for index, name in enumerate(states)}
+    volume = np.zeros(data.dimensions[::-1], dtype=np.int32).transpose(2, 1, 0)
+    volume[tuple(data.coordinates.T)] = [palette[data.palette[i]] for i in data.palette_indices]
+    flat = volume.transpose(1, 2, 0).ravel()  # x fastest, then z, then y
+    if len(palette) <= 128:
+        encoding = flat.astype(np.uint8)
+    else:
+        encoding = bytearray()
+        for value in flat.tolist():
+            while value >= 128:
+                encoding.append((value & 127) | 128)
+                value >>= 7
+            encoding.append(value)
+        encoding = np.frombuffer(encoding, dtype=np.uint8)
+    width, height, depth = data.dimensions
+    nbtlib.File({
+        "Version": nbtlib.Int(2), "DataVersion": nbtlib.Int(data_version),
+        "Width": nbtlib.Short(width), "Height": nbtlib.Short(height), "Length": nbtlib.Short(depth),
+        "Offset": nbtlib.IntArray(data.offset), "PaletteMax": nbtlib.Int(len(palette)),
+        "Palette": nbtlib.Compound({name: nbtlib.Int(index) for name, index in palette.items()}),
+        "BlockData": nbtlib.ByteArray(encoding.view(np.int8)),
+    }, root_name="Schematic").save(path, gzipped=True)

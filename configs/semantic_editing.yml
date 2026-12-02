@@ -1,0 +1,39 @@
+scene: detroit-observatory
+source_dir: outputs/mesh_conversion/detroit-observatory
+image_dir: data/images/funes/detroit-observatory/images
+reference_selection: outputs/dataset_preview/detroit-observatory
+cached_perception: outputs/semantic_perception/detroit-observatory.json
+output_dir: outputs/agent_editing/detroit-observatory
+model_agent: structure_analysis
+api_budget_usd: 1.0
+max_tool_calls: 24
+max_iterations: 3
+max_changes_per_action: 4096
+max_total_changes: 5434
+editable_geometry_regions: []
+reachability_targets: []
+features:
+  semantic_perception: true
+  original_image_input: true
+  geometry_input: true
+  semantic_region_grounding: true
+  geometry_preservation_constraint: true
+  interior_generation: false
+  visual_feedback: true
+  functional_validation: true
+  iterative_refinement: true
+palette:
+  minecraft:smooth_stone: {rgb: [162, 165, 169], semantic: neutral stone}
+  minecraft:polished_andesite: {rgb: [153, 155, 157], semantic: gray detail}
+  minecraft:iron_block: {rgb: [202, 207, 212], semantic: metal cladding}
+  minecraft:light_gray_concrete: {rgb: [133, 138, 143], semantic: gray roof}
+  minecraft:white_concrete: {rgb: [220, 221, 211], semantic: pale wall}
+  minecraft:stone_bricks: {rgb: [116, 115, 115], semantic: foundation masonry}
+  minecraft:bricks: {rgb: [151, 96, 78], semantic: brickwork}
+  minecraft:glass: {rgb: [181, 211, 221], semantic: glazing}
+  minecraft:oak_planks: {rgb: [165, 132, 87], semantic: timber floor}
+  minecraft:oak_log: {rgb: [114, 87, 50], semantic: timber frame, states: {axis: [x, y, z]}}
+  minecraft:oak_stairs:
+    rgb: [165, 132, 87]
+    semantic: stairs
+    states: {facing: [north, south, east, west], half: [top, bottom], shape: [straight, inner_left, inner_right, outer_left, outer_right], waterlogged: ['true', 'false']}

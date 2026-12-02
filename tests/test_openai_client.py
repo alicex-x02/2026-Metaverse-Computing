@@ -8,10 +8,12 @@ from pydantic import BaseModel
 
 from src.agents.openai_client import (
     PROJECT_ROOT,
+    GenerationBudget,
     ModelUnavailableError,
     OpenAIClient,
     load_settings,
 )
+from src.agents.semantic_perception import analyze_photo
 
 
 class Building(BaseModel):
@@ -150,3 +152,76 @@ def test_model_access_only_requests_metadata(project):
         settings.models.light: "unavailable",
     }
     assert sum(record["request_count"] for record in read_log(log)) == 3
+
+
+@pytest.mark.parametrize("input_tokens, allowed", [(2552, True), (9000, False)])
+def test_semantic_perception_budget_gates_generation(project, input_tokens, allowed):
+    observed = []
+    observation = {
+        "summary": "A dome above a rectangular structure.",
+        "parts": [{"name": "dome", "shape": "rounded", "apparent_material": "unknown",
+                   "visual_evidence": "A curved silhouette", "confidence": "high"}],
+        "background": [], "uncertainties": ["Interior hidden"],
+    }
+
+    def handler(request):
+        body = json.loads(request.content)
+        assert body["input"][0]["content"][1] == {
+            "type": "input_image", "image_url": "data:image/jpeg;base64,anBlZw==", "detail": "high",
+        }
+        assert body["text"]["format"]["strict"] is True
+        assert body["text"]["format"]["schema"]["additionalProperties"] is False
+        observed.append(request.url.path)
+        if request.url.path.endswith("input_tokens"):
+            return httpx2.Response(200, json={"object": "response.input_tokens", "input_tokens": input_tokens})
+        assert body["max_output_tokens"] == 1600
+        assert body["store"] is False
+        return httpx2.Response(200, json={
+            "id": "resp_test", "object": "response", "model": body["model"],
+            "status": "completed", "service_tier": "default", "created_at": 0,
+            "output": [{"id": "msg_test", "type": "message", "role": "assistant", "status": "completed",
+                        "content": [{"type": "output_text", "annotations": [], "text": json.dumps(observation)}]}],
+            "usage": {"input_tokens": input_tokens, "output_tokens": 120, "total_tokens": input_tokens + 120,
+                      "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0},
+                      "output_tokens_details": {"reasoning_tokens": 12}},
+        })
+
+    log = project / "usage.jsonl"
+    with sdk_client(handler) as sdk:
+        client = OpenAIClient(load_settings(project), log, client=sdk)
+        if allowed:
+            assert analyze_photo(client, b"jpeg").model_dump() == observation
+        else:
+            with pytest.raises(ValueError, match="exceed the generation budget"):
+                analyze_photo(client, b"jpeg")
+    assert observed == ["/v1/responses/input_tokens"] + (["/v1/responses"] if allowed else [])
+    preflight, *generations = read_log(log)
+    assert preflight["input_tokens"] == input_tokens
+    assert preflight["status"] == ("allowed" if allowed else "budget_exceeded")
+    if allowed:
+        assert generations[0]["estimated_cost_usd"] == pytest.approx(input_tokens * 2e-6 + 120 * 10e-6)
+
+
+def test_native_function_call_is_counted_and_decoded(project):
+    spec = {"type": "function", "name": "list_regions", "parameters": {"type": "object", "properties": {}},
+            "strict": False}
+
+    def handler(request):
+        body = json.loads(request.content)
+        assert body["tools"] == [spec]
+        if request.url.path.endswith("input_tokens"):
+            return httpx2.Response(200, json={"object": "response.input_tokens", "input_tokens": 40})
+        assert body["store"] is False
+        return httpx2.Response(200, json={
+            "id": "resp_function", "object": "response", "model": body["model"],
+            "status": "completed", "output": [{"type": "function_call", "id": "fc_test", "call_id": "call_test",
+                                              "name": "list_regions", "arguments": "{}"}],
+        })
+
+    log = project / "usage.jsonl"
+    with sdk_client(handler) as sdk:
+        client = OpenAIClient(load_settings(project), log, client=sdk)
+        assert client.tool_turn("structure_analysis", "Inspect regions.", [spec], GenerationBudget(4096, 0.1)) == [
+            {"name": "list_regions", "arguments": {}},
+        ]
+    assert [entry["endpoint"] for entry in read_log(log)] == ["responses.input_tokens.count", "responses"]

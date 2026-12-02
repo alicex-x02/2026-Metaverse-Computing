@@ -50,6 +50,21 @@ Agent 코드는 `src.agents.openai_client`의 `OpenAIClient(load_settings())`를
 
 `logs/openai_usage.jsonl`에는 호출별 모델, 상태, 경과 시간, 입력·출력 토큰, Standard 요금 기준 예상 USD 비용을 기록합니다. 요금표는 `configs/openai.yml`에서 관리합니다. 사용량이 반환되지 않았거나 적용할 요금을 알 수 없는 경우 비용은 `null`입니다. 로그 필드는 API 키, 프롬프트, 이미지, 응답 본문을 포함하지 않습니다. [OpenAI API 요금](https://developers.openai.com/api/docs/pricing)
 
+### Phase 02 — Semantic Perception
+
+후보 영역, Mock World 재질 편집과 전후 비교의 전체 실행은 [Semantic Editing](docs/SEMANTIC_EDITING.md)을 참고하세요.
+
+사진 한 장에서 건축 요소별 형상, 겉보기 재질, 관찰 근거를 구조화하고 배경과 불확실성을 별도 필드에 저장합니다. Detroit Observatory 테스트에는 FUNES `pinhole_1600` ZIP에서 추출한 원본 JPEG 바이트를 사용했습니다. 저장 결과의 `sha256`으로 입력을 대조할 수 있습니다.
+
+```bash
+photo=data/images/funes/detroit-observatory/images/DJI_0679_48.jpg
+result=outputs/semantic_perception/detroit-observatory.json
+python -m src.agents.semantic_perception "$photo" --output "$result"
+python -m src.agents.semantic_perception "$photo" --output "$result" --verify
+```
+
+기본 명령은 비용 계획만 출력합니다. `--verify`는 저장된 관찰 결과를 원본 사진과 오프라인으로 대조합니다. 승인된 실제 요청에는 `--live`를 지정합니다. 이 모드는 입력 토큰을 먼저 확인하고, 입력 8,192토큰·출력 1,600토큰·예산 $1 이내일 때 생성 요청을 한 번 보냅니다. 저장 결과와 사용량 로그는 로컬에 보관됩니다.
+
 ## 작업 경로
 
 | 경로 | 용도 |
