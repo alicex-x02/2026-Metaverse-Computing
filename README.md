@@ -1,1 +1,69 @@
-readme
+# Reality2Craft
+
+메타버스컴퓨팅 기말 프로젝트입니다. 공개 멀티뷰 사진을 입력으로 받아 3D Gaussian Splatting(3DGS)으로 건축물을 복원하고, 추출한 기하·시각 정보를 바탕으로 외관과 내부를 Minecraft에 재현하는 것을 목표로 합니다. 3DGS 복원은 별도 GPU 환경에서 수행하고, 로컬 WSL에서는 CPU 기반 데이터 처리와 OpenAI API 연동을 개발합니다.
+
+현재는 Python 개발 환경과 오프라인 검증을 제공합니다.
+
+## WSL 환경 설치 및 검증
+
+Ubuntu 터미널을 열고 프로젝트 루트에서 실행합니다.
+
+```bash
+cd /mnt/c/Users/user/Desktop/metaverse
+bash setup.sh
+bash check_env.sh
+```
+
+`setup.sh`는 기존 Linux Conda를 찾아 재사용합니다. 없으면 공식 Miniforge 설치 파일과 SHA-256을 내려받아 검증한 뒤 `~/miniforge3`에 설치합니다. `environment.yml`을 사용해 Python 3.11 환경 `reality2craft`를 생성하거나 갱신합니다. 갱신 시 기존 환경을 삭제하거나 추가 패키지를 정리하지 않습니다. `CONDA_EXE`에 사용자 지정 Linux Conda 실행 파일을 지정할 수 있습니다. 패키지는 conda-forge를 우선 사용합니다. GDPC, MCSchematic 및 conda-forge에 아직 없는 OpenAI SDK 릴리스는 Conda 환경 안에서 pip로 설치합니다.
+
+`check_env.sh`는 Python 버전, 의존성 충돌, 필수 패키지 import, PLY 입출력, 좌표 변환, 메모리상의 블록 배치와 `.schem` 입출력을 검사합니다. 샘플 파일을 `outputs/schematics/smoke_test.schem`에 저장합니다. 검사에는 게임, GPU, API 호출이 필요 없습니다.
+
+직접 Python 명령을 실행하려면 다음과 같이 활성화합니다. 기존 Conda를 재사용한 경우에는 해당 설치 경로의 `conda.sh`를 사용합니다.
+
+```bash
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate reality2craft
+python -m pytest -q
+ruff check src tests
+```
+
+## OpenAI API 연동
+
+`.env.example`을 프로젝트 루트의 `.env`로 복사한 뒤 편집기에서 `OPENAI_API_KEY` 값을 입력하거나 WSL 환경변수로 설정합니다. 실제 `.env`는 Git에서 제외됩니다. `bash check_env.sh --require-key`는 키의 설정 여부만 검사합니다.
+
+[OpenAI 설정](configs/openai.yml)의 기본 모델은 `gpt-6.2-sol`, 기본 reasoning effort는 `medium`입니다. `fallback`은 `gpt-6.2-astra`, `light`는 `gpt-6-luna`입니다. 환경변수와 `.env`에서 프로필별 모델과 기본 effort를 바꿀 수 있습니다. 값은 비어 있지 않은 WSL 환경변수, `.env`, YAML 기본값 순으로 적용됩니다. Agent의 `model`과 `reasoning_effort`는 각각 선택적으로 재정의할 수 있습니다. `model`에는 프로필 이름(`default`, `fallback`, `light`) 또는 정확한 모델 ID를 지정합니다. 어떤 모델을 호출할지는 설정에서 명시적으로 선택하며, 접근 실패 시 해당 모델의 오류를 반환합니다.
+
+```yaml
+# configs/openai.yml의 agents 아래 예시
+validation:
+  model: light
+  reasoning_effort: low
+```
+
+계정의 API 키를 설정한 뒤 Conda 환경에서 아래 명령으로 모델 접근을 확인합니다. 구성된 각 모델 ID에 Models API의 메타데이터 조회를 한 번씩 요청합니다. 실제 Responses 생성 권한과 할당량 검증에는 별도 승인 후 생성 호출이 필요합니다. [Models API](https://developers.openai.com/api/reference/resources/models/methods/retrieve)
+
+```bash
+python -m src.agents.openai_client check-models
+```
+
+Agent 코드는 `src.agents.openai_client`의 `OpenAIClient(load_settings())`를 사용합니다. `generate(agent, prompt)`는 텍스트, `image_urls=(...)`는 이미지 URL 또는 Base64 데이터 URL, `schema=SomePydanticModel`은 Structured Outputs를 지정합니다. `generate`를 실제 클라이언트로 실행하면 과금될 수 있습니다. SDK 재시도는 비활성화되어 있으며, `check_env.sh`의 연동 테스트는 모의 HTTP 응답을 사용합니다. [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) · [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses)
+
+`logs/openai_usage.jsonl`에는 호출별 모델, 상태, 경과 시간, 입력·출력 토큰, Standard 요금 기준 예상 USD 비용을 기록합니다. 요금표는 `configs/openai.yml`에서 관리합니다. 사용량이 반환되지 않았거나 적용할 요금을 알 수 없는 경우 비용은 `null`입니다. 로그 필드는 API 키, 프롬프트, 이미지, 응답 본문을 포함하지 않습니다. [OpenAI API 요금](https://developers.openai.com/api/docs/pricing)
+
+## 작업 경로
+
+| 경로 | 용도 |
+| --- | --- |
+| `configs/` | 파이프라인 구성 |
+| `data/images/`, `data/gaussian/`, `data/minecraft/` | 멀티뷰 사진, 별도 GPU 환경의 복원 결과, Minecraft 개발 데이터 |
+| `src/reconstruction/`, `src/geometry/` | 복원 산출물 처리와 기하 정보 추출 |
+| `src/agents/`, `src/codegen/`, `src/validation/` | 구조 분석, 건축 계획 생성, 결과 검증 |
+| `src/minecraft/` | 오프라인 Mock World와 향후 GDPC 어댑터 |
+| `scripts/`, `tests/` | 환경 설정 보조 코드와 오프라인 테스트 |
+| `outputs/`, `logs/` | 렌더, schematic, 생성 코드, 로컬 실행 로그 |
+
+## Minecraft 연동과 생성 결과 검증
+
+Windows 설치와 WSL 연결 절차는 [Minecraft 설정 문서](docs/MINECRAFT_SETUP.md)를 참고하세요.
+
+향후 모델 출력은 블록 ID와 정수 좌표를 담은 구조화된 건축 계획으로 받습니다. 실행 전에 블록 허용 목록, 좌표 범위, 배치 수 한도를 검증하고 같은 계획을 Mock World에서 먼저 적용합니다. 실제 월드 쓰기는 제한된 건축 API를 통해 수행합니다. 임의 Python 실행은 현재 흐름에 포함하지 않으며, 향후 실행 기능이 필요하면 파일과 네트워크 접근을 제한하고 시간·메모리 한도를 적용하는 격리 환경에서 별도로 다룹니다.

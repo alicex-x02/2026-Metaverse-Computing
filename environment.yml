@@ -1,0 +1,34 @@
+name: reality2craft
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=2,<3
+  - scipy
+  - pandas
+  - pillow
+  - plyfile
+  - trimesh
+  - matplotlib-base
+  - python-dotenv
+  - pydantic
+  - requests
+  - jiter
+  - fastapi
+  - uvicorn
+  - pytest
+  - ruff
+  - python-ruff
+  - pyyaml
+  - deprecated
+  - more-itertools
+  - pyglm>=2.8
+  - scikit-image>=0.19
+  - types-requests
+  - typing-extensions
+  - pip:
+      - openai==3.62.2
+      - gdpc==8.1.0
+      - mcschematic==11.4.4
