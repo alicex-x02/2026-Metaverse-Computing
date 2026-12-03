@@ -1,0 +1,4 @@
+method: llm
+mode: mock
+model: gpt_c
+semantic_agent: configs/agents/semantic_agent.yml

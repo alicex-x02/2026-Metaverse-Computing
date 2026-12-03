@@ -1,3 +1,4 @@
 method: llm
 mode: live
-model: gpt_a
+model: gpt_c
+semantic_agent: configs/agents/semantic_agent.yml

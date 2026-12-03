@@ -135,16 +135,20 @@ def live_summary(client: OpenAIClient, agent: str, photos: list[dict], budget: f
     result = client.generate(agent, prompt, image_urls=images, image_detail=detail, schema=SemanticSummary,
                              budget=GenerationBudget(24_576, budget), max_output_tokens=5_000)
     assert isinstance(result, SemanticSummary)
-    evidence = [result.building_type, result.building_function, result.architectural_style, result.overall_shape,
-                *result.material_palette, *result.color_palette, *result.spatial_relationships,
-                *(component.evidence for component in result.semantic_components)]
-    if (not set(result.supporting_image_ids) <= set(ids)
-            or any(not set(item.image_ids) <= set(ids) or (item.status == "observed" and not item.image_ids)
-                   for item in evidence)):
-        raise ValueError("Model observations cite invalid image IDs.")
+    validate_observation_evidence(result, set(ids))
     cache_dir.mkdir(parents=True, exist_ok=True)
     cached.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8")
     return result, "live_multiview"
+
+
+def validate_observation_evidence(result: SemanticSummary, ids: set[str]) -> None:
+    evidence = [result.building_type, result.building_function, result.architectural_style, result.overall_shape,
+                *result.material_palette, *result.color_palette, *result.spatial_relationships,
+                *(component.evidence for component in result.semantic_components)]
+    if (not set(result.supporting_image_ids) <= ids
+            or any(not set(item.image_ids) <= ids or (item.status == "observed" and not item.image_ids)
+                   for item in evidence)):
+        raise ValueError("Model observations cite invalid image IDs.")
 
 
 class MockPlanner:

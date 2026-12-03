@@ -1,5 +1,7 @@
 # Reality2Craft
 
+Method 02는 참조 이미지와 초기 블록을 관찰하고, 검증된 영역에서 재질·기능 블록·내부 공간을 편집합니다. [Semantic and Functional Agent](docs/LLM_AGENT_METHOD.md) · [Seem Kirke 및 합성 건물 검증](docs/LLM_AGENT_TEST_REPORT.md)
+
 실험 실행기는 같은 초기 BlockData를 공유하는 Baseline과 기존 Agent의 오프라인 Adapter를 제공합니다. WSL의 `reality2craft` 환경에서 `python -m scripts.run_experiment --scene demo-building --method baseline --resolution 64 --backend cpu`로 실행합니다. [실험 프레임워크](docs/EXPERIMENT_FRAMEWORK.md) · [비교 프로토콜](docs/EXPERIMENT_PROTOCOL.md)
 
 GPU 서버의 복원 결과를 로컬 Minecraft 블록으로 변환하려면 [Gaussian PLY 연동](docs/GAUSSIAN_INTEGRATION.md)과 [GPU 결과 전송](docs/GPU_LOCAL_TRANSFER.md)을 참고하세요.

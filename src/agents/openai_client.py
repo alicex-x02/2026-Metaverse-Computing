@@ -12,6 +12,7 @@ from typing import Literal, TypeVar
 import yaml
 from dotenv import dotenv_values
 from openai import APIError, APIStatusError, OpenAI
+from openai.lib._pydantic import to_strict_json_schema
 from openai.types.responses import Response, ResponseInputContent, ResponseUsage
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
 
@@ -142,6 +143,9 @@ class OpenAIClient:
             "elapsed_seconds": round(perf_counter() - started, 6),
             "input_tokens": usage.input_tokens if usage else None,
             "output_tokens": usage.output_tokens if usage else None,
+            "cached_input_tokens": usage.input_tokens_details.cached_tokens if usage else None,
+            "reasoning_tokens": usage.output_tokens_details.reasoning_tokens if usage else None,
+            "retry_count": 0,
             "estimated_cost_usd": (
                 price.estimate(usage) if price and usage and service_tier in (None, "default") else None
             ),
@@ -174,7 +178,7 @@ class OpenAIClient:
             if schema is not None:
                 request["text"] = {"format": {
                     "type": "json_schema", "name": schema.__name__,
-                    "schema": schema.model_json_schema(), "strict": True,
+                    "schema": to_strict_json_schema(schema), "strict": True,
                 }}
             self._check_budget(agent, model, effort, request, budget)
             request["prompt_cache_options"] = {"ttl": "30m"}

@@ -1,0 +1,14 @@
+max_total_changes: 4300
+max_added: 250
+max_removed: 2300
+max_material_changes: 4300
+max_interior_removed: 2300
+max_region_edits: 6
+max_structural_ratio: 0.05
+min_exterior_preservation: 0.98
+min_confidence: 0.75
+max_tool_calls: 24
+max_feedback_iterations: 2
+max_requests: 22
+max_input_tokens: 14000
+max_output_tokens: 1600

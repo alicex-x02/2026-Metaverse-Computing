@@ -12,10 +12,12 @@ from pydantic import TypeAdapter
 
 from src.agents.grounding.sam_adapter import SamAdapter
 from src.agents.methods import METHODS
+from src.agents.openai_client import load_settings
 from src.experiments.artifacts import (
     InitialPlan,
     ensure_initial,
     initial_plan,
+    load_json,
     write_json,
 )
 from src.experiments.evaluator import (
@@ -34,6 +36,7 @@ from src.experiments.schemas import (
 )
 from src.geometry.gaussian_voxelization import sha256_file
 from src.minecraft.block_data import BlockData
+from src.minecraft.functional_blocks import registry as functional_registry
 
 SLUG = TypeAdapter(Slug)
 
@@ -55,6 +58,7 @@ class RunPlan:
     cameras: Path | None
     status: str
     requirements: list[str]
+    live_opt_in: bool = False
 
     @property
     def fingerprint(self) -> str | None:
@@ -68,7 +72,8 @@ class RunPlan:
             "method": self.config.method, "mode": self.config.mode, "experiment_config_path": str(self.config_path),
             "experiment_config": self.config.model_dump(mode="json"),
             "model_request": self.model_request, "model_profile": self.model.model_dump(mode="json") if self.model else None,
-            "resolved_model_id": self.model.model_id if self.model else None, "actual_model_id": None,
+            "resolved_model_id": self.model.model_id if self.model and self.config.mode == "live" else None,
+            "actual_model_id": None, "live_opt_in": self.live_opt_in,
             "best_model_record": read_yaml(best_config) if self.model_request == "best" and best_config.is_file() else None,
             "agent_config_sha256": sha256_file(agent_config) if self.config.method != "baseline" and agent_config.is_file() else None,
             "resolution": self.resolution, "requested_backend": self.backend,
@@ -85,7 +90,7 @@ class RunPlan:
 
 def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
              model: str | None = None, config_path: Path | None = None, input_dir: Path | None = None,
-             seed: int | None = None, root: Path = ROOT) -> RunPlan:
+             seed: int | None = None, root: Path = ROOT, live_opt_in: bool = False) -> RunPlan:
     SLUG.validate_python(scene_id)
     if method not in METHODS or resolution not in {32, 64, 128} or backend not in {"cpu", "auto", "gpu"}:
         raise ValueError("Unsupported method, resolution or backend.")
@@ -117,10 +122,19 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
             missing.append(str(error))
     if method != "baseline" and not (root / config.agent_config).is_file():
         missing.append(f"Missing Agent configuration: {root / config.agent_config}")
+    if config.semantic_agent and not (root / config.semantic_agent).is_file():
+        missing.append(f"Missing functional Agent configuration: {root / config.semantic_agent}")
     if method == "llm" and config.mode == "live":
-        if profile and (profile.availability_status != "verified" or not profile.model_id):
+        if not profile or profile.availability_status != "verified" or not profile.model_id:
             missing.append("The requested profile has no verified API model ID.")
-        missing.append("Live LLM execution is disabled. Use an explicit mock or observation configuration.")
+        elif live_opt_in:
+            settings = load_settings(root)
+            if settings.api_key is None or profile.model_id not in settings.prices:
+                missing.append("Live execution requires an API key and an explicitly priced model.")
+            if profile.provider != "openai" or not {"image_input", "structured_outputs"} <= set(profile.supported_features):
+                missing.append("Live execution requires an OpenAI profile with declared multimodal Structured Outputs support.")
+        if not (config.semantic_agent and live_opt_in):
+            missing.append("Live LLM execution requires a functional Agent configuration and --live opt-in.")
     status = "blocked" if missing else "ready"
     if method == "llm_sam":
         if not missing:
@@ -129,12 +143,12 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     references = tuple((root / path).resolve() for path in scene.reference_images)
     cameras = (root / scene.cameras).resolve() if scene.cameras else None
     return RunPlan(root, scene, path, config, request, profile, resolution, backend, seed, initial,
-                   legacy, references, cameras, status, missing)
+                   legacy, references, cameras, status, missing, live_opt_in)
 
 
 def _run_id(run_name: str | None) -> str:
-    prefix = f"{SLUG.validate_python(run_name)}-" if run_name else ""
-    return prefix + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex
+    prefix = f"{SLUG.validate_python(run_name)[:24]}-" if run_name else ""
+    return prefix + datetime.now(UTC).strftime("%y%m%dT%H%M%SZ-") + uuid4().hex[:12]
 
 
 def _finalize_blocked(path: Path, config: dict, status: str, issues: list[str], manifest: dict | None = None) -> dict:
@@ -145,7 +159,9 @@ def _finalize_blocked(path: Path, config: dict, status: str, issues: list[str], 
         "input_ply": config["scene"]["input_ply"], "initial_block_data_sha256": None,
         "coordinate_transform": None,
     })
-    write_json(path / "metrics.json", {**FUTURE_METRICS, "method_status": status, "model_usage": None,
+    usage_file = path / "failed_model_usage.json"
+    write_json(path / "metrics.json", {**FUTURE_METRICS, "method_status": status,
+                                       "model_usage": load_json(usage_file) if usage_file.is_file() else None,
                                        "runtime_seconds": None, "quality": None})
     write_json(path / "validation_report.json", {"valid": None, "minecraft_in_game": "not_tested"})
     (path / "error_log.txt").write_text("\n".join(issues) + "\n", encoding="utf-8")
@@ -158,7 +174,7 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
     directory = (output / plan.scene.scene_id / (plan.fingerprint or "unresolved") / f"resolution_{plan.resolution}"
                  / plan.config.method / profile_path / run_id)
     directory.mkdir(parents=True, exist_ok=False)
-    config = {**plan.describe(), "run_id": run_id, "requested_repeats": requested_repeats,
+    config = {**plan.describe(), "run_id": run_id, "run_name": run_name, "requested_repeats": requested_repeats,
               "reference_images_consumed": False}
     write_json(directory / "run_config.json", config)
     if plan.status != "ready":
@@ -174,7 +190,9 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
                     "cache_dir": str(cache_dir), "scene_id": plan.scene.scene_id}
         write_json(directory / "input_manifest.json", manifest)
         method = METHODS[plan.config.method]()
-        with TemporaryDirectory(dir=directory) as scratch:
+        scratch_root = output / "_work"
+        scratch_root.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=scratch_root) as scratch:
             work = Path(scratch) / "input"
             work.mkdir()
             for name in ("block_data.npz", "building.schem", "provenance.json"):
@@ -186,6 +204,8 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
                 reference_images=plan.references, camera_metadata=plan.cameras, config=plan.config,
                 model=plan.model, grounding_provider=SamAdapter() if plan.config.grounding == "sam" else None,
                 seed=plan.seed, output_dir=directory, palette=plan.initial.colors,
+                live_opt_in=plan.live_opt_in,
+                voxel_correspondence=Path(manifest["origin"].get("path", cache_dir)) / "voxel_data.npz",
             )
             start = perf_counter()
             method.prepare(context)
@@ -202,6 +222,8 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
             method.export(result, context, draft)
             allowed = (set(context.palette) if plan.config.method == "baseline"
                        else set(read_yaml(plan.root / plan.config.agent_config)["palette"]))
+            if plan.config.semantic_agent and plan.config.method == "llm":
+                allowed |= set(functional_registry())
             validation = common_validation(result.final, draft, allowed, known_initial=context.initial)
             if not validation["valid"]:
                 raise ValueError(f"Method output failed validation: {validation}")
@@ -211,18 +233,27 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
                 raise ValueError("The existing agent rejected its edited result.")
             initial = BlockData.load_npz(cache_dir / "block_data.npz")
             metrics = evaluate(initial, result.final)
+            if isinstance(agent_validation, dict) and "exterior_preservation_proxy" in agent_validation:
+                metrics["exterior_preservation"] = agent_validation["exterior_preservation_proxy"]
+                metrics["interior_reachability"] = agent_validation["navigation"]["external_to_interior_reachable"]
+                metrics["functional_blocks"] = agent_validation["functional_blocks"]
+                metrics["interior_hollowing"] = agent_validation["interior"]
             metrics.update(method_status=result.status, runtime_seconds=result.runtime_seconds,
                            initial_preparation_seconds=initial_seconds, model_usage=result.model_usage,
                            schematic_validated=validation["schematic_roundtrip"],
                            initial_block_data_sha256=manifest["initial_block_data_sha256"],
                            final_block_data_sha256=sha256_file(draft / "block_data.npz"),
-                           output_file_size_bytes=sum(item.stat().st_size for item in draft.iterdir() if item.is_file()))
+                           output_file_size_bytes=sum(item.stat().st_size for item in draft.rglob("*") if item.is_file()))
             if result.actions is not None:
                 write_json(draft / "executed_actions.json", result.actions)
             write_json(draft / "validation_report.json", validation)
             write_json(draft / "metrics.json", metrics)
             for item in draft.iterdir():
                 item.rename(directory / item.name)
+            if result.model_usage and result.model_usage.get("generation_requests"):
+                config["actual_model_id"] = result.model_usage["model_id"]
+                config["reference_images_consumed"] = any(path.is_file() for path in plan.references)
+                write_json(directory / "run_config.json", config)
         write_json(directory / "status.json", {"status": result.status, "requirements": []})
         return {"status": result.status, "run_dir": str(directory), "initial_reuse": reuse}
     except NotImplementedError as error:

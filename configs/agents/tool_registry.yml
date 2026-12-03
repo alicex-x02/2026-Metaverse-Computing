@@ -1,0 +1,5 @@
+appearance: [replace_region_material]
+structure: [repair_surface, remove_isolated_blocks, fill_region, carve_region]
+functional: [place_door, remove_door, place_window, replace_window_with_panes, place_stairs, refine_staircase, refine_sloped_roof, place_slab, place_railing]
+hollowing: [hollow_interior, ensure_walkable_floor]
+observe: [get_building_summary, list_candidate_regions, inspect_region, get_preview, get_region_preview, get_cross_section, query_gaussians, get_material_distribution, detect_interior, inspect_entrance, select_semantic_material, propose_hollowing_mask, validate_door, validate_window, validate_stairs, validate_slab, validate_railing, validate_block_states, validate_structure, validate_exterior_preservation, validate_reachability, get_edit_diff, rollback_last_edit]

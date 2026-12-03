@@ -40,7 +40,7 @@ class ModelProfile(StrictConfig):
     profile_id: Slug
     provider: str
     model_id: str | None = None
-    reasoning_effort: Literal["none", "minimal", "low", "medium", "high", "xhigh"] = "medium"
+    reasoning_effort: Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"] = "medium"
     max_output_tokens: int = Field(default=1600, gt=0)
     max_tool_calls: int = Field(default=24, ge=8)
     max_iterations: int = Field(default=2, ge=1, le=3)
@@ -65,6 +65,7 @@ class MethodConfig(StrictConfig):
     best_model: Path = Path("configs/models/best_model.yml")
     gaussian_config: Path = Path("configs/gaussian_conversion.yml")
     agent_config: Path = Path("configs/semantic_editing.yml")
+    semantic_agent: Path | None = None
     grounding: Literal["sam"] | None = None
 
 
@@ -99,6 +100,8 @@ class MethodContext:
     seed: int | None
     output_dir: Path
     palette: dict
+    live_opt_in: bool = False
+    voxel_correspondence: Path | None = None
 
 
 @dataclass

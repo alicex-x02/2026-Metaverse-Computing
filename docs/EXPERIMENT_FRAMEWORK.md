@@ -11,7 +11,7 @@ Scene registry → Gaussian PLY → Existing converter → Initial BlockData cac
 | Method | 지원 상태 |
 | --- | --- |
 | `baseline` | 동일한 초기 NPZ를 결과로 보존하고 schematic을 내보내 재로드합니다. |
-| `llm` | 기존 Semantic Editing 실행기의 `mock`, `observation`을 감쌉니다. 일반 설정의 `live`는 차단합니다. |
+| `llm` | 새 semantic·functional Agent를 실행합니다. `live`에 검증된 모델과 `--live`가 필요합니다. `semantic_agent` 설정을 생략하면 기존 `mock`·`observation` 실행기를 사용합니다. |
 | `llm_sam` | `best`가 미선정이면 차단하고 선정 이후에도 SAM provider가 구현되기 전에는 `not_implemented`를 기록합니다. |
 
 ## 로컬 실행
@@ -58,9 +58,9 @@ E-03/E-04 결과는 기록된 fingerprint 및 개별 파일 해시가 일치할 
 
 ## 모델 profile과 오프라인 Adapter
 
-[`configs/models/registry.yml`](../configs/models/registry.yml)의 `profiles`는 공급자, 확인된 모델 ID, reasoning effort, 출력 토큰·도구 호출·반복 한도, 예산, 지원 기능과 가용성 상태를 저장합니다. `gpt_a`, `gpt_b`, `gpt_c`는 ID가 비어 있는 placeholder입니다. 실제 계정에서 검증한 ID만 별도 profile로 등록하고 `availability_status: verified`로 표시합니다. 기존 `configs/openai.yml`의 모델 설정과 계정 접근성 검증은 별개입니다.
+[`configs/models/registry.yml`](../configs/models/registry.yml)의 `profiles`는 공급자, 확인된 모델 ID, reasoning effort, 출력 토큰·도구 호출·반복 한도, 예산, 지원 기능과 가용성 상태를 저장합니다. `gpt_a`, `gpt_b`, `gpt_c`는 계정에서 메타데이터 조회로 확인한 Luna, Terra, Sol입니다. 모델 생성과 기능은 이 단계에서 실제 API로 검증하지 않았습니다.
 
-오프라인 Adapter를 확인하려면 아래 내용의 설정을 로컬에 저장한 뒤 `--method llm --model gpt_b --config <파일>`을 사용합니다. `observation`은 기존 Agent의 관찰 단계, `mock`은 기존 mock 편집 단계를 호출합니다. 두 경로 모두 기존 사진 선택의 6장 요구사항과 무관하게 실행할 수 있도록 사진 입력을 비활성화합니다. 참조 사진과 카메라는 provenance에 기록하고 이 단계에서 모델 입력으로 전달하지 않습니다.
+새 Agent의 오프라인 기능은 `--method llm --config configs/experiments/llm_mock.yml`로 확인할 수 있습니다. Functional Agent의 관찰·mock 모드는 참조 이미지가 한 장인 장면도 사용할 수 있고 API에 연결하지 않습니다. 기존 Adapter를 확인하려면 아래처럼 `semantic_agent`를 생략한 설정을 저장한 뒤 `--method llm --model gpt_b --config <파일>`을 사용합니다.
 
 ```yaml
 method: llm
@@ -68,7 +68,7 @@ mode: observation
 model: gpt_b
 ```
 
-향후 모델 비교가 끝나면 [`best_model.yml`](../configs/models/best_model.yml)에 검증된 `selected_profile`, `status: selected`, 선정 실험 ID와 지표를 기록합니다. 해석한 profile과 선정 기록은 각 run에 복사됩니다. 미검증 ID로 자동 대체하지 않습니다. 이 프레임워크에서 실제 모델은 호출하지 않으므로 `actual_model_id`는 `null`입니다.
+향후 모델 비교가 끝나면 [`best_model.yml`](../configs/models/best_model.yml)에 검증된 `selected_profile`, `status: selected`, 선정 실험 ID와 지표를 기록합니다. 해석한 profile과 선정 기록은 각 run에 복사됩니다. 오프라인 실행의 `actual_model_id`는 `null`입니다. [Method 02](LLM_AGENT_METHOD.md)에 유료 실행 opt-in, 비용 상한, 단계별 아티팩트가 설명되어 있습니다.
 
 ## 산출물 및 비교
 

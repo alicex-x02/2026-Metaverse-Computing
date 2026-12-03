@@ -1,8 +1,11 @@
-"""Offline adapter to the existing Semantic Editing Agent."""
+"""Method adapter for the functional and legacy semantic editors."""
+
+import shutil
 
 from scripts.run_semantic_editing import run
+from src.agents.functional_agent import FunctionalAgent
 from src.agents.methods.base import ExperimentMethod
-from src.experiments.artifacts import load_json
+from src.experiments.artifacts import load_json, write_json
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult, MethodContext
 from src.minecraft.block_data import BlockData
@@ -12,10 +15,27 @@ class LlmAgentMethod(ExperimentMethod):
     method_id = "llm"
 
     def prepare(self, context: MethodContext) -> None:
+        if context.config.semantic_agent is not None:
+            if context.config.mode == "live" and not context.live_opt_in:
+                raise ValueError("Live execution requires explicit opt-in.")
+            return
         if context.config.mode not in {"mock", "observation"}:
             raise NotImplementedError("Live LLM execution is disabled in the experiment framework.")
 
     def run(self, context: MethodContext) -> ExperimentResult:
+        if context.config.semantic_agent is not None:
+            agent = FunctionalAgent(context)
+            try:
+                return agent.run()
+            except Exception:
+                decision = getattr(agent, "decision", None)
+                if decision is not None:
+                    write_json(context.output_dir / "failed_model_usage.json", decision.usage())
+                raise
+            finally:
+                log = agent.output / "api_usage.jsonl"
+                if log.is_file():
+                    shutil.copyfile(log, context.output_dir / log.name)
         config = read_yaml(context.root / context.config.agent_config)
         config.update(scene=context.scene.scene_id, source_dir=str(context.working_input))
         # The older runner assumes a single JPEG dataset directory and six matched photos.
@@ -35,3 +55,9 @@ class LlmAgentMethod(ExperimentMethod):
             model_usage={"requests": 0, "cost_usd": None},
             validation={"agent": load_json(output / "validation_report.json")},
         )
+
+    def export(self, result, context, output_dir) -> None:
+        super().export(result, context, output_dir)
+        source = context.working_input.parent / "agent"
+        if (source / "environment_observation.json").is_file():
+            shutil.copytree(source, output_dir, dirs_exist_ok=True)

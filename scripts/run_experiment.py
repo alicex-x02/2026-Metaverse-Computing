@@ -22,12 +22,13 @@ def main() -> None:
     parser.add_argument("--run-name")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/experiments")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--live", action="store_true", help="Explicit opt-in to paid generation for Method 02 live mode.")
     args = parser.parse_args()
     try:
         if args.repeat < 1:
             raise ValueError("Repeat count must be positive.")
         plan = plan_run(args.scene, args.method, args.resolution, args.backend, input_dir=args.input_dir,
-                        model=args.model, config_path=args.config, seed=args.seed)
+                        model=args.model, config_path=args.config, seed=args.seed, live_opt_in=args.live)
         if args.dry_run:
             print(json.dumps({**plan.describe(), "requested_repeats": args.repeat}, ensure_ascii=False, indent=2))
             return
