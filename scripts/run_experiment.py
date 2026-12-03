@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+from src.experiments.budget import LIMITS
 from src.experiments.registry import ROOT
 from src.experiments.runner import execute_plan, plan_run
 
@@ -24,7 +25,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--live", action="store_true", help="Explicit opt-in to paid generation for Method 02 or 03.")
     parser.add_argument("--campaign", default="kirke-live-pilot-v1")
-    parser.add_argument("--budget-phase", choices=("debug", "comparison", "sam", "verification", "reserve"))
+    parser.add_argument("--budget-phase", choices=tuple(LIMITS))
     args = parser.parse_args()
     try:
         if args.repeat < 1:
@@ -32,7 +33,7 @@ def main() -> None:
         plan = plan_run(args.scene, args.method, args.resolution, args.backend, input_dir=args.input_dir,
                         model=args.model, config_path=args.config, seed=args.seed, live_opt_in=args.live,
                         campaign_id=args.campaign, budget_phase=args.budget_phase or
-                        ("sam" if args.method == "llm_sam" else "comparison"))
+                        ("sam" if args.method == "llm_sam" and args.config is None else "comparison"))
         if args.dry_run:
             print(json.dumps({**plan.describe(), "requested_repeats": args.repeat}, ensure_ascii=False, indent=2))
             return

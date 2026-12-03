@@ -61,6 +61,10 @@ class BestModel(StrictConfig):
     estimated_cost_usd: float | None = None
     selection_status: Literal["pending", "provisional", "confirmed"] = "pending"
     evidence: dict[str, str] = Field(default_factory=dict)
+    actual_model_id: str | None = None
+    agent_version: Literal["v1", "v2"] = "v1"
+    selection_run_ids: list[str] = Field(default_factory=list)
+    rubric_version: str | None = None
 
 
 class MethodConfig(StrictConfig):
@@ -75,6 +79,7 @@ class MethodConfig(StrictConfig):
     semantic_agent: Path | None = None
     grounding: Literal["sam"] | None = None
     sam_manifest: Path | None = None
+    agent_version: Literal["v1", "v2"] = "v1"
 
 
 class MatrixMethod(StrictConfig):

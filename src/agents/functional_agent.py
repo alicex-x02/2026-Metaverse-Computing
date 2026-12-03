@@ -13,7 +13,14 @@ from PIL import Image, ImageDraw
 from pydantic import Field
 
 from src.agents.functional_tools import Command, EditPolicy, FunctionalEditor, Patch
+from src.agents.grounding.candidate_regions import surface_candidates
 from src.agents.grounding.geometry_provider import cells, geometry_candidates, ground
+from src.agents.grounding.identity import (
+    PerceptionV2,
+    RegionAlignment,
+    align,
+    component_registry,
+)
 from src.agents.observation.gaussian_query import GaussianQuery
 from src.agents.openai_client import (
     AgentSettings,
@@ -42,7 +49,7 @@ from src.minecraft.functional_blocks import (
     shift,
     validate_door,
 )
-from src.minecraft.interior import navigation
+from src.minecraft.interior import navigation, virtual_interior_mask
 from src.minecraft.mock_world import MockWorld
 
 STAGES = {"appearance": "01_appearance", "structure": "02_structure", "functional": "03_functional",
@@ -64,6 +71,15 @@ class Critique(Structured):
     verdict: Literal["accept", "refine", "rollback", "stop"]
     observations: list[str] = Field(max_length=8)
     steps: list[Step] = Field(max_length=8)
+
+
+class PlanV2(Structured):
+    alignments: list[RegionAlignment] = Field(max_length=24)
+    steps: list[Step] = Field(max_length=16)
+
+
+class CritiqueV2(Critique):
+    alignments: list[RegionAlignment] = Field(max_length=12)
 
 
 def image_input(path: Path) -> str:
@@ -182,10 +198,21 @@ class FunctionalAgent:
         if context.model:
             policy.max_tool_calls = min(policy.max_tool_calls, context.model.max_tool_calls)
             policy.max_feedback_iterations = min(policy.max_feedback_iterations, context.model.max_iterations)
-        candidates = regions if regions is not None else geometry_candidates(context.initial)
+        self.v2 = context.config.agent_version == "v2"
+        if self.v2 != (policy.material_confidence is not None):
+            raise ValueError("The Agent version and editing policy are inconsistent.")
+        if regions is not None:
+            candidates = regions
+        elif self.v2:
+            candidates = surface_candidates(context.initial, context.palette, virtual_interior_mask(context.initial))
+        else:
+            candidates = geometry_candidates(context.initial)
         for region in context.grounded_regions:
             candidates[region.region_id] = Patch(
                 cells(region.voxel_coordinates), region.label, region.label, registered_mask=region.evidence,
+                geometry_metadata={"views": region.evidence["views"], "geometry_checks": "registered visible mask",
+                                   "compatible_types": region.evidence.get("compatible_types", [region.label])}
+                if self.v2 else None,
             )
         self.editor = FunctionalEditor(context.initial, candidates, policy, self.opts["materials"],
                                        read_yaml(context.root / self.opts["tools"]))
@@ -203,6 +230,10 @@ class FunctionalAgent:
         self.critics = []
         self.feedback_count = 0
         self.halt = None
+        self.attempts = []
+        self.rejected_commands = set()
+        self.grounding_records = []
+        self.changed_views = []
 
     def _prompt(self, name: str, payload: dict) -> str:
         return ((self.context.root / self.opts["prompts"] / f"{name}.md").read_text(encoding="utf-8")
@@ -251,8 +282,41 @@ class FunctionalAgent:
             if len(self.editor.trace) >= self.editor.policy.max_tool_calls:
                 self.halt = "tool_call_limit"
                 break
+            command_key = (stage, step.command.model_dump_json())
+            if self.v2 and command_key in self.rejected_commands:
+                self.attempts.append({"state": "rejected", "reason_code": "duplicate_failed_command",
+                                      "command": step.command.model_dump(mode="json")})
+                continue
             result = self.editor.call(stage, step.command, self._observation)
             self.tool_results.append({"stage": stage, "command": step.command.model_dump(mode="json"), "result": result})
+            if self.v2 and result["status"] == "rejected":
+                self.rejected_commands.add(command_key)
+            if self.v2 and result["status"] == "applied":
+                previews = self._patch_previews(step, result)
+                self.changed_views.append(previews)
+
+    def _patch_previews(self, step: Step, result: dict) -> Path:
+        name = f"patch_{len(self.changed_views)+1:02d}"
+        folder = self.output / name
+        folder.mkdir()
+        region = self.editor.regions[step.command.region_id]
+        points = np.asarray(sorted(region.cells))
+        low = np.maximum(points.min(axis=0)-2, 0)
+        high = np.minimum(points.max(axis=0)+3, self.context.initial.dimensions)
+        pictures = []
+        for label, blocks in (("before", self.editor.history[-1][0]), ("after", self.editor.blocks)):
+            world = MockWorld()
+            world.blocks = {p: state for p, state in blocks.items()
+                            if all(a <= b < c for a, b, c in zip(low, p, high, strict=True))}
+            if world.blocks:
+                subset = BlockData.from_mock_world(world, tuple(map(int, high-low)), tuple(map(int, low)))
+                img = folder / f"{label}.png"
+                render_view(subset, "isometric", img, self.colors)
+                pictures.append((label.title(), img))
+        pair = folder / "comparison.png"
+        montage(pictures, pair, 2, 420, 310)
+        result["comparison"] = f"{name}/comparison.png"
+        return pair
 
     def _navigate(self) -> dict:
         editor = self.editor
@@ -310,26 +374,38 @@ class FunctionalAgent:
         observation["grounding_overlay"] = {"file": overlay.name, "regions": list(visible)[:20]}
         coords = self.editor.geometry.occupied
         top = np.where(coords, np.arange(coords.shape[1])[None, :, None], -1).max(axis=1)
-        np.savez_compressed(out / "observation_maps.npz", height=top, protected=self.editor.inside.protected,
-                            proposed_removal=self.editor.inside.removal, interior=self.editor.inside.core)
+        inside = self.editor.inside
+        virtual = {"virtual_envelope": inside.envelope, "uncertain": inside.uncertain,
+                   "supported_floor_candidates": inside.floor_candidates, "original_occupancy": coords} if self.v2 else {}
+        np.savez_compressed(out / "observation_maps.npz", height=top, protected=inside.protected,
+                            proposed_removal=inside.removal, interior=inside.core, **virtual)
         write_json(out / "environment_observation.json", observation)
         live = self.decision = LiveDecision(ctx, self.editor.policy, out) if ctx.config.mode == "live" else None
         source_images = tuple(image_input(path) for path in self.references) if live else ()
         images = source_images + tuple(image_input(path) for path in [*initial.values(), overlay]) if live else ()
         if live:
-            semantic = live.request("perception", self._prompt("perception", observation), SemanticSummary, images)
+            perception_context = {k: v for k, v in observation.items() if k != "candidate_regions"} if self.v2 else observation
+            semantic = live.request("perception", self._prompt("perception", perception_context),
+                                    PerceptionV2 if self.v2 else SemanticSummary, images)
             corrections = normalize_evidence(semantic, {row["id"] for row in file_info} | set(initial) | {"overlay"})
             write_json(out / "semantic_evidence_corrections.json", corrections)
+            if self.v2:
+                self.components = component_registry(semantic)
             plan = live.request("planning", self._prompt("planning", {
-                **observation, "semantic": semantic.model_dump(mode="json"), "tools_by_stage": self.editor.tools,
+                **observation, "semantic": self.components if self.v2 else semantic.model_dump(mode="json"),
+                "tools_by_stage": self.editor.tools,
                 "allowed_materials": self.editor.materials, "command_schema": Command.model_json_schema(),
-            }), Plan, images)
+            }), PlanV2 if self.v2 else Plan, images)
         else:
             semantic = self.mock_perception or mock_summary([], None)[0]
             first_region = next((key for key, patch in self.editor.regions.items() if patch.kind == "roof"), None)
             queries = [Step(stage="appearance", command=Command(tool="query_gaussians", region_id=first_region))
                        ] if first_region else []
             plan = self.demonstration or Plan(alignments=[], steps=queries)
+            if self.v2:
+                self.components = component_registry(semantic) if isinstance(semantic, PerceptionV2) else {}
+                plan = self.demonstration or PlanV2(alignments=[], steps=queries)
+        self.source_ids = {row["id"] for row in file_info}
         self._save_grounding(semantic, plan, file_info, live is not None)
         stages = {"initial": initial}
         for stage, name in STAGES.items():
@@ -346,10 +422,16 @@ class FunctionalAgent:
         out = self.output
         source_ids = {row["id"] for row in file_info}
         voxel_ids = set(VIEWS) | {"overlay"}
-        components = {c.label: c for c in semantic.semantic_components if c.evidence.status != "unknown"
-                      and set(c.evidence.image_ids) & source_ids
-                      and set(c.evidence.image_ids) <= source_ids | voxel_ids}
-        grounding = ground(self.editor.regions, plan.alignments, source_ids, set(components), voxel_ids)
+        if self.v2:
+            self.grounding_records.extend(align(self.editor.regions, self.components, plan.alignments,
+                                                source_ids, voxel_ids, self.editor.policy))
+            grounding = self.grounding_records
+            write_json(out / "component_registry.json", self.components)
+        else:
+            components = {c.label: c for c in semantic.semantic_components if c.evidence.status != "unknown"
+                          and set(c.evidence.image_ids) & source_ids
+                          and set(c.evidence.image_ids) <= source_ids | voxel_ids}
+            grounding = ground(self.editor.regions, plan.alignments, source_ids, set(components), voxel_ids)
         write_json(out / "semantic_perception.json", {"mode": "live" if live else self.context.config.mode,
                                                      **semantic.model_dump(mode="json")})
         write_json(out / "initial_plan.json", plan.model_dump(mode="json"))
@@ -358,14 +440,17 @@ class FunctionalAgent:
         np.savez_compressed(out / "region_masks.npz", **masks)
         graph = []
         for key, patch in self.editor.regions.items():
-            item = components.get(patch.label)
-            graph.append({"component_id": key, "region_id": key, "semantic_label": patch.label,
+            item = None if self.v2 else components.get(patch.label)
+            graph.append({"component_id": (patch.component or {}).get("component_id") if self.v2 else key,
+                          "region_id": key, "semantic_label": patch.label,
                           "bbox": bounding_box(masks[key]), "mask": f"region_masks.npz#{key}", "parent": "building",
-                          "spatial_relationships": [patch.kind], "observed_material": item.apparent_material if item else None,
+                          "spatial_relationships": [patch.kind], "observed_material": item.apparent_material if item else
+                          (patch.component or {}).get("apparent_material"),
                           "current_block_states": sorted({self.editor.blocks.get(p, "minecraft:air") for p in patch.cells}),
                           "candidate_materials": self.editor.materials.get(patch.label, []), "evidence": patch.evidence,
                           "confidence": patch.confidence, "observation_status": item.evidence.status if item else "unknown",
-                          "editable": patch.confidence >= self.editor.policy.min_confidence,
+                          "editable": patch.confidence >= (self.editor.policy.material_confidence if self.v2
+                                                           else self.editor.policy.min_confidence),
                           "registration_status": ("registered_voxel_mask" if patch.registered_mask else
                                                   "geometry_inferred" if patch.evidence else "unresolved"),
                           **({"registered_mask": patch.registered_mask} if patch.registered_mask else {})})
@@ -379,10 +464,16 @@ class FunctionalAgent:
             paths = self._snapshot(self.output / f"feedback_{i}")
             payload = {"iteration": i, "executed": self.editor.trace[-8:], "deterministic": functional_report(self.editor.blocks),
                        "observations": self.tool_results[-8:]}
+            if self.v2:
+                payload.update(components=self.components, grounding=self.grounding_records,
+                               regions=self.editor.describe_regions(),
+                               tool_rejections=self.attempts,
+                               interior=self.editor.inside.report(),
+                               final_diff={k: len(v) if isinstance(v, list) else v for k, v in self.editor.diff().items()})
             try:
-                review = live.request("critic", self._prompt("critic", payload), Critique, source_images
+                review = live.request("critic", self._prompt("critic", payload), CritiqueV2 if self.v2 else Critique, source_images
                                       + tuple(image_input(p) for p in [paths["front"], paths["isometric"],
-                                                                       *self.observation_views[-2:]])) if live else (
+                                                                       *(self.changed_views or self.observation_views)[-2:]])) if live else (
                     self.mock_feedback[i] if i < len(self.mock_feedback) else
                     Critique(verdict="accept", observations=["Deterministic offline demonstration."], steps=[]))
             except (ValueError, RuntimeError) as error:
@@ -392,6 +483,9 @@ class FunctionalAgent:
             if review.verdict in {"stop", "accept"} or i == self.editor.policy.max_feedback_iterations:
                 break
             self.feedback_count += 1
+            if self.v2 and getattr(review, "alignments", ()):
+                self.grounding_records.extend(align(self.editor.regions, self.components, review.alignments,
+                                                    self.source_ids, set(VIEWS) | {"overlay"}, self.editor.policy))
             if review.verdict == "rollback":
                 self._steps("hollowing", [Step(stage="hollowing", command=Command(tool="rollback_last_edit"))])
             else:
@@ -428,6 +522,37 @@ class FunctionalAgent:
                       "exterior_preservation_proxy": diff["exterior_preservation"],
                       "silhouette_iou_proxy": diff["silhouette_iou_proxy"]}
         applied = [action for action in editor.actions if action["result"]["status"] == "applied"]
+        if self.v2:
+            recovered = {r["region_id"] for r in self.grounding_records if r["state"] == "grounded"}
+            rejected = [r for r in self.grounding_records if r["state"] == "rejected"]
+            write_json(out / "grounding_results.json", self.grounding_records)
+            self.semantic_counts.update(grounded=sum(r["state"] == "grounded" for r in self.grounding_records),
+                                        unresolved=len(rejected))
+            graph_file = out / "semantic_scene_graph.json"
+            graph = json.loads(graph_file.read_text(encoding="utf-8"))
+            for node in graph["components"]:
+                region = editor.regions[node["region_id"]]
+                component = region.component or {}
+                node.update(component_id=component.get("component_id"), confidence=region.confidence,
+                            evidence=region.evidence, observed_material=component.get("apparent_material"),
+                            editable=region.confidence >= editor.policy.material_confidence,
+                            registration_status=("registered_voxel_mask" if region.registered_mask else
+                                                 "geometry_inferred" if region.component else "unresolved"))
+            write_json(graph_file, graph)
+            write_json(out / "task_states.json", {
+                "components": {key: ("applied" if any(a["result"].get("component_id") == key for a in applied) else
+                                     "grounded" if any(r["state"] == "grounded" and r["component_id"] == key
+                                                       for r in self.grounding_records) else "unresolved")
+                               for key in self.components},
+                "grounding": self.grounding_records, "rejected_duplicates": self.attempts,
+                "candidate_count": len(editor.regions), "grounding_recovery_count": len(
+                    recovered & {r["region_id"] for r in rejected}),
+                "material_patch_proposals": sum(a["tool"] == "replace_region_material" for a in editor.actions),
+                "material_patch_commits": sum(a["tool"] == "replace_region_material" for a in applied),
+                "material_patch_rollbacks": sum(a["tool"] == "replace_region_material" and
+                                                a["result"]["status"] == "rolled_back" for a in editor.actions),
+                "final_mutation_count": sum(len(diff[key]) for key in ("added", "removed", "material_changes")),
+            })
         for name, value in {"edit_diff.json": diff, "functional_blocks_report.json": functional,
                             "interior_hollowing_report.json": interior, "navigation_report.json": navigation_report,
                             "semantic_agent_metrics.json": {

@@ -1,0 +1,12 @@
+scenes: [demo-building]
+resolutions: [64]
+backend: cpu
+methods:
+  - id: baseline
+  - id: llm
+    config: configs/experiments/llm_v2.yml
+    models: [gpt_a, gpt_b, gpt_c]
+  - id: llm_sam
+    config: configs/experiments/llm_sam_v2.yml
+    models: [best]
+repeats: 1

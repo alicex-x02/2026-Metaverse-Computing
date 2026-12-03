@@ -30,13 +30,60 @@ class InteriorMask:
     thickness: int
     closed_air: int
     status: str
+    envelope: np.ndarray | None = None
+    uncertain: np.ndarray | None = None
+    floor_candidates: np.ndarray | None = None
 
     def report(self) -> dict:
-        return {"status": self.status, "estimated_interior_volume": int(self.core.sum()),
+        report = {"status": self.status, "estimated_interior_volume": int(self.core.sum()),
                 "eligible_interior_blocks": int(self.removal.sum()), "protected_blocks": int(self.protected.sum()),
                 "floor_y": self.floor_y, "shell_thickness": self.thickness, "closed_air": self.closed_air,
                 "estimated_empty_space_ratio": (1 - int(self.removal.sum()) / int(self.core.sum()))
                 if self.core.any() else None}
+        if self.envelope is not None:
+            report.update(analysis="multiscale_virtual_envelope", virtual_envelope_voxels=int(self.envelope.sum()),
+                          uncertain_voxels=int(self.uncertain.sum()), supported_floor_candidates=int(self.floor_candidates.sum()))
+        return report
+
+
+def virtual_interior_mask(data: BlockData) -> InteriorMask:
+    """Agree across narrow gap scales, and keep virtual closures outside the edit mask."""
+    original = interior_mask(data)
+    occupied = BlockGeometry(data).occupied
+    padded = np.pad(occupied, 3)
+    envelopes = []
+    for gap in (1, 2):
+        bridge = padded.copy()
+        for axis in (0, 2):  # Vertical closing could invent a roof or floor.
+            shape = [1, 1, 1]
+            shape[axis] = gap + 1
+            bridge |= ndimage.binary_closing(padded, structure=np.ones(shape, dtype=bool))
+        envelopes.append(ndimage.binary_fill_holes(bridge)[3:-3, 3:-3, 3:-3])
+    stable = envelopes[0] & envelopes[1]
+    uncertain = envelopes[0] ^ envelopes[1]
+    interior_air = stable & ~occupied
+    # Require a sizable cavity supported by both narrow-gap assumptions, or an original closed core.
+    trusted = stable if interior_air.sum() >= max(8, .015 * occupied.sum()) else original.core
+    dist = ndimage.distance_transform_edt(np.pad(trusted, 1))[1:-1, 1:-1, 1:-1]
+    y = np.arange(data.dimensions[1])[None, :, None]
+    core = (dist > original.thickness) & (y > original.floor_y) & ~ndimage.binary_dilation(uncertain)
+    paired = core[:, :-1, :] & core[:, 1:, :]
+    core[:, :-1, :] &= paired | np.pad(paired[:, :-1, :], ((0, 0), (1, 0), (0, 0)))
+    core[:, -1, :] &= paired[:, -1, :]
+    protected = occupied & ~core
+    stages = ("_door", "_pane", "_stairs", "_slab", "_wall", "_fence")
+    for p, index in zip(data.coordinates, data.palette_indices, strict=True):
+        block = kind(data.palette[int(index)])
+        if block.endswith(stages) or block == "minecraft:glass":
+            protected[tuple(p)] = True
+            if p[1] > 0:
+                protected[p[0], p[1]-1, p[2]] |= occupied[p[0], p[1]-1, p[2]]
+    removal = occupied & core & ~protected
+    floors = np.zeros_like(occupied)
+    # Leave floor creation disabled until a localized entrance fixes the walking height.
+    status = "eligible" if removal.any() else "already_clear" if core.any() else "uncertain_enclosure"
+    return InteriorMask(core, removal, protected, original.floor_y, original.thickness, int(interior_air.sum()),
+                        status, envelopes[1], uncertain, floors)
 
 
 def interior_mask(data: BlockData, floor_y: int | None = None) -> InteriorMask:

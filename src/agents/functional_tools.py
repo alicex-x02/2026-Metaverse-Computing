@@ -1,5 +1,6 @@
 """Bounded semantic editing tools, with atomic commits and audited rollback."""
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from typing import Literal
@@ -23,7 +24,7 @@ from src.minecraft.functional_blocks import (
     shift,
     validate_door,
 )
-from src.minecraft.interior import interior_mask, navigation
+from src.minecraft.interior import interior_mask, navigation, virtual_interior_mask
 from src.minecraft.mock_world import MockWorld, Position
 
 
@@ -43,6 +44,11 @@ class EditPolicy(BaseModel):
     max_requests: int = Field(ge=2)
     max_input_tokens: int = Field(gt=0, le=272_000)
     max_output_tokens: int = Field(ge=16)
+    material_confidence: float | None = Field(default=None, ge=0, le=1)
+    localized_confidence: float = Field(default=.70, ge=0, le=1)
+    structural_confidence: float = Field(default=.80, ge=0, le=1)
+    max_material_patch: int = Field(default=360, gt=0)
+    material_evidence: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class Command(BaseModel):
@@ -69,6 +75,14 @@ class Patch:
     evidence: tuple[str, ...] = ()
     facing: str | None = None
     registered_mask: dict | None = None
+    geometry_metadata: dict | None = None
+    component: dict | None = None
+
+
+class ToolRejection(ValueError):
+    def __init__(self, code: str, message: str):
+        self.code = code
+        super().__init__(message)
 
 
 class FunctionalEditor:
@@ -80,7 +94,8 @@ class FunctionalEditor:
         self.initial = self.blocks.copy()
         self.geometry = BlockGeometry(data)
         self.shell = {tuple(map(int, row)) for row in np.argwhere(self.geometry.surface)}
-        self.inside = interior_mask(data)
+        self.v2 = policy.material_confidence is not None
+        self.inside = virtual_interior_mask(data) if self.v2 else interior_mask(data)
         self.history: list[tuple[BlockMap, dict]] = []
         self.actions: list[dict] = []
         self.trace: list[dict] = []
@@ -113,7 +128,7 @@ class FunctionalEditor:
 
     def _patch(self, command: Command) -> Patch:
         if command.region_id not in self.regions:
-            raise ValueError("Unknown region ID.")
+            raise ToolRejection("unknown_region_id", "Unknown region ID.")
         return self.regions[command.region_id]
 
     def _material(self, command: Command, label: str) -> str:
@@ -192,8 +207,11 @@ class FunctionalEditor:
 
     def _transaction(self, command: Command) -> dict:
         patch = self._patch(command)
-        if patch.confidence < self.policy.min_confidence or not patch.evidence:
-            raise ValueError("Region grounding does not meet the configured confidence and evidence requirement.")
+        material_only = command.tool == "replace_region_material"
+        if self.v2:
+            self._check_evidence(command, patch, material_only)
+        elif patch.confidence < self.policy.min_confidence or not patch.evidence:
+            raise ToolRejection("insufficient_confidence", "Region grounding does not meet the configured confidence and evidence requirement.")
         if self.region_edits[command.region_id] >= self.policy.max_region_edits:
             raise ValueError("Region edit limit reached.")
         proposed = self._propose(command, patch)
@@ -209,11 +227,15 @@ class FunctionalEditor:
                 candidate[p] = state
         neighbors = (*DIRECTIONS.values(), (0, 1, 0), (0, -1, 0))
         dirty = set(proposed) | {shift(p, delta) for p in proposed for delta in neighbors}
-        for p in sorted(dirty & candidate.keys()):
+        for p in sorted(dirty & candidate.keys()) if not (self.v2 and material_only) else ():
             if kind(candidate[p]).endswith(("_pane", "_stairs", "_fence", "_wall")):
                 candidate[p] = connected_state(candidate, p)
         changed = {p for p in self.blocks.keys() | candidate.keys() if self.blocks.get(p) != candidate.get(p)}
         added, removed = candidate.keys() - self.blocks.keys(), self.blocks.keys() - candidate.keys()
+        if self.v2 and material_only and (added or removed or not changed <= patch.cells or len(changed) > self.policy.max_material_patch):
+            raise ToolRejection("edit_budget_exceeded", "Material patch must stay within its occupied mask and local change cap.")
+        if self.v2 and any(self.inside.protected[p] for p in removed):
+            raise ToolRejection("protected_region_overlap", "The proposed removal intersects protected geometry.")
         self._check_budget(candidate, added, removed, changed, patch)
         validation = functional_report(candidate)
         if not validation["valid"]:
@@ -223,12 +245,40 @@ class FunctionalEditor:
         event = {"status": "applied", "changed": len(changed), "added": len(added), "removed": len(removed),
                  "validation": validation, "affected_region": command.region_id, "rollback_available": True,
                  "warnings": [], "positions": sorted(changed)}
+        if self.v2:
+            event.update(component_id=patch.component["component_id"] if patch.component else None,
+                         evidence_ids=patch.evidence, evidence=patch.component["evidence"] if patch.component else None,
+                         previous_materials=dict(Counter(self.blocks.get(p, EMPTY) for p in patch.cells)),
+                         target_material=command.block_id,
+                         current_materials=dict(Counter(candidate.get(p, EMPTY) for p in patch.cells)),
+                         occupancy_preserved=not added and not removed)
         self.history.append((self.blocks, event))
         self.blocks = candidate
         self.region_edits[command.region_id] += 1
         if patch.kind == "interior":
             self.removals.update(removed)
         return event
+
+    def _check_evidence(self, command: Command, patch: Patch, material_only: bool) -> None:
+        structural = {"place_door", "remove_door", "hollow_interior", "carve_region", "ensure_walkable_floor"}
+        threshold = (self.policy.material_confidence if material_only else
+                     self.policy.structural_confidence if command.tool in structural else self.policy.localized_confidence)
+        if not patch.component or not patch.geometry_metadata or not patch.evidence:
+            raise ToolRejection("insufficient_evidence", "A verified component-region association is required.")
+        if patch.confidence < threshold:
+            raise ToolRejection("insufficient_confidence", f"This operation requires a score of {threshold:.2f}.")
+        if not material_only:
+            if patch.registered_mask:
+                raise ToolRejection("insufficient_support", "This SAM candidate is limited to occupied material replacement.")
+            if patch.kind in {"door", "window"} and not patch.geometry_metadata.get("frame_support"):
+                raise ToolRejection("insufficient_support", "Functional opening requires verified frame geometry.")
+            return
+        if patch.kind not in {"wall", "roof", "foundation"}:
+            raise ToolRejection("semantic_type_mismatch", "Material replacement requires a solid architectural surface.")
+        words = set(re.findall(r"[a-z]+", patch.component["apparent_material"].lower()))
+        if (patch.component["evidence"]["status"] != "observed"
+                or not words.intersection(self.policy.material_evidence.get(command.block_id, []))):
+            raise ToolRejection("unsupported_material", "The selected block lacks an observed compatible material description.")
 
     def _check_budget(self, candidate: BlockMap, added: set, removed: set, changed: set, patch: Patch) -> None:
         net_added, net_removed = candidate.keys() - self.initial.keys(), self.initial.keys() - candidate.keys()
@@ -270,6 +320,10 @@ class FunctionalEditor:
                            "materials": dict(Counter(kind(self.blocks.get(p, EMPTY)) for p in patch.cells))}
             if patch.registered_mask:
                 result[key]["registered_mask"] = patch.registered_mask
+            if patch.geometry_metadata:
+                result[key]["geometry"] = patch.geometry_metadata
+            if patch.component:
+                result[key]["component_id"] = patch.component["component_id"]
         return result
 
     def call(self, stage: str, command: Command, observe=None) -> dict:
@@ -286,6 +340,8 @@ class FunctionalEditor:
                 raise ValueError("Tool is unavailable in the current stage.")
         except (ValueError, KeyError, TypeError) as error:
             result = {"status": "rejected", "warnings": [str(error)], "rollback_available": bool(self.history)}
+            if self.v2:
+                result["reason_code"] = getattr(error, "code", "validation_failed")
             if command.tool not in self.tools["observe"]:
                 self.actions.append({**status, "result": result})
         self.trace.append({**status, **{k: result.get(k) for k in ("status", "changed", "warnings")}})

@@ -12,7 +12,7 @@ from src.experiments.registry import ROOT
 from src.geometry.editing_preview import montage
 
 COHORT = ("scene_id", "input_fingerprint", "resolution", "backend", "initial_block_data_sha256")
-FILTERS = ("scene_id", "input_fingerprint", "method", "model", "resolution", "backend", "status")
+FILTERS = ("scene_id", "input_fingerprint", "method", "model", "resolution", "backend", "status", "agent_version")
 METRICS = ("initial_block_count", "final_block_count", "added_blocks", "removed_blocks", "material_changes",
            "occupancy_iou_against_initial", "connected_component_count", "isolated_block_ratio",
            "largest_connected_component_ratio", "runtime_seconds", "output_file_size_bytes", "api_cost_usd")
@@ -35,6 +35,7 @@ def collect(root: Path, filters: dict) -> tuple[list[dict], list[dict]]:
         row = {
             **{key: config[key] for key in COHORT[:-1]}, "method": config["method"], "mode": config["mode"],
             "model": config["model_request"], "resolved_model_id": config["resolved_model_id"],
+            "agent_version": config.get("agent_version") or ("v1" if config["method"] != "baseline" else None),
             "actual_model_id": config["actual_model_id"], "requested_backend": config["requested_backend"],
             "status": status["status"], "initial_block_data_sha256": manifest.get("initial_block_data_sha256"),
             "run_id": config["run_id"], "run_dir": str(run), "preview": str(run / "preview.png"),
@@ -44,9 +45,10 @@ def collect(root: Path, filters: dict) -> tuple[list[dict], list[dict]]:
             continue
         rows.append(row)
         if row["status"] == "completed" and all(row[key] is not None for key in COHORT):
-            condition = object_hash({key: config[key] for key in ("mode", "model_profile", "resolved_model_id",
-                                                                  "experiment_config", "agent_config_sha256",
-                                                                  "seed_applied")})
+            condition = object_hash({key: config.get(key) for key in (
+                "mode", "model_profile", "resolved_model_id", "experiment_config", "agent_config_sha256",
+                "seed_applied", "agent_version", "prompt_hashes", "policy_sha256", "agent_code_sha256",
+            )})
             complete[(*[row[key] for key in COHORT], row["method"], row["model"], condition)].append(row)
     groups = []
     for group, runs in complete.items():
@@ -58,7 +60,8 @@ def collect(root: Path, filters: dict) -> tuple[list[dict], list[dict]]:
             values[key] = {"n": len(samples), "mean": mean(samples) if samples else None,
                            "sample_variance": variance(samples) if len(samples) > 1 else None}
         groups.append({"cohort": cohort, "method": method, "model": model, "condition_sha256": condition,
-                       "mode": runs[0]["mode"], "repeats": len(runs), "metrics": values})
+                       "mode": runs[0]["mode"], "agent_version": runs[0]["agent_version"],
+                       "repeats": len(runs), "metrics": values})
     return rows, groups
 
 
@@ -106,6 +109,7 @@ def main() -> None:
     parser.add_argument("--scene", dest="scene_id")
     parser.add_argument("--input-fingerprint")
     parser.add_argument("--method")
+    parser.add_argument("--agent-version", choices=("v1", "v2"))
     parser.add_argument("--model")
     parser.add_argument("--resolution", type=int)
     parser.add_argument("--backend")

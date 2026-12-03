@@ -25,7 +25,7 @@ def run_matrix(config: MatrixConfig, output: Path, *, dry_run: bool = False, roo
             try:
                 plan = plan_run(scene, method.id, resolution, config.backend, model=model, config_path=method.config,
                                 seed=config.seed, root=root, live_opt_in=live_opt_in, campaign_id=campaign_id,
-                                budget_phase="sam" if method.id == "llm_sam" else "comparison")
+                                budget_phase="sam" if method.id == "llm_sam" and method.config is None else "comparison")
                 row = plan.describe()
                 row["requested_repeats"] = config.repeats
                 row["scheduled_repeats"] = (1 if method.id == "baseline" else config.repeats) if plan.status == "ready" else 0

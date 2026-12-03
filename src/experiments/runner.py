@@ -1,6 +1,7 @@
 """Plan and run offline experiments with a shared immutable initial cache."""
 
 import shutil
+import subprocess
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,7 +22,7 @@ from src.experiments.artifacts import (
     load_json,
     write_json,
 )
-from src.experiments.budget import LIMITS, MODELS, TOTAL
+from src.experiments.budget import LIMITS, MODELS, PILOT_CAMPAIGN, TOTAL, V2_LIMITS
 from src.experiments.evaluator import (
     FUTURE_METRICS,
     check_geometry,
@@ -79,6 +80,8 @@ class RunPlan:
             "resolved_model_id": self.model.model_id if self.model and self.config.mode == "live" else None,
             "actual_model_id": None, "live_opt_in": self.live_opt_in,
             "campaign_id": self.campaign_id, "budget_phase": self.budget_phase,
+            "agent_version": self.config.agent_version if self.config.method != "baseline" else None,
+            **self.provenance(),
             "cost_preflight": self.cost_preflight(),
             "best_model_record": read_yaml(best_config) if self.model_request == "best" and best_config.is_file() else None,
             "agent_config_sha256": sha256_file(agent_config) if self.config.method != "baseline" and agent_config.is_file() else None,
@@ -92,6 +95,22 @@ class RunPlan:
             "input_fingerprint": self.fingerprint, "initial_identity": self.initial.spec if self.initial else None,
             "status": self.status, "requirements": self.requirements,
         }
+
+    def provenance(self) -> dict:
+        if self.config.agent_version != "v2" or not self.config.semantic_agent:
+            return {}
+        path = self.root / self.config.semantic_agent
+        if not path.is_file():
+            return {}
+        opts = read_yaml(path)
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, capture_output=True, text=True, check=False)
+        return {"git_commit": commit.stdout.strip() if commit.returncode == 0 else None,
+                "agent_code_sha256": {str(p.relative_to(self.root)): sha256_file(p) for p in
+                                      sorted((self.root / "src/agents").rglob("*.py"))},
+                "prompt_hashes": {p.name: sha256_file(p) for p in sorted((self.root / opts["prompts"]).glob("*.md"))},
+                "policy_sha256": sha256_file(self.root / opts["policy"]),
+                "tool_registry_sha256": sha256_file(self.root / opts["tools"]),
+                "grounding_provider": "geometry+automatic_voxel_sam" if self.config.grounding else "geometry"}
 
     def cost_preflight(self) -> dict | None:
         if (self.config.mode != "live" or not self.config.semantic_agent or not self.model
@@ -128,6 +147,14 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         raise ValueError("Unsupported method, resolution or backend.")
     path = (root / (config_path or Path("configs/experiments") / f"{method}.yml")).resolve()
     config = MethodConfig.model_validate(read_yaml(path))
+    if config.agent_version == "v2" and config.mode == "live":
+        if budget_phase == "comparison":
+            budget_phase = "v2_sam" if method == "llm_sam" else "v2_comparison"
+        if (budget_phase not in V2_LIMITS or campaign_id != PILOT_CAMPAIGN
+                or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
+            raise ValueError("V2 live runs must use a V2 phase in the original persistent campaign.")
+    elif budget_phase in V2_LIMITS:
+        raise ValueError("V2 phases are reserved for live V2 methods.")
     if config.method != method or ((method == "baseline") != (config.mode == "baseline")):
         raise ValueError("The configuration method or mode does not match --method.")
     if (method == "llm_sam") != (config.grounding == "sam"):
@@ -239,7 +266,9 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
                 coordinate_transform=manifest["coordinate_transform"],
                 reference_images=plan.references, camera_metadata=plan.cameras, config=plan.config,
                 model=plan.model,
-                grounding_provider=SamAdapter(plan.root / plan.config.sam_manifest) if plan.config.sam_manifest else None,
+                grounding_provider=SamAdapter(plan.root / plan.config.sam_manifest,
+                                              require_automatic=plan.config.agent_version == "v2")
+                if plan.config.sam_manifest else None,
                 seed=plan.seed, output_dir=directory, palette=plan.initial.colors,
                 live_opt_in=plan.live_opt_in,
                 campaign_id=plan.campaign_id, budget_phase=plan.budget_phase,
