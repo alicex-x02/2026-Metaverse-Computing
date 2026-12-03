@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENES = ("detroit-observatory", "haines-shoe-house", "gyeongju-tower", "demo-train")
+SCENES = ("detroit-observatory", "haines-shoe-house", "gyeongju-tower", "demo-train", "demo-building")
 OPTIONAL = {
     "manifest.json": "Exporter/fixture identity and declared PLY encoding unavailable; schema detection is used.",
     "coordinate_system.json": "Confirm raw up-axis manually. Units default to relative scene units.",
