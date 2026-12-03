@@ -1,0 +1,7 @@
+# Geometry and semantic grounding
+
+The V2 geometry provider separates connected foundation surfaces, lower upward-facing roofs, higher roof or spire surfaces, and lower and upper lateral wall surfaces. It combines exposed face directions, a smoothed column height map, global heights, and surface-connected components. Window hypotheses require small vertically elongated glazing or dark groups in one facade plane with a coherent supporting frame. Door hypotheses require a full-height two-cell opening, approach and support, and an adjacent verified interior. These heuristics carry candidate labels and are not independent architectural truth.
+
+Each candidate reports local bounds, permissible semantic types, exposed face directions, plausible views, material histogram, approximate RGB from the existing palette, protected occupancy and geometry checks. Actual relevant patch previews are generated in the immutable initial or current voxel frame. Palette RGB is a derived color proxy and does not recover original per-Gaussian material. The publisher image has no known pose. An inferred C-ID alignment is kept distinct from a registered voxel mask.
+
+At 64 blocks the offline provider found four compact glazing hypotheses and no verified door. At 128 blocks it found twelve opening hypotheses, all windows, and no safe interior. Higher sampling generated more candidates without verifying any of them as a physical window or room. Both tests used existing conversions. There was no 128-resolution API call.

@@ -27,7 +27,7 @@ def put(path: Path, data: dict) -> None:
 def workspace(tmp_path):
     root = tmp_path / "project"
     for name in ("configs/gaussian_conversion.yml", "configs/semantic_editing.yml", "configs/models/registry.yml",
-                 "configs/models/best_model.yml", "configs/experiments/baseline.yml", "configs/experiments/llm.yml",
+                 "configs/models/best_model_v1.yml", "configs/experiments/baseline.yml", "configs/experiments/llm.yml",
                  "configs/experiments/llm_sam.yml", "configs/agents/semantic_agent.yml", "configs/agents/editing_policy.yml"):
         put(root / name, read_yaml(ROOT / name))
     put(root / "data/scenes/registry.yml", {"scenes": {
@@ -85,7 +85,7 @@ def test_new_scene_and_changed_source_have_distinct_identity(workspace):
 
 
 def test_matrix_model_profiles_and_best_status(workspace):
-    put(workspace / "configs/models/best_model.yml", {"status": "pending_evaluation"})
+    put(workspace / "configs/models/best_model_v1.yml", {"status": "pending_evaluation"})
     cfg = read_yaml(ROOT / "configs/experiments/example_matrix.yml")
     cfg.update(scenes=["new-scene", "waiting"])
     output = workspace / "matrix"
@@ -107,7 +107,7 @@ def test_matrix_model_profiles_and_best_status(workspace):
     models = read_yaml(workspace / "configs/models/registry.yml")
     models["profiles"]["gpt_b"].update(model_id="fixture-model", availability_status="verified")
     put(workspace / "configs/models/registry.yml", models)
-    put(workspace / "configs/models/best_model.yml", {
+    put(workspace / "configs/models/best_model_v1.yml", {
         "selected_profile": "gpt_b", "status": "selected", "selection_experiment": "fixture-selection",
         "selection_metric": "fixture-metric",
     })

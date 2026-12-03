@@ -1,6 +1,7 @@
 method: llm_sam
 mode: live
 model: best
+best_model: configs/models/best_model_v1.yml
 grounding: sam
 semantic_agent: configs/agents/semantic_agent.yml
 sam_manifest: outputs/grounding/demo-building/pilot-v1/grounding_manifest.json

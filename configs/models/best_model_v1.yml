@@ -1,0 +1,15 @@
+selected_profile: gpt_a
+status: selected
+resolved_model_id: gpt-6-luna
+selection_experiment: kirke-live-pilot-v1
+selection_scene: demo-building
+selection_metric: reference recognition, valid abstention, preservation, accepted alignments, efficiency
+selection_rationale: All three preserved the input and made zero net edits. Luna recognized the main elements, returned the only accepted geometry-inferred alignment, and was fastest and least expensive. Sol described more distinct details and uncertainty. No candidate demonstrated superior editing.
+provisional: true
+selection_status: provisional
+estimated_cost_usd: 0.00333665
+evidence:
+  rubric: docs/GPT_PILOT_RUBRIC.md
+  luna_run: pilot-luna-261203T075657Z-3e9131ddac79
+  terra_run: pilot-terra-261203T075657Z-7a67f880bfa8
+  sol_run: pilot-sol-v2-261203T075455Z-9accf8f592d8

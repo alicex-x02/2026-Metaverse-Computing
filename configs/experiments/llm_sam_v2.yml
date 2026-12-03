@@ -4,4 +4,4 @@ model: best
 agent_version: v2
 semantic_agent: configs/agents/v2/semantic_agent.yml
 grounding: sam
-sam_manifest: outputs/grounding/demo-building/agent-v2-auto-v1/grounding_manifest.json
+sam_manifest: outputs/grounding/demo-building/agent-v2-auto-v1/planner_manifest.json

@@ -1,0 +1,9 @@
+# Semantic and functional Agent V2
+
+V1 is reproducible at commit 1546eed with its original prompts and policy. The V2 Method configurations declare an explicit agent_version and point to V2 prompts and policy while reusing the shared tools and immutable initial cache. Run metadata records the Git commit, Agent source hashes, prompt hashes, policy and tool-registry hashes, model profile, provider, PLY identity, and the initial block artifact hash. The comparison tool groups runs by these versioned conditions. Baseline artifacts are reused.
+
+Perception emits canonical semantic types and human-readable descriptions. Python assigns scene-local C identifiers in response order. Two roofs or windows can have different identity with the same type. A planner alignment references one existing component ID and one existing geometry or SAM region ID. It cites the publisher reference from the component and a registered voxel preview for the geometry. An exact validator records rejected IDs and evidence failures. Descriptive labels never resolve a spatial identity.
+
+Both methods share the geometry candidates, perception schema, planner, appearance policy, functional tools, deterministic validator, and bounded visual critic. The SAM method adds only geometry-corroborated regions from registered voxel masks. Geometry prompt proposals can be precomputed offline before perception because they carry hypotheses, and live component IDs attach through the same explicit alignment schema.
+
+The critic receives the actual trace and final diff, rejected actions and known candidates, updated building views and local before/after crops. It can provide corrected alignments, refine with bounded tools, or request rollback. Identical rejected commands are not sent to the transaction layer twice. The disclosure of any final no-op distinguishes unsupported grounding from a successful mutation followed by rollback. See [V2 experiment](AGENT_V2_EXPERIMENT.md).

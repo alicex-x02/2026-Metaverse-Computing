@@ -1,15 +1,20 @@
-selected_profile: gpt_a
+selected_profile: gpt_b
 status: selected
-resolved_model_id: gpt-6-luna
-selection_experiment: kirke-live-pilot-v1
+resolved_model_id: gpt-6.1-terra
+actual_model_id: gpt-6.1-terra
+agent_version: v2
+rubric_version: agent-v2-pilot-v1
+selection_experiment: kirke-live-pilot-v2
 selection_scene: demo-building
-selection_metric: reference recognition, valid abstention, preservation, accepted alignments, efficiency
-selection_rationale: All three preserved the input and made zero net edits. Luna recognized the main elements, returned the only accepted geometry-inferred alignment, and was fastest and least expensive. Sol described more distinct details and uncertainty. No candidate demonstrated superior editing.
+selection_metric: Reference-consistent localized material correction, preservation, valid export, and cost as tie-breaker
+selection_rationale: Terra and Sol committed the identical 17-block brick change on a compact tower gable with coherent vertical exposure. Luna applied a plausible but broader 47-block patch at a less certain transition. Terra tied Sol on actual edit quality and used less time and cost. The result is provisional for this one scene.
+selection_run_ids:
+  - m11-luna-261203T083150Z-89934989ce1b
+  - m11-terra-261203T083322Z-644c0154922b
+  - m11-sol-261203T083322Z-b98a7b6be79a
 provisional: true
 selection_status: provisional
-estimated_cost_usd: 0.00333665
+estimated_cost_usd: 0.04908525
 evidence:
-  rubric: docs/GPT_PILOT_RUBRIC.md
-  luna_run: pilot-luna-261203T075657Z-3e9131ddac79
-  terra_run: pilot-terra-261203T075657Z-7a67f880bfa8
-  sol_run: pilot-sol-v2-261203T075455Z-9accf8f592d8
+  rubric: docs/AGENT_V2_RUBRIC.md
+  v1_record: configs/models/best_model_v1.yml

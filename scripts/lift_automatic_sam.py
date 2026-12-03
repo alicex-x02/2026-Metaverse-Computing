@@ -14,6 +14,16 @@ REVISION = "f706ad9c4eb7f219c00d9050e46328518ffb65d2"
 WEIGHTS = "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f"
 
 
+def fuse_votes(views):
+    visible = np.sum([row[1] for row in views], axis=0)
+    positive = np.sum([row[2] for row in views], axis=0)
+    return visible, positive, (positive > 0) & (positive >= .60 * visible)
+
+
+def conflicting_types(masks, size):
+    return np.sum(list(masks.values()), axis=0) > 1 if masks else np.zeros(size, dtype=bool)
+
+
 def lift(root):
     view_file = root / "views.json"
     views = load_json(view_file)
@@ -64,16 +74,12 @@ def lift(root):
             votes.setdefault(row["label"], []).append((row, visible & target, positive & target))
     if seen != provenance["records"].keys():
         raise ValueError("Inference did not cover all recorded prompts.")
-    candidates = {}
-    for key, rows in votes.items():
-        visible = np.sum([row[1] for row in rows], axis=0)
-        positive = np.sum([row[2] for row in rows], axis=0)
-        candidates[key] = (visible, positive, (positive > 0) & (positive >= .60 * visible))
+    candidates = {key: fuse_votes(rows) for key, rows in votes.items()}
     used_by_types = {}
     for key, (_, _, mask) in candidates.items():
         label = provenance["candidates"][key]["label"]
         used_by_types[label] = used_by_types.get(label, np.zeros(size, dtype=bool)) | mask
-    overlap = np.sum(list(used_by_types.values()), axis=0) > 1 if used_by_types else np.zeros(size, dtype=bool)
+    overlap = conflicting_types(used_by_types, size)
     region_folder = root / "voxel_regions"
     region_folder.mkdir(exist_ok=False)
     regions = []

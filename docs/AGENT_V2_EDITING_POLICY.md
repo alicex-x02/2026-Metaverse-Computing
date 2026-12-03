@@ -1,0 +1,7 @@
+# Operation-specific editing policy
+
+A reversible filled-material substitution uses a 0.55 threshold. It also requires exact component and region IDs, independent connected-surface geometry, an observed reference material compatible with the allowed target block, and identical occupied coordinates. The transaction restricts the patch to its exact mask and at most 400 changed cells. Material names are checked against explicit evidence vocabulary in the policy. Panes, doors, stairs, slabs and railings cannot enter this path.
+
+Localized functional operations use 0.70. Window and door candidates require geometric frame evidence. Doors and other changes affecting structure use 0.80, keep bounded masks, respect initial protection and require Java-compatible state, support and collision checks. Door facing and approach are validated. SAM regions are restricted to reversible occupied material edits. The common 98% silhouettes and exterior thresholds still apply to geometry changes.
+
+The scores are operating thresholds rather than calibrated probabilities. They cannot override the type, evidence, exact mask, material whitelist, protected geometry, functional support or global change budgets. The editor retains the previous state atomically for rollback, and records the actual changed cells, material histogram, evidence, target and validation. The critic evaluates committed changes using the updated preview.

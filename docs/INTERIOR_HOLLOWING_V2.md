@@ -1,0 +1,7 @@
+# Multiscale virtual interior analysis
+
+The original occupancy remains immutable. Two temporary envelopes use horizontal closing at one- and two-voxel scales independently on the X and Z axes, then flood-fill exterior-connected air. The detector retains the common envelope and subtracts uncertain boundaries, the floor, and the near-shell band. Candidate cavities need enough stable air to support the model, or an independently enclosed original core. Functional shapes, glass and their support blocks remain protected. Proposed hollowing is restricted to actual occupied voxels inside the verified core. No virtual closure is exported.
+
+A closed fixture with a one-cell leak produced an analysis envelope that bridges the gap and identifies an interior while keeping the gap absent from the BlockData. On Seem Kirke at 64 blocks, the broad virtual envelope comprised 9,008 cells. There were 576 uncertain cells, and 460 enclosed-air hypotheses agreed between scales. There was no verified interior core after hard constraints. It therefore protected 7,972 occupied voxels and proposed zero removals. No verified floor height or entrance path was available. The floor candidate mask stays empty without that evidence.
+
+See the local interior_v2_comparison.png for occupancy, envelope, uncertainty, core, protection, proposed and actual removals, and the navigation proxy. Actual Minecraft traversal remains untested.

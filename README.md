@@ -100,3 +100,13 @@ python -m scripts.run_experiment_matrix --config configs/experiments/agent_pilot
 위 명령은 실행 설정과 예상 비용을 출력합니다. 실제 실행은 `--live`를 사용하며 결과와 사용량은 로컬 `outputs/experiments/`, `outputs/grounding/`, `outputs/budget/`에 저장합니다. 비교 이미지는 `outputs/reports/agent-pilot/`에 있습니다.
 
 [실제 실행](docs/LLM_LIVE_EXPERIMENT.md) · [GPT 모델 비교](docs/GPT_MODEL_COMPARISON.md) · [SAM 선정](docs/SAM_GROUNDING_SELECTION.md) · [SAM 재현 안내](docs/SAM_GROUNDING_METHOD.md) · [결과 파일과 Method 비교](docs/AGENT_COMPARATIVE_EXPERIMENT.md) · [API 비용](docs/API_BUDGET_REPORT.md)
+
+## M-11 Agent V2
+
+Seem Kirke 파일럿에서 Luna, Terra, Sol이 블록 좌표를 유지하며 타워 외벽 일부를 벽돌로 수정했습니다. Terra를 이 장면의 잠정 모델로 선정했습니다. 자동 MobileSAM 후보를 추가한 Terra 실행의 최종 블록은 기존 Terra 실행과 일치했습니다. 결과 이미지는 로컬 `outputs/reports/agent-v2/`에 있습니다.
+
+```bash
+python -m scripts.run_experiment_matrix --config configs/experiments/agent_v2_matrix.yml --dry-run --live
+```
+
+V2 유료 실행은 기존 `kirke-live-pilot-v1` 장부의 누적 한도를 사용합니다. [실험 결과와 schematic 경로](docs/AGENT_V2_EXPERIMENT.md) · [V2 구조](docs/AGENT_V2_ARCHITECTURE.md) · [GPT 비교](docs/GPT_V2_COMPARISON.md) · [SAM 자동화](docs/SAM_PROMPT_AUTOMATION.md) · [누적 비용](docs/API_BUDGET_REPORT.md)

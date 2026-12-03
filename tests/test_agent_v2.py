@@ -6,12 +6,14 @@ from test_interior_hollowing import volume
 from test_semantic_agent import synthetic_context
 
 from scripts.generate_sam_prompts import prompt
+from scripts.lift_automatic_sam import conflicting_types, fuse_votes
 from src.agents.functional_agent import FunctionalAgent, PlanV2, Step
 from src.agents.functional_tools import Command, EditPolicy, FunctionalEditor
 from src.agents.grounding.candidate_regions import opening_candidates
 from src.agents.grounding.geometry_provider import ground
 from src.agents.grounding.identity import PerceptionV2, RegionAlignment, align
 from src.agents.semantic_editing import Alignment
+from src.experiments.budget import PILOT_CAMPAIGN, BudgetLedger
 from src.experiments.registry import ROOT, read_yaml
 from src.geometry.block_observation import BlockGeometry
 from src.minecraft.interior import virtual_interior_mask
@@ -136,3 +138,30 @@ def test_auto_prompt_uses_visible_candidate_and_competitor():
     assert {ids[y, x] for x, y, label in result["points"] if label} == {7}
     assert {ids[y, x] for x, y, label in result["points"] if not label} == {8}
     assert prompt(ids, np.array([9]), np.array([8])) is None
+
+
+def test_mask_fusion_partial_visibility_and_conflicts():
+    front = (None, np.array([True, True, False, True]), np.array([True, True, False, True]))
+    back = (None, np.array([False, True, False, True]), np.array([False, False, False, True]))
+    visible, positive, wall = fuse_votes([front, back])
+    assert visible.tolist() == [1, 2, 0, 2]
+    assert positive.tolist() == [1, 1, 0, 2]
+    assert wall.tolist() == [True, False, False, True]
+    conflict = conflicting_types({"wall": wall, "roof": np.array([False, True, False, True])}, 4)
+    assert (wall & ~conflict).tolist() == [True, False, False, False]
+
+
+def test_v2_budget_cannot_start_fresh_or_lose_v1_cost(tmp_path):
+    ledger = BudgetLedger(tmp_path / PILOT_CAMPAIGN)
+    data = {"operation": "planning", "model": "gpt-6-luna", "run": "unit"}
+    with pytest.raises(ValueError, match="original persistent"):
+        ledger.reserve(amount=.04, phase="v2_debug", **data)
+    ledger.reserve(amount=.35, phase="debug", **data)
+    ledger.reserve(amount=.12, phase="v2_debug", **data)
+    with pytest.raises(ValueError, match="before any HTTP"):
+        ledger.reserve(amount=.04, phase="v2_debug", **data)
+    from src.experiments.artifacts import load_json
+
+    summary = load_json(ledger.folder / "usage_summary.json")
+    assert summary["accounted_usd"] == .47
+    assert summary["unknown_or_in_progress_pairs"] == 2
