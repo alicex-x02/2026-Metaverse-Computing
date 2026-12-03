@@ -1,6 +1,6 @@
 # Seem Kirke comparative pilot
 
-Method 01 reuses the verified 64-block CPU baseline. Method 02 uses provisional Best GPT Luna. Method 03 supplies the same Luna agent with MobileSAM wall and roof regions. All five baseline and agent conditions used the same initial NPZ with 7,972 blocks, SHA-256 `88a8c2d0fdb11c84ce46e0b9dab29a600d490945e2b98be58ba5732253c22373`. The PLY decoded from the published SOG has SHA-256 is `050caca30819e84ecb7ffb3eaf61a96ce514512ace34c25dff1e703080ae1132`. The common dimensions are 64 × 58 × 26.
+Method 01 reuses the verified 64-block CPU baseline. Method 02 uses provisional Best GPT Luna. Method 03 supplies the same Luna agent with MobileSAM wall and roof regions. All five baseline and agent conditions used the same initial NPZ with 7,972 blocks, SHA-256 `88a8c2d0fdb11c84ce46e0b9dab29a600d490945e2b98be58ba5732253c22373`. The PLY decoded from the published SOG has SHA-256 `050caca30819e84ecb7ffb3eaf61a96ce514512ace34c25dff1e703080ae1132`. The common dimensions are 64 × 58 × 26.
 
 | Result | Baseline | Luna | Luna + MobileSAM |
 | --- | ---: | ---: | ---: |
@@ -8,7 +8,7 @@ Method 01 reuses the verified 64-block CPU baseline. Method 02 uses provisional 
 | Added / removed / material change | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
 | Occupancy IoU vs. initial | 1.0 | 1.0 | 1.0 |
 | 6-connected components | 247 | 247 | 247 |
-| Ratio of isolated single-block components | 2.97% | 2.97% | 2.97% |
+| Share of blocks that are isolated | 2.97% | 2.97% | 2.97% |
 | Registered SAM candidate regions | 0 | 0 | 2 |
 | Accepted semantic associations | n/a | 1 geometric | 1 geometric + 1 registered voxel mask |
 | Functional edits / hollowed blocks | n/a | 0 / 0 | 0 / 0 |
