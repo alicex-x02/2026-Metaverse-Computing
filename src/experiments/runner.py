@@ -1,0 +1,238 @@
+"""Plan and run offline experiments with a shared immutable initial cache."""
+
+import shutil
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter
+from uuid import uuid4
+
+from pydantic import TypeAdapter
+
+from src.agents.grounding.sam_adapter import SamAdapter
+from src.agents.methods import METHODS
+from src.experiments.artifacts import (
+    InitialPlan,
+    ensure_initial,
+    initial_plan,
+    write_json,
+)
+from src.experiments.evaluator import (
+    FUTURE_METRICS,
+    check_geometry,
+    common_validation,
+    evaluate,
+)
+from src.experiments.registry import ROOT, model_settings, read_yaml, scene_settings
+from src.experiments.schemas import (
+    MethodConfig,
+    MethodContext,
+    ModelProfile,
+    Scene,
+    Slug,
+)
+from src.geometry.gaussian_voxelization import sha256_file
+from src.minecraft.block_data import BlockData
+
+SLUG = TypeAdapter(Slug)
+
+
+@dataclass
+class RunPlan:
+    root: Path
+    scene: Scene
+    config_path: Path
+    config: MethodConfig
+    model_request: str | None
+    model: ModelProfile | None
+    resolution: int
+    backend: str
+    seed: int | None
+    initial: InitialPlan | None
+    legacy: dict
+    references: tuple[Path, ...]
+    cameras: Path | None
+    status: str
+    requirements: list[str]
+
+    @property
+    def fingerprint(self) -> str | None:
+        return self.initial.fingerprint if self.initial else None
+
+    def describe(self) -> dict:
+        agent_config = self.root / self.config.agent_config
+        best_config = self.root / self.config.best_model
+        return {
+            "scene_id": self.scene.scene_id, "scene": self.scene.model_dump(mode="json"),
+            "method": self.config.method, "mode": self.config.mode, "experiment_config_path": str(self.config_path),
+            "experiment_config": self.config.model_dump(mode="json"),
+            "model_request": self.model_request, "model_profile": self.model.model_dump(mode="json") if self.model else None,
+            "resolved_model_id": self.model.model_id if self.model else None, "actual_model_id": None,
+            "best_model_record": read_yaml(best_config) if self.model_request == "best" and best_config.is_file() else None,
+            "agent_config_sha256": sha256_file(agent_config) if self.config.method != "baseline" and agent_config.is_file() else None,
+            "resolution": self.resolution, "requested_backend": self.backend,
+            "backend": self.initial.spec["backend"] if self.initial else None,
+            "seed": self.seed, "seed_applied": False,
+            "reference_images": [{"path": str(path), "exists": path.is_file(),
+                                  "sha256": sha256_file(path) if path.is_file() else None} for path in self.references],
+            "camera_metadata": {"path": str(self.cameras), "exists": self.cameras.is_file(),
+                                "sha256": sha256_file(self.cameras) if self.cameras.is_file() else None} if self.cameras else None,
+            "input_fingerprint": self.fingerprint, "initial_identity": self.initial.spec if self.initial else None,
+            "status": self.status, "requirements": self.requirements,
+        }
+
+
+def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
+             model: str | None = None, config_path: Path | None = None, input_dir: Path | None = None,
+             seed: int | None = None, root: Path = ROOT) -> RunPlan:
+    SLUG.validate_python(scene_id)
+    if method not in METHODS or resolution not in {32, 64, 128} or backend not in {"cpu", "auto", "gpu"}:
+        raise ValueError("Unsupported method, resolution or backend.")
+    path = (root / (config_path or Path("configs/experiments") / f"{method}.yml")).resolve()
+    config = MethodConfig.model_validate(read_yaml(path))
+    if config.method != method or ((method == "baseline") != (config.mode == "baseline")):
+        raise ValueError("The configuration method or mode does not match --method.")
+    if (method == "llm_sam") != (config.grounding == "sam"):
+        raise ValueError("Only llm_sam uses the SAM grounding configuration.")
+    scene, legacy = scene_settings(root, config, scene_id, input_dir)
+    request = model or config.model or {"llm": "gpt_a", "llm_sam": "best"}.get(method)
+    if request is not None:
+        SLUG.validate_python(request)
+    if method == "baseline" and request is not None:
+        raise ValueError("Baseline does not accept a model profile.")
+    profile, issue = model_settings(root, config, request)
+    missing = [issue] if issue else []
+    initial = None
+    if scene.status == "pending_input":
+        missing.append(f"Missing Gaussian PLY: {scene.input_ply}")
+    elif resolution not in scene.supported_resolutions:
+        missing.append(f"Resolution {resolution} is not configured for {scene_id}.")
+    elif backend == "gpu":
+        missing.append("GPU backend is disabled in this offline experiment framework.")
+    else:
+        try:
+            initial = initial_plan(root, scene, config.gaussian_config, resolution)
+        except (KeyError, OSError, TypeError, ValueError) as error:
+            missing.append(str(error))
+    if method != "baseline" and not (root / config.agent_config).is_file():
+        missing.append(f"Missing Agent configuration: {root / config.agent_config}")
+    if method == "llm" and config.mode == "live":
+        if profile and (profile.availability_status != "verified" or not profile.model_id):
+            missing.append("The requested profile has no verified API model ID.")
+        missing.append("Live LLM execution is disabled. Use an explicit mock or observation configuration.")
+    status = "blocked" if missing else "ready"
+    if method == "llm_sam":
+        if not missing:
+            status = "not_implemented"
+        missing.append("SAM grounding has no selected implementation.")
+    references = tuple((root / path).resolve() for path in scene.reference_images)
+    cameras = (root / scene.cameras).resolve() if scene.cameras else None
+    return RunPlan(root, scene, path, config, request, profile, resolution, backend, seed, initial,
+                   legacy, references, cameras, status, missing)
+
+
+def _run_id(run_name: str | None) -> str:
+    prefix = f"{SLUG.validate_python(run_name)}-" if run_name else ""
+    return prefix + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex
+
+
+def _finalize_blocked(path: Path, config: dict, status: str, issues: list[str], manifest: dict | None = None) -> dict:
+    status_info = {"status": status, "requirements": issues}
+    write_json(path / "status.json", status_info)
+    write_json(path / "input_manifest.json", manifest if manifest is not None else {
+        "input_fingerprint": config["input_fingerprint"], "identity": config["initial_identity"],
+        "input_ply": config["scene"]["input_ply"], "initial_block_data_sha256": None,
+        "coordinate_transform": None,
+    })
+    write_json(path / "metrics.json", {**FUTURE_METRICS, "method_status": status, "model_usage": None,
+                                       "runtime_seconds": None, "quality": None})
+    write_json(path / "validation_report.json", {"valid": None, "minecraft_in_game": "not_tested"})
+    (path / "error_log.txt").write_text("\n".join(issues) + "\n", encoding="utf-8")
+    return {**status_info, "run_dir": str(path)}
+
+
+def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, requested_repeats: int = 1) -> dict:
+    run_id = _run_id(run_name)
+    profile_path = plan.model_request or "no_model"
+    directory = (output / plan.scene.scene_id / (plan.fingerprint or "unresolved") / f"resolution_{plan.resolution}"
+                 / plan.config.method / profile_path / run_id)
+    directory.mkdir(parents=True, exist_ok=False)
+    config = {**plan.describe(), "run_id": run_id, "requested_repeats": requested_repeats,
+              "reference_images_consumed": False}
+    write_json(directory / "run_config.json", config)
+    if plan.status != "ready":
+        return _finalize_blocked(directory, config, plan.status, plan.requirements)
+    write_json(directory / "status.json", {"status": "running"})
+    manifest = None
+    try:
+        start = perf_counter()
+        cache_dir, manifest, reuse = ensure_initial(plan.root, output, plan.initial, plan.legacy)
+        initial_seconds = round(perf_counter() - start, 6)
+        # Source location and scene metadata belong to this run, even if another scene warmed the cache.
+        manifest = {**manifest, "input_ply": str(plan.scene.input_ply), "cache_usage": reuse,
+                    "cache_dir": str(cache_dir), "scene_id": plan.scene.scene_id}
+        write_json(directory / "input_manifest.json", manifest)
+        method = METHODS[plan.config.method]()
+        with TemporaryDirectory(dir=directory) as scratch:
+            work = Path(scratch) / "input"
+            work.mkdir()
+            for name in ("block_data.npz", "building.schem", "provenance.json"):
+                shutil.copyfile(cache_dir / name, work / name)
+            context = MethodContext(
+                root=plan.root, scene=plan.scene, initial=BlockData.load_npz(work / "block_data.npz"),
+                working_input=work, input_ply=plan.scene.input_ply,
+                coordinate_transform=manifest["coordinate_transform"],
+                reference_images=plan.references, camera_metadata=plan.cameras, config=plan.config,
+                model=plan.model, grounding_provider=SamAdapter() if plan.config.grounding == "sam" else None,
+                seed=plan.seed, output_dir=directory, palette=plan.initial.colors,
+            )
+            start = perf_counter()
+            method.prepare(context)
+            result = method.run(context)
+            result.runtime_seconds = round(perf_counter() - start, 6)
+            if result.status != "completed":
+                return _finalize_blocked(directory, config, result.status, [result.error or result.status], manifest)
+            # Export into the private directory first so a failed validation publishes no final build.
+            draft = Path(scratch) / "result"
+            draft.mkdir()
+            if result.final is None:
+                raise ValueError("Completed method returned no BlockData.")
+            check_geometry(result.final)
+            method.export(result, context, draft)
+            allowed = (set(context.palette) if plan.config.method == "baseline"
+                       else set(read_yaml(plan.root / plan.config.agent_config)["palette"]))
+            validation = common_validation(result.final, draft, allowed, known_initial=context.initial)
+            if not validation["valid"]:
+                raise ValueError(f"Method output failed validation: {validation}")
+            validation.update(result.validation)
+            agent_validation = validation.get("agent")
+            if isinstance(agent_validation, dict) and agent_validation.get("valid") is False:
+                raise ValueError("The existing agent rejected its edited result.")
+            initial = BlockData.load_npz(cache_dir / "block_data.npz")
+            metrics = evaluate(initial, result.final)
+            metrics.update(method_status=result.status, runtime_seconds=result.runtime_seconds,
+                           initial_preparation_seconds=initial_seconds, model_usage=result.model_usage,
+                           schematic_validated=validation["schematic_roundtrip"],
+                           initial_block_data_sha256=manifest["initial_block_data_sha256"],
+                           final_block_data_sha256=sha256_file(draft / "block_data.npz"),
+                           output_file_size_bytes=sum(item.stat().st_size for item in draft.iterdir() if item.is_file()))
+            if result.actions is not None:
+                write_json(draft / "executed_actions.json", result.actions)
+            write_json(draft / "validation_report.json", validation)
+            write_json(draft / "metrics.json", metrics)
+            for item in draft.iterdir():
+                item.rename(directory / item.name)
+        write_json(directory / "status.json", {"status": result.status, "requirements": []})
+        return {"status": result.status, "run_dir": str(directory), "initial_reuse": reuse}
+    except NotImplementedError as error:
+        return _finalize_blocked(directory, config, "not_implemented", [str(error)], manifest)
+    except Exception as error:  # noqa: BLE001 - Record failures at the method boundary so the matrix can continue.
+        return _finalize_blocked(directory, config, "failed", [f"{type(error).__name__}: {error}"], manifest)
+
+
+def execute_plan(plan: RunPlan, output: Path, *, repeats: int = 1, run_name: str | None = None) -> list[dict]:
+    if repeats < 1:
+        raise ValueError("Repeat count must be positive.")
+    count = 1 if plan.config.method == "baseline" or plan.status != "ready" else repeats
+    return [run_once(plan, output, run_name=run_name, requested_repeats=repeats) for _ in range(count)]

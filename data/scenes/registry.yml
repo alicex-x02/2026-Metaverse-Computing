@@ -1,0 +1,111 @@
+scenes:
+  demo-building:
+    display_name: Seem Kirke
+    input_ply: data/reconstruction/incoming/demo-building/point_cloud.ply
+    source_type: sog_decoded_ply
+    source_url: https://superspl.at/scene/e832997f
+    license: CC BY 4.0
+    reference_images: [data/reconstruction/incoming/demo-building/reference_images/seem_reference.webp]
+    cameras: null
+    coordinate_system: data/reconstruction/incoming/demo-building/coordinate_system.json
+    roi: [[-13.2, -28.1, -6.2], [18.5, 0.4, 6.2]]
+    up_axis: "-Y"
+    supported_resolutions: [32, 64, 128]
+    status: available
+    metadata: {evaluation_split: final, study: E-04, reference_type: published_render}
+  demo-train:
+    display_name: Train, 30000 iterations
+    input_ply: data/reconstruction/incoming/demo-train/point_cloud.ply
+    source_type: graphdeco_ply
+    source_url: https://huggingface.co/datasets/Voxel51/gaussian_splatting
+    license: Apache-2.0 (dataset card)
+    reference_images:
+      - data/reconstruction/incoming/demo-train/00001.jpg
+      - data/reconstruction/incoming/demo-train/00002.jpg
+    cameras: null
+    coordinate_system: data/reconstruction/incoming/demo-train/coordinate_system.json
+    roi: [[-3.6, -1.2, -2.35], [2.2, 1.08, 2.45]]
+    up_axis: "-Y"
+    supported_resolutions: [32, 64, 128]
+    status: available
+    metadata: {evaluation_split: development, study: E-03}
+  detroit-observatory:
+    display_name: Detroit Observatory
+    input_ply: data/reconstruction/incoming/detroit-observatory/point_cloud.ply
+    source_type: pending_reconstruction
+    source_url: https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset
+    status: pending_input
+    metadata: {evaluation_split: selection, capture_license: CC BY-NC 4.0}
+  haines-shoe-house:
+    display_name: Haines Shoe House
+    input_ply: data/reconstruction/incoming/haines-shoe-house/point_cloud.ply
+    source_type: pending_reconstruction
+    source_url: https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset
+    status: pending_input
+    metadata: {evaluation_split: final, capture_license: CC BY-NC 4.0}
+  gyeongju-tower:
+    display_name: Gyeongju Tower
+    input_ply: data/reconstruction/incoming/gyeongju-tower/point_cloud.ply
+    source_type: pending_reconstruction
+    source_url: https://huggingface.co/datasets/FUNESWORLD/open-3d-architecture-dataset
+    status: pending_input
+    metadata: {evaluation_split: final, capture_license: CC BY-NC 4.0}
+
+# Previously verified local conversion artifacts. Reused only when all hashes match.
+legacy_conversions:
+  demo-building:
+    '32':
+      directory: outputs/gaussian_conversion/demo-building/resolution_32
+      fingerprint: 0439d558fab69389f91e645d593020a8d83c205bc617e35bfcd1fde90c312151
+      sha256:
+        block_data.npz: d46b1c6becdd167ba338232314e360d10eb971f337c0b6c27303b62ac5bd295c
+        building.schem: 82af4d644953c8de4e06daf7c339199b69c240d68638d5a55889671bc02cbd1f
+        coordinate_transform.json: d19b566f4a6c5f9045ebc40c0a36e1b7c580acb65e2a429cdacd788686361b29
+        conversion_report.json: 50b9dd8447b741e76e6e1055ccd67e49a05da52644d1902a3a72a548aa26705f
+        provenance.json: 726557ff2be4680657a2f1472e438ae3e9929497a067537489562636714a6a31
+    '64':
+      directory: outputs/gaussian_conversion/demo-building/resolution_64
+      fingerprint: 064c55bf02d00de9cbda46496ea549f4b0672f1e6f25afa48aca5ecb754f40af
+      sha256:
+        block_data.npz: 88a8c2d0fdb11c84ce46e0b9dab29a600d490945e2b98be58ba5732253c22373
+        building.schem: dfa1b889a16d760838e79a80fe8cede6bf6356bb95dca33ac4704048062041db
+        coordinate_transform.json: 3078e5e73c8c0a226a3f31b49dfd54922be09fe2eb2b72083867a99d53697a5c
+        conversion_report.json: d89067fea9bbccd9b8a7b03e6a9769d2ec83e772b1dc5cf21207050086e2e99c
+        provenance.json: 726557ff2be4680657a2f1472e438ae3e9929497a067537489562636714a6a31
+    '128':
+      directory: outputs/gaussian_conversion/demo-building/resolution_128
+      fingerprint: aa5375978b2b75ffd000cf06f48caabbeffc57ae3702c2e707a599fc5a7e379c
+      sha256:
+        block_data.npz: 9c718dcd5ca1a164f2308f13d586bea2a0b8db17c3a5bc3adb40e0b2f4da5212
+        building.schem: 4a1d3beaf53a620c9286391e40a2d262c8133799af074a980c3fc5c1f08ee48d
+        coordinate_transform.json: 64141d0959220ca1c460e82d6d33d8882ccef58fd499fcceb41d741fa20fb11f
+        conversion_report.json: 8040ba019a62815bc433d032d389a2ee921ec9dba343cbd35b6790b7f5d5a887
+        provenance.json: 726557ff2be4680657a2f1472e438ae3e9929497a067537489562636714a6a31
+  demo-train:
+    '32':
+      directory: outputs/gaussian_conversion/demo-train/resolution_32
+      fingerprint: b1ae9b0e220393597d1e15e6be95e29954c54f293265543f144c369695bb1fe4
+      sha256:
+        block_data.npz: 455a66960ea563aa75860a3062b5090841ff1dc5fe30e49bce640a735cb3dc93
+        building.schem: 4cd9a74ade4f2de966511554a0b4812ac9c1bc79315df471de08473162ae658d
+        coordinate_transform.json: 8b91db7fa6846884f5da8709d6d3520b6291c9fa31b66f20eef2421b2ad4de34
+        conversion_report.json: a73906a8bfab0be9b2ba0cd293c3a33cca0375d71f6b9bcdde16276e90dbeea2
+        provenance.json: 2829c7058d5328d229b1a9feeb559560a7906cd8a1e0501a555000582a150320
+    '64':
+      directory: outputs/gaussian_conversion/demo-train/resolution_64
+      fingerprint: 24f760f416f9c41bf252b97d622746b58c135680655ef73f976ec6c5507128cf
+      sha256:
+        block_data.npz: 307168ebb27dd7388e61851583278150cb2e037705f4db58c59ae2018f4e4986
+        building.schem: de492b58d82825f1f31507fcb23ff80ef6d8052559215dbba81ea948def096ae
+        coordinate_transform.json: 341b7adaff496cac50948f65c55e304581b097d42b8e1e76f106437ac1432200
+        conversion_report.json: 29ddd3200beb3a1064997808c4ff42a5f1340962490dfd5a69c9aa9b893261f9
+        provenance.json: 2829c7058d5328d229b1a9feeb559560a7906cd8a1e0501a555000582a150320
+    '128':
+      directory: outputs/gaussian_conversion/demo-train/resolution_128
+      fingerprint: 4b2efd95963616cafe9b1451306ce7c04c3ec9537699e7ac0ca9c537371b3f2f
+      sha256:
+        block_data.npz: 107e09fe1bd1943e5f7bf63f70217a7d68e888ef2581e78581831c7367c7a7cd
+        building.schem: 43630ee4fb00c7ae34a635a14de6e54a9529d96144f8b2422ad7b481918a2306
+        coordinate_transform.json: fa3350f7ea0aa87c6b749b140a1ac7162255288e320324dede396eefc88405e3
+        conversion_report.json: 901a756b576d6a947eb72746c2b32e233c7b2092bcdb87a3282195bb11cc950e
+        provenance.json: 2829c7058d5328d229b1a9feeb559560a7906cd8a1e0501a555000582a150320

@@ -1,0 +1,32 @@
+# Placeholders until account-level verification is recorded in a later experiment.
+profiles:
+  gpt_a:
+    provider: openai
+    model_id: null
+    reasoning_effort: medium
+    max_output_tokens: 1600
+    max_tool_calls: 24
+    max_iterations: 2
+    api_budget_usd: 1.0
+    supported_features: []
+    availability_status: pending_verification
+  gpt_b:
+    provider: openai
+    model_id: null
+    reasoning_effort: medium
+    max_output_tokens: 1600
+    max_tool_calls: 24
+    max_iterations: 2
+    api_budget_usd: 1.0
+    supported_features: []
+    availability_status: pending_verification
+  gpt_c:
+    provider: openai
+    model_id: null
+    reasoning_effort: medium
+    max_output_tokens: 1600
+    max_tool_calls: 24
+    max_iterations: 2
+    api_budget_usd: 1.0
+    supported_features: []
+    availability_status: pending_verification
