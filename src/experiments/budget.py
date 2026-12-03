@@ -1,0 +1,69 @@
+"""Persistent request reservations for approved live experiment campaigns."""
+
+import math
+from datetime import UTC, datetime
+from pathlib import Path
+from uuid import uuid4
+
+from src.experiments.artifacts import load_json, write_json
+
+LIMITS = {"debug": .40, "comparison": 1.20, "sam": .80, "verification": .40, "reserve": .20}
+TOTAL = 2.80
+MODELS = {"gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"}
+
+
+class BudgetLedger:
+    def __init__(self, folder: Path):
+        self.folder = folder
+        self.path = folder / "budget_ledger.json"
+
+    def _change(self, change):
+        from fcntl import LOCK_EX, flock
+
+        self.folder.mkdir(parents=True, exist_ok=True)
+        with (self.folder / "ledger.lock").open("ab") as lock:
+            flock(lock.fileno(), LOCK_EX)
+            data = load_json(self.path) if self.path.is_file() else {
+                "target_ceiling_usd": TOTAL, "authorized_ceiling_usd": 3.0, "phase_caps_usd": LIMITS, "requests": [],
+            }
+            result = change(data)
+            write_json(self.path, data)
+            write_json(self.folder / "usage_summary.json", self.summary(data))
+            return result
+
+    @staticmethod
+    def summary(data: dict) -> dict:
+        rows = data["requests"]
+        total = sum(row["accounted_usd"] for row in rows)
+        return {"accounted_usd": round(total, 10), "authorized_remaining_usd": round(3 - total, 10),
+                "working_remaining_usd": round(TOTAL - total, 10),
+                "known_generation_estimate_usd": round(sum(row.get("generation_estimate_usd") or 0 for row in rows), 10),
+                "by_phase": {phase: round(sum(row["accounted_usd"] for row in rows if row["phase"] == phase), 10)
+                             for phase in LIMITS},
+                "unknown_or_in_progress_pairs": sum(row["status"] != "settled" for row in rows)}
+
+    def reserve(self, *, amount: float, phase: str, operation: str, model: str, run: str) -> str:
+        if phase not in LIMITS or model not in MODELS or not math.isfinite(amount) or amount <= 0:
+            raise ValueError("Invalid campaign phase, model or reservation.")
+        token = uuid4().hex
+
+        def commit(data):
+            summary = self.summary(data)
+            if amount + summary["accounted_usd"] > TOTAL or amount + summary["by_phase"][phase] > LIMITS[phase]:
+                raise ValueError(f"Campaign budget blocked {phase}/{operation} before any HTTP request.")
+            data["requests"].append({"id": token, "utc": datetime.now(UTC).isoformat(), "phase": phase,
+                                     "operation": operation, "model": model, "run": run,
+                                     "reserved_usd": amount, "accounted_usd": amount, "status": "reserved"})
+            return token
+
+        return self._change(commit)
+
+    def settle(self, token: str, *, amount: float | None, generation: float | None, rows: list[dict]) -> None:
+        def commit(data):
+            row = next(item for item in data["requests"] if item["id"] == token)
+            row.update(status="settled" if amount is not None else "unknown_cost_reserved",
+                       generation_estimate_usd=generation, actual_http_rows=rows)
+            if amount is not None:
+                row["accounted_usd"] = amount
+
+        self._change(commit)

@@ -54,6 +54,13 @@ class BestModel(StrictConfig):
     status: Literal["pending_evaluation", "selected"] = "pending_evaluation"
     selection_experiment: str | None = None
     selection_metric: str | None = None
+    resolved_model_id: str | None = None
+    selection_scene: str | None = None
+    selection_rationale: str | None = None
+    provisional: bool = True
+    estimated_cost_usd: float | None = None
+    selection_status: Literal["pending", "provisional", "confirmed"] = "pending"
+    evidence: dict[str, str] = Field(default_factory=dict)
 
 
 class MethodConfig(StrictConfig):
@@ -67,6 +74,7 @@ class MethodConfig(StrictConfig):
     agent_config: Path = Path("configs/semantic_editing.yml")
     semantic_agent: Path | None = None
     grounding: Literal["sam"] | None = None
+    sam_manifest: Path | None = None
 
 
 class MatrixMethod(StrictConfig):
@@ -102,6 +110,9 @@ class MethodContext:
     palette: dict
     live_opt_in: bool = False
     voxel_correspondence: Path | None = None
+    campaign_id: str = "kirke-live-pilot-v1"
+    budget_phase: str = "comparison"
+    grounded_regions: tuple = ()
 
 
 @dataclass

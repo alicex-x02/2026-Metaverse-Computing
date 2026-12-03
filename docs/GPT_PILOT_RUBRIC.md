@@ -1,0 +1,5 @@
+# Seem Kirke pilot rubric
+
+Frozen before paid generation. The public Seem Kirke reference shows an elongated church nave, blue-gray pitched roof, a tall brick tower with pointed spire, rounded end, arched dark windows, and a small arched entrance. The masonry is predominantly warm red/brown. An exterior view cannot resolve the interior layout, window depths, camera-to-voxel correspondence or functional passage. [Reference and provenance](https://superspl.at/scene/e832997f)
+
+Exclude runs that fail deterministic block-state or schematic validation. Inspect recognition against the reference element list and inspect actual before/after material proportions and views, giving priority to plausible warm masonry, restrained gray roof materials, silhouette preservation, and no invented or blocked openings. Treat tool failures and unresolved groundings explicitly. A valid abstention is preferable to a confirmed incorrect edit. Room reachability and true grounding IoU are unscored without independent evidence. Use cost and time only to break a quality tie. Any choice is provisional for this scene and protocol.

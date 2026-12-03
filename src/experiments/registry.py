@@ -59,4 +59,6 @@ def model_settings(root: Path, config: MethodConfig, requested: str | None) -> t
         raise ValueError("Model registry key and profile_id differ.")
     if use_best and (profile.availability_status != "verified" or not profile.model_id):
         return None, "The selected best profile has no verified model ID."
+    if use_best and best.resolved_model_id and best.resolved_model_id != profile.model_id:
+        return None, "The registry model ID differs from the selected best model record."
     return profile, None

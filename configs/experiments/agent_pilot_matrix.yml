@@ -1,0 +1,10 @@
+scenes: [demo-building]
+resolutions: [64]
+backend: cpu
+methods:
+  - id: baseline
+  - id: llm
+    models: [gpt_a, gpt_b, gpt_c]
+  - id: llm_sam
+    models: [best]
+repeats: 1

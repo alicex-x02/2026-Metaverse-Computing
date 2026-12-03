@@ -10,9 +10,10 @@ from uuid import uuid4
 
 from pydantic import TypeAdapter
 
+from src.agents.functional_tools import EditPolicy
 from src.agents.grounding.sam_adapter import SamAdapter
 from src.agents.methods import METHODS
-from src.agents.openai_client import load_settings
+from src.agents.openai_client import GenerationBudget, load_settings
 from src.experiments.artifacts import (
     InitialPlan,
     ensure_initial,
@@ -20,6 +21,7 @@ from src.experiments.artifacts import (
     load_json,
     write_json,
 )
+from src.experiments.budget import LIMITS, MODELS, TOTAL
 from src.experiments.evaluator import (
     FUTURE_METRICS,
     check_geometry,
@@ -59,6 +61,8 @@ class RunPlan:
     status: str
     requirements: list[str]
     live_opt_in: bool = False
+    campaign_id: str = "kirke-live-pilot-v1"
+    budget_phase: str = "comparison"
 
     @property
     def fingerprint(self) -> str | None:
@@ -74,6 +78,8 @@ class RunPlan:
             "model_request": self.model_request, "model_profile": self.model.model_dump(mode="json") if self.model else None,
             "resolved_model_id": self.model.model_id if self.model and self.config.mode == "live" else None,
             "actual_model_id": None, "live_opt_in": self.live_opt_in,
+            "campaign_id": self.campaign_id, "budget_phase": self.budget_phase,
+            "cost_preflight": self.cost_preflight(),
             "best_model_record": read_yaml(best_config) if self.model_request == "best" and best_config.is_file() else None,
             "agent_config_sha256": sha256_file(agent_config) if self.config.method != "baseline" and agent_config.is_file() else None,
             "resolution": self.resolution, "requested_backend": self.backend,
@@ -87,11 +93,37 @@ class RunPlan:
             "status": self.status, "requirements": self.requirements,
         }
 
+    def cost_preflight(self) -> dict | None:
+        if (self.config.mode != "live" or not self.config.semantic_agent or not self.model
+                or self.model.model_id not in MODELS):
+            return None
+        path = self.root / self.config.semantic_agent
+        if not path.is_file() or not (self.root / "configs/openai.yml").is_file():
+            return None
+        prices = load_settings(self.root).prices
+        if self.model.model_id not in prices:
+            return None
+        policy = EditPolicy.model_validate(read_yaml(self.root / read_yaml(path)["policy"]))
+        tokens = min(policy.max_output_tokens, self.model.max_output_tokens)
+        bound = GenerationBudget(policy.max_input_tokens, self.model.api_budget_usd).estimate(
+            prices[self.model.model_id], policy.max_input_tokens, tokens,
+        )
+        pairs = min(policy.max_requests // 2, 3 + min(policy.max_feedback_iterations, self.model.max_iterations))
+        return {"max_input_tokens_per_generation": policy.max_input_tokens, "max_output_tokens_per_generation": tokens,
+                "max_http_requests_in_current_flow": 2 * pairs, "reservation_per_pair_usd": bound,
+                "raw_maximum_for_current_flow_usd": round(pairs * bound, 8),
+                "run_cap_usd": self.model.api_budget_usd, "phase_cap_usd": LIMITS[self.budget_phase],
+                "campaign_target_cap_usd": TOTAL}
+
 
 def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
              model: str | None = None, config_path: Path | None = None, input_dir: Path | None = None,
-             seed: int | None = None, root: Path = ROOT, live_opt_in: bool = False) -> RunPlan:
+             seed: int | None = None, root: Path = ROOT, live_opt_in: bool = False,
+             campaign_id: str = "kirke-live-pilot-v1", budget_phase: str = "comparison") -> RunPlan:
     SLUG.validate_python(scene_id)
+    SLUG.validate_python(campaign_id)
+    if budget_phase not in LIMITS:
+        raise ValueError("Unknown campaign budget phase.")
     if method not in METHODS or resolution not in {32, 64, 128} or backend not in {"cpu", "auto", "gpu"}:
         raise ValueError("Unsupported method, resolution or backend.")
     path = (root / (config_path or Path("configs/experiments") / f"{method}.yml")).resolve()
@@ -124,26 +156,30 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         missing.append(f"Missing Agent configuration: {root / config.agent_config}")
     if config.semantic_agent and not (root / config.semantic_agent).is_file():
         missing.append(f"Missing functional Agent configuration: {root / config.semantic_agent}")
-    if method == "llm" and config.mode == "live":
+    sam_path = root / config.sam_manifest if config.sam_manifest else None
+    sam_ready = method == "llm_sam" and sam_path is not None and sam_path.is_file()
+    if (method == "llm" or sam_ready) and config.mode == "live":
         if not profile or profile.availability_status != "verified" or not profile.model_id:
             missing.append("The requested profile has no verified API model ID.")
         elif live_opt_in:
             settings = load_settings(root)
             if settings.api_key is None or profile.model_id not in settings.prices:
                 missing.append("Live execution requires an API key and an explicitly priced model.")
+            if profile.model_id not in MODELS:
+                missing.append("The model is outside the approved pilot model list.")
             if profile.provider != "openai" or not {"image_input", "structured_outputs"} <= set(profile.supported_features):
                 missing.append("Live execution requires an OpenAI profile with declared multimodal Structured Outputs support.")
         if not (config.semantic_agent and live_opt_in):
             missing.append("Live LLM execution requires a functional Agent configuration and --live opt-in.")
     status = "blocked" if missing else "ready"
-    if method == "llm_sam":
+    if method == "llm_sam" and not sam_ready:
         if not missing:
             status = "not_implemented"
-        missing.append("SAM grounding has no selected implementation.")
+        missing.append("Registered MobileSAM artifacts are missing. Run CPU inference and mask lifting first.")
     references = tuple((root / path).resolve() for path in scene.reference_images)
     cameras = (root / scene.cameras).resolve() if scene.cameras else None
     return RunPlan(root, scene, path, config, request, profile, resolution, backend, seed, initial,
-                   legacy, references, cameras, status, missing, live_opt_in)
+                   legacy, references, cameras, status, missing, live_opt_in, campaign_id, budget_phase)
 
 
 def _run_id(run_name: str | None) -> str:
@@ -202,9 +238,11 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
                 working_input=work, input_ply=plan.scene.input_ply,
                 coordinate_transform=manifest["coordinate_transform"],
                 reference_images=plan.references, camera_metadata=plan.cameras, config=plan.config,
-                model=plan.model, grounding_provider=SamAdapter() if plan.config.grounding == "sam" else None,
+                model=plan.model,
+                grounding_provider=SamAdapter(plan.root / plan.config.sam_manifest) if plan.config.sam_manifest else None,
                 seed=plan.seed, output_dir=directory, palette=plan.initial.colors,
                 live_opt_in=plan.live_opt_in,
+                campaign_id=plan.campaign_id, budget_phase=plan.budget_phase,
                 voxel_correspondence=Path(manifest["origin"].get("path", cache_dir)) / "voxel_data.npz",
             )
             start = perf_counter()
@@ -222,7 +260,7 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
             method.export(result, context, draft)
             allowed = (set(context.palette) if plan.config.method == "baseline"
                        else set(read_yaml(plan.root / plan.config.agent_config)["palette"]))
-            if plan.config.semantic_agent and plan.config.method == "llm":
+            if plan.config.semantic_agent and plan.config.method != "baseline":
                 allowed |= set(functional_registry())
             validation = common_validation(result.final, draft, allowed, known_initial=context.initial)
             if not validation["valid"]:

@@ -12,8 +12,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from pydantic import Field
 
-from src.agents.functional_tools import Command, EditPolicy, FunctionalEditor
-from src.agents.grounding.geometry_provider import geometry_candidates, ground
+from src.agents.functional_tools import Command, EditPolicy, FunctionalEditor, Patch
+from src.agents.grounding.geometry_provider import cells, geometry_candidates, ground
 from src.agents.observation.gaussian_query import GaussianQuery
 from src.agents.openai_client import (
     AgentSettings,
@@ -29,6 +29,7 @@ from src.agents.semantic_editing import (
     validate_observation_evidence,
 )
 from src.experiments.artifacts import write_json
+from src.experiments.budget import MODELS, BudgetLedger
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult, MethodContext
 from src.geometry.block_observation import BlockGeometry, bounding_box
@@ -77,6 +78,26 @@ def json_lines(path: Path, rows: list[dict]) -> None:
     path.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
 
 
+def normalize_evidence(summary: SemanticSummary, supplied: set[str]) -> list[dict]:
+    """Downgrade unsupported citations while retaining the raw response separately."""
+    observations = [summary.building_type, summary.building_function, summary.architectural_style,
+                    summary.overall_shape, *summary.material_palette, *summary.color_palette,
+                    *summary.spatial_relationships, *(c.evidence for c in summary.semantic_components)]
+    corrections = []
+    summary.supporting_image_ids = [image for image in summary.supporting_image_ids if image in supplied]
+    for item in observations:
+        invalid = set(item.image_ids) - supplied
+        if invalid or (item.status == "observed" and not item.image_ids):
+            corrections.append({"description": item.description, "invalid_ids": sorted(invalid),
+                                "previous_status": item.status})
+            item.image_ids = [image for image in item.image_ids if image in supplied]
+            item.status = "unknown" if not item.image_ids else "inferred"
+            if not item.image_ids:
+                item.confidence = 0
+    validate_observation_evidence(summary, supplied)
+    return corrections
+
+
 class LiveDecision:
     """Reserve an upper bound before each no-retry token count/generation pair."""
 
@@ -90,21 +111,30 @@ class LiveDecision:
         settings.agents["functional_editing"] = AgentSettings(model=profile.model_id,
                                                             reasoning_effort=profile.reasoning_effort)
         self.price = settings.prices.get(profile.model_id)
-        if self.price is None:
-            raise ValueError("Live execution requires an explicitly configured model price.")
+        if self.price is None or profile.model_id not in MODELS:
+            raise ValueError("Live execution requires an approved pilot model with a configured price.")
         self.policy, self.profile = policy, profile
         self.max_tokens = min(policy.max_output_tokens, profile.max_output_tokens)
         self.log = output / "api_usage.jsonl"
         self.client = OpenAIClient(settings, self.log)
         self.reserved = 0.0
         self.calls = []
+        self.ledger = BudgetLedger(context.root / "outputs/budget" / context.campaign_id)
+        self.phase, self.run_id = context.budget_phase, context.output_dir.name
+        self.responses = context.output_dir / "live_responses"
+
+    def _rows(self) -> list[dict]:
+        return [json.loads(line) for line in self.log.read_text(encoding="utf-8").splitlines()] if self.log.is_file() else []
 
     def request(self, phase: str, prompt: str, schema, images: tuple[str, ...]):
         budget = GenerationBudget(self.policy.max_input_tokens, self.profile.api_budget_usd - self.reserved)
         reserve = budget.estimate(self.price, budget.max_input_tokens, self.max_tokens)
         if 2 * (len(self.calls) + 1) > self.policy.max_requests or self.reserved + reserve > self.profile.api_budget_usd:
             raise ValueError("API request or estimated cost ceiling reached before sending.")
+        token = self.ledger.reserve(amount=reserve, phase=self.phase, operation=phase,
+                                    model=self.profile.model_id, run=self.run_id)
         self.reserved += reserve
+        offset = len(self._rows())
         started = perf_counter()
         call = {"phase": phase, "reserved_upper_usd": reserve, "status": "error"}
         self.calls.append(call)
@@ -115,11 +145,21 @@ class LiveDecision:
             raise RuntimeError(f"Live {phase} failed ({type(error).__name__}).") from None
         finally:
             call["seconds"] = round(perf_counter() - started, 6)
+            rows = self._rows()[offset:]
+            observed = next((r["estimated_cost_usd"] for r in rows if r["endpoint"] == "responses"), None)
+            counted = next((r["input_tokens"] for r in rows if r["endpoint"] == "responses.input_tokens.count"), None)
+            actual = None
+            if observed is not None and counted is not None:
+                actual = 1.1 * (observed + counted * max(self.price.input, self.price.cache_write) / 1_000_000)
+                self.reserved += actual - reserve
+            self.ledger.settle(token, amount=actual, generation=observed, rows=rows)
         call["status"] = "completed"
+        self.responses.mkdir(exist_ok=True)
+        write_json(self.responses / f"{len(self.calls):02}_{phase}.json", value.model_dump(mode="json"))
         return value
 
     def usage(self) -> dict:
-        rows = [json.loads(line) for line in self.log.read_text().splitlines()] if self.log.is_file() else []
+        rows = self._rows()
         generation = [row for row in rows if row["endpoint"] == "responses"]
         estimates = [row["estimated_cost_usd"] for row in generation]
         counts = {}
@@ -130,7 +170,7 @@ class LiveDecision:
                 "requests": len(rows), "generation_requests": len(generation), "retry_count": 0,
                 **counts, "cost_usd": sum(estimates) if estimates and all(v is not None for v in estimates) else None,
                 "cost_basis": "published rates estimate, not invoice; token counting reserved in the upper bound",
-                "reserved_upper_usd": self.reserved, "calls": self.calls}
+                "campaign_accounted_usd": self.reserved, "calls": self.calls}
 
 
 class FunctionalAgent:
@@ -143,6 +183,10 @@ class FunctionalAgent:
             policy.max_tool_calls = min(policy.max_tool_calls, context.model.max_tool_calls)
             policy.max_feedback_iterations = min(policy.max_feedback_iterations, context.model.max_iterations)
         candidates = regions if regions is not None else geometry_candidates(context.initial)
+        for region in context.grounded_regions:
+            candidates[region.region_id] = Patch(
+                cells(region.voxel_coordinates), region.label, region.label, registered_mask=region.evidence,
+            )
         self.editor = FunctionalEditor(context.initial, candidates, policy, self.opts["materials"],
                                        read_yaml(context.root / self.opts["tools"]))
         self.query = GaussianQuery(context.input_ply, context.coordinate_transform, context.initial.dimensions,
@@ -274,7 +318,8 @@ class FunctionalAgent:
         images = source_images + tuple(image_input(path) for path in [*initial.values(), overlay]) if live else ()
         if live:
             semantic = live.request("perception", self._prompt("perception", observation), SemanticSummary, images)
-            validate_observation_evidence(semantic, {row["id"] for row in file_info})
+            corrections = normalize_evidence(semantic, {row["id"] for row in file_info} | set(initial) | {"overlay"})
+            write_json(out / "semantic_evidence_corrections.json", corrections)
             plan = live.request("planning", self._prompt("planning", {
                 **observation, "semantic": semantic.model_dump(mode="json"), "tools_by_stage": self.editor.tools,
                 "allowed_materials": self.editor.materials, "command_schema": Command.model_json_schema(),
@@ -300,9 +345,11 @@ class FunctionalAgent:
     def _save_grounding(self, semantic, plan: Plan, file_info: list[dict], live: bool) -> None:
         out = self.output
         source_ids = {row["id"] for row in file_info}
+        voxel_ids = set(VIEWS) | {"overlay"}
         components = {c.label: c for c in semantic.semantic_components if c.evidence.status != "unknown"
-                      and c.evidence.image_ids and set(c.evidence.image_ids) <= source_ids}
-        grounding = ground(self.editor.regions, plan.alignments, source_ids, set(components))
+                      and set(c.evidence.image_ids) & source_ids
+                      and set(c.evidence.image_ids) <= source_ids | voxel_ids}
+        grounding = ground(self.editor.regions, plan.alignments, source_ids, set(components), voxel_ids)
         write_json(out / "semantic_perception.json", {"mode": "live" if live else self.context.config.mode,
                                                      **semantic.model_dump(mode="json")})
         write_json(out / "initial_plan.json", plan.model_dump(mode="json"))
@@ -319,10 +366,12 @@ class FunctionalAgent:
                           "candidate_materials": self.editor.materials.get(patch.label, []), "evidence": patch.evidence,
                           "confidence": patch.confidence, "observation_status": item.evidence.status if item else "unknown",
                           "editable": patch.confidence >= self.editor.policy.min_confidence,
-                          "registration_status": "geometry_inferred" if patch.evidence else "unresolved"})
+                          "registration_status": ("registered_voxel_mask" if patch.registered_mask else
+                                                  "geometry_inferred" if patch.evidence else "unresolved"),
+                          **({"registered_mask": patch.registered_mask} if patch.registered_mask else {})})
         write_json(out / "semantic_scene_graph.json", {"building_type": semantic.building_type.description, "components": graph})
         self.semantic_counts = {"detected": len(semantic.semantic_components),
-                                "grounded": sum(row["registration_status"] == "geometry_inferred" for row in grounding),
+                                "grounded": sum(row["registration_status"] != "unresolved" for row in grounding),
                                 "unresolved": sum(row["registration_status"] == "unresolved" for row in grounding)}
 
     def _feedback(self, live: LiveDecision | None, source_images: tuple[str, ...]) -> None:

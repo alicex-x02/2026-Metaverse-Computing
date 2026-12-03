@@ -88,3 +88,15 @@ python -m src.agents.semantic_perception "$photo" --output "$result" --verify
 Windows 설치와 WSL 연결 절차는 [Minecraft 설정 문서](docs/MINECRAFT_SETUP.md)를 참고하세요.
 
 향후 모델 출력은 블록 ID와 정수 좌표를 담은 구조화된 건축 계획으로 받습니다. 실행 전에 블록 허용 목록, 좌표 범위, 배치 수 한도를 검증하고 같은 계획을 Mock World에서 먼저 적용합니다. 실제 월드 쓰기는 제한된 건축 API를 통해 수행합니다. 임의 Python 실행은 현재 흐름에 포함하지 않으며, 향후 실행 기능이 필요하면 파일과 네트워크 접근을 제한하고 시간·메모리 한도를 적용하는 격리 환경에서 별도로 다룹니다.
+
+## Seem Kirke Agent 실험
+
+Seem Kirke 64블록 Baseline을 기준으로 Luna, Terra, Sol과 Luna + MobileSAM을 실제 API로 실행했습니다. MobileSAM은 CPU에서 등록된 복셀 뷰를 분할했습니다. 네 유료 실행 모두 검증과 schematic 생성을 완료했고, 최종 블록은 초기 7,972개와 일치했습니다.
+
+```bash
+python -m scripts.run_experiment_matrix --config configs/experiments/agent_pilot_matrix.yml --dry-run --live
+```
+
+위 명령은 실행 설정과 예상 비용을 출력합니다. 실제 실행은 `--live`를 사용하며 결과와 사용량은 로컬 `outputs/experiments/`, `outputs/grounding/`, `outputs/budget/`에 저장합니다. 비교 이미지는 `outputs/reports/agent-pilot/`에 있습니다.
+
+[실제 실행](docs/LLM_LIVE_EXPERIMENT.md) · [GPT 모델 비교](docs/GPT_MODEL_COMPARISON.md) · [SAM 선정](docs/SAM_GROUNDING_SELECTION.md) · [SAM 재현 안내](docs/SAM_GROUNDING_METHOD.md) · [결과 파일과 Method 비교](docs/AGENT_COMPARATIVE_EXPERIMENT.md) · [API 비용](docs/API_BUDGET_REPORT.md)

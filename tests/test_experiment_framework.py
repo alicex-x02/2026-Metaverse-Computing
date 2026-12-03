@@ -28,7 +28,7 @@ def workspace(tmp_path):
     root = tmp_path / "project"
     for name in ("configs/gaussian_conversion.yml", "configs/semantic_editing.yml", "configs/models/registry.yml",
                  "configs/models/best_model.yml", "configs/experiments/baseline.yml", "configs/experiments/llm.yml",
-                 "configs/experiments/llm_sam.yml"):
+                 "configs/experiments/llm_sam.yml", "configs/agents/semantic_agent.yml", "configs/agents/editing_policy.yml"):
         put(root / name, read_yaml(ROOT / name))
     put(root / "data/scenes/registry.yml", {"scenes": {
         "new-scene": {"display_name": "Fixture", "source_type": "synthetic",
@@ -85,6 +85,7 @@ def test_new_scene_and_changed_source_have_distinct_identity(workspace):
 
 
 def test_matrix_model_profiles_and_best_status(workspace):
+    put(workspace / "configs/models/best_model.yml", {"status": "pending_evaluation"})
     cfg = read_yaml(ROOT / "configs/experiments/example_matrix.yml")
     cfg.update(scenes=["new-scene", "waiting"])
     output = workspace / "matrix"
@@ -142,5 +143,5 @@ def test_grounding_indices_bound_to_expected_initial_geometry(tmp_path):
     region.voxel_coordinates = np.array([[3, 0, 0]])
     with pytest.raises(ValueError, match="local coordinates"):
         region.check_registration(ctx, 1)
-    with pytest.raises(NotImplementedError, match="no selected implementation"):
+    with pytest.raises(NotImplementedError, match="No registered MobileSAM results"):
         SamAdapter().ground(ctx)

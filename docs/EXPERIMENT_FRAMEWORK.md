@@ -12,7 +12,7 @@ Scene registry → Gaussian PLY → Existing converter → Initial BlockData cac
 | --- | --- |
 | `baseline` | 동일한 초기 NPZ를 결과로 보존하고 schematic을 내보내 재로드합니다. |
 | `llm` | 새 semantic·functional Agent를 실행합니다. `live`에 검증된 모델과 `--live`가 필요합니다. `semantic_agent` 설정을 생략하면 기존 `mock`·`observation` 실행기를 사용합니다. |
-| `llm_sam` | `best`가 미선정이면 차단하고 선정 이후에도 SAM provider가 구현되기 전에는 `not_implemented`를 기록합니다. |
+| `llm_sam` | 검증된 MobileSAM 복셀 영역을 기존 Agent에 추가합니다. 실제 실행 전 선택 모델, `--live`, 초기 NPZ와 일치하는 grounding manifest가 필요합니다. |
 
 ## 로컬 실행
 

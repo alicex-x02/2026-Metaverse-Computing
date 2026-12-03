@@ -88,7 +88,8 @@ def geometry_candidates(data: BlockData) -> dict[str, Patch]:
     return candidates
 
 
-def ground(regions: dict[str, Patch], alignments, image_ids: set[str], components: set[str]) -> list[dict]:
+def ground(regions: dict[str, Patch], alignments, image_ids: set[str], components: set[str],
+           voxel_view_ids: set[str] | None = None) -> list[dict]:
     results = []
     seen = set()
     for alignment in alignments:
@@ -100,11 +101,15 @@ def ground(regions: dict[str, Patch], alignments, image_ids: set[str], component
             )
             evidence = set(alignment.supporting_image_ids)
             valid = (allowed and region_id not in seen and alignment.component in components
-                     and alignment.status == "inferred" and evidence and evidence <= image_ids)
+                     and alignment.status == "inferred" and bool(evidence & image_ids)
+                     and evidence <= image_ids | (voxel_view_ids or set()))
             if valid:
                 patch.label = alignment.component
                 patch.confidence = alignment.confidence
                 patch.evidence = tuple(sorted(evidence))
                 seen.add(region_id)
-            results.append({**entry, "region_id": region_id, "registration_status": "geometry_inferred" if valid else "unresolved"})
+            status = "unresolved"
+            if valid:
+                status = "registered_voxel_mask" if patch.registered_mask else "geometry_inferred"
+            results.append({**entry, "region_id": region_id, "registration_status": status})
     return results

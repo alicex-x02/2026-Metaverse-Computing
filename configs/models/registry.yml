@@ -4,7 +4,7 @@ profiles:
     provider: openai
     model_id: gpt-6-luna
     reasoning_effort: medium
-    max_output_tokens: 1600
+    max_output_tokens: 2800
     max_tool_calls: 24
     max_iterations: 2
     api_budget_usd: 1.0
@@ -14,7 +14,7 @@ profiles:
     provider: openai
     model_id: gpt-6.1-terra
     reasoning_effort: medium
-    max_output_tokens: 1600
+    max_output_tokens: 2800
     max_tool_calls: 24
     max_iterations: 2
     api_budget_usd: 1.0
@@ -24,7 +24,7 @@ profiles:
     provider: openai
     model_id: gpt-6.2-sol
     reasoning_effort: medium
-    max_output_tokens: 1600
+    max_output_tokens: 2800
     max_tool_calls: 24
     max_iterations: 2
     api_budget_usd: 1.0

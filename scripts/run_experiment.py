@@ -22,16 +22,22 @@ def main() -> None:
     parser.add_argument("--run-name")
     parser.add_argument("--output", type=Path, default=ROOT / "outputs/experiments")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--live", action="store_true", help="Explicit opt-in to paid generation for Method 02 live mode.")
+    parser.add_argument("--live", action="store_true", help="Explicit opt-in to paid generation for Method 02 or 03.")
+    parser.add_argument("--campaign", default="kirke-live-pilot-v1")
+    parser.add_argument("--budget-phase", choices=("debug", "comparison", "sam", "verification", "reserve"))
     args = parser.parse_args()
     try:
         if args.repeat < 1:
             raise ValueError("Repeat count must be positive.")
         plan = plan_run(args.scene, args.method, args.resolution, args.backend, input_dir=args.input_dir,
-                        model=args.model, config_path=args.config, seed=args.seed, live_opt_in=args.live)
+                        model=args.model, config_path=args.config, seed=args.seed, live_opt_in=args.live,
+                        campaign_id=args.campaign, budget_phase=args.budget_phase or
+                        ("sam" if args.method == "llm_sam" else "comparison"))
         if args.dry_run:
             print(json.dumps({**plan.describe(), "requested_repeats": args.repeat}, ensure_ascii=False, indent=2))
             return
+        if args.live:
+            print(json.dumps(plan.describe(), ensure_ascii=False, indent=2), flush=True)
         results = execute_plan(plan, args.output.resolve(), repeats=args.repeat, run_name=args.run_name)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(2, f"{error}\n")

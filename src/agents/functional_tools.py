@@ -68,6 +68,7 @@ class Patch:
     confidence: float = 0
     evidence: tuple[str, ...] = ()
     facing: str | None = None
+    registered_mask: dict | None = None
 
 
 class FunctionalEditor:
@@ -267,6 +268,8 @@ class FunctionalEditor:
                            "confidence": patch.confidence, "facing": patch.facing,
                            "min": bounds.min(axis=0).tolist(), "max": bounds.max(axis=0).tolist(),
                            "materials": dict(Counter(kind(self.blocks.get(p, EMPTY)) for p in patch.cells))}
+            if patch.registered_mask:
+                result[key]["registered_mask"] = patch.registered_mask
         return result
 
     def call(self, stage: str, command: Command, observe=None) -> dict:
