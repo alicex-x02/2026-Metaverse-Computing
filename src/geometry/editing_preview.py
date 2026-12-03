@@ -25,6 +25,34 @@ def canvas(title: str, subtitle: str) -> tuple[Image.Image, ImageDraw.ImageDraw]
     return image, draw
 
 
+def montage(paths: list[tuple[str, Path]], path: Path, columns: int, width: int, height: int) -> None:
+    rows = (len(paths) + columns - 1) // columns
+    output = Image.new("RGB", (width * columns, (height + 30) * rows), "#e6ebf2")
+    draw = ImageDraw.Draw(output)
+    for i, (label, source) in enumerate(paths):
+        col, row = i % columns, i // columns
+        left, top = width * col, (height + 30) * row
+        with Image.open(source) as image:
+            ratio = min(width / image.width, height / image.height)
+            resized = image.convert("RGB").resize((int(image.width * ratio), int(image.height * ratio)),
+                                                 Image.Resampling.LANCZOS)
+        output.paste(resized, (left + (width - resized.width) // 2, top + 25))
+        draw.text((left + 5, top + 5), label, fill=INK)
+    output.save(path)
+
+
+def render_multiview_sheet(data: BlockData, tag: str, output: Path, palette: dict) -> Path:
+    images = []
+    for view in VIEWS:
+        path = output / f"{tag}_{view}.png"
+        if not path.exists():
+            render_view(data, view, path, palette)
+        images.append((view.title(), path))
+    sheet = output / f"{tag}_multiview.png"
+    montage(images, sheet, 3, 440, 335)
+    return sheet
+
+
 def render_view(data: BlockData, view: str, path: Path, palette: dict,
                 *, masks: dict[str, np.ndarray] | None = None, diff: dict | None = None) -> dict:
     direction = VIEWS[view]

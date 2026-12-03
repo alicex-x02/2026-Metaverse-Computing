@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from src.agents.editing_tools import TOOLS, EditingTools
 from src.agents.openai_client import GenerationBudget, OpenAIClient
 from src.agents.semantic_perception import load_perception
+from src.geometry.editing_preview import montage, render_multiview_sheet, render_view
 
 
 class Structured(BaseModel):
@@ -60,6 +61,30 @@ class EditPlan(Structured):
     edits: list[Edit]
 
 
+class Alignment(Structured):
+    component: str
+    region_ids: list[str]
+    supporting_image_ids: list[str]
+    evidence: str
+    status: Literal["inferred", "unknown"]
+    confidence: float = Field(ge=0, le=1)
+
+
+class GroundedPlan(EditPlan):
+    alignments: list[Alignment]
+
+
+class VisualReview(Structured):
+    improvements: list[str]
+    remaining_mismatches: list[str]
+    limitations: list[str]
+    verdict: Literal["improved", "mixed", "regressed", "uncertain"]
+
+
+def png_inputs(*paths: Path) -> tuple[str, ...]:
+    return tuple("data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii") for path in paths)
+
+
 def unknown(description: str = "Unknown from supplied evidence") -> Observation:
     return Observation(description=description, status="unknown", confidence=0, image_ids=[])
 
@@ -97,15 +122,18 @@ def live_summary(client: OpenAIClient, agent: str, photos: list[dict], budget: f
     prompt = ("Analyze the visible subject in these reference photos for semantic architectural editing. "
               f"Images are in this exact ID order: {ids}. Cite image_ids from that list for every observation. "
               "Separate directly observed facts from inferred use, styles or materials. Mark unknown parts explicitly; "
-              "describe relative spatial relationships without inventing coordinates. Avoid background structures.")
-    key = hashlib.sha256(json.dumps([prompt, client.settings.resolve(agent), SemanticSummary.model_json_schema(),
+              "describe relative spatial relationships without inventing coordinates. Separate nearby architecture when "
+              "its relationship to the subject is unclear. Describe placements and apparent materials of visible "
+              "windows, entrances, walls, roof and distinctive elements when present. Keep citations concise.")
+    detail = "high"
+    key = hashlib.sha256(json.dumps([prompt, detail, client.settings.resolve(agent), SemanticSummary.model_json_schema(),
                                     [photo["sha256"] for photo in photos]], sort_keys=True).encode()).hexdigest()
     cached = cache_dir / f"{key}.json"
     if cached.is_file():
         return SemanticSummary.model_validate_json(cached.read_text(encoding="utf-8")), "cached_live_multiview"
     images = tuple("data:image/jpeg;base64," + base64.b64encode(Path(p["path"]).read_bytes()).decode() for p in photos)
-    result = client.generate(agent, prompt, image_urls=images, image_detail="low", schema=SemanticSummary,
-                             budget=GenerationBudget(12_288, budget), max_output_tokens=2_000)
+    result = client.generate(agent, prompt, image_urls=images, image_detail=detail, schema=SemanticSummary,
+                             budget=GenerationBudget(24_576, budget), max_output_tokens=5_000)
     assert isinstance(result, SemanticSummary)
     evidence = [result.building_type, result.building_function, result.architectural_style, result.overall_shape,
                 *result.material_palette, *result.color_palette, *result.spatial_relationships,
@@ -213,17 +241,42 @@ class LivePlanner:
         candidates = tools.call("list_regions", {}).data
         state = tools.call("get_building_summary", {}).data
         palette = tools.call("get_available_block_palette", {}).data
-        overlays = [tools.output / "semantic_regions_preview.png", tools.output / "before_front.png"]
-        images = tuple("data:image/png;base64," + base64.b64encode(path.read_bytes()).decode() for path in overlays)
-        prompt = ("Plan conservative material-only edits for these geometry candidate regions. First image is the "
-                  "region overlay and second is the front view. Photo registration is unverified. Use only existing "
-                  "region IDs and allowed block IDs. Skip regions with weak evidence. Do not mark uncertain "
-                  "windows or other precise structures as confirmed. Return at most six edits.\n"
+        overlays = []
+        for view in ("isometric", "back", "top"):
+            path = tools.output / f"regions_{view}.png"
+            render_view(tools.source, view, path, tools.colors(), masks=tools.masks)
+            overlays.append((view, path))
+        region_sheet = tools.output / "region_multiview.png"
+        montage(overlays, region_sheet, 3, 430, 330)
+        image_paths = [region_sheet, tools.output / "before_multiview.png"]
+        reference = tools.output / "reference_images.png"
+        if reference.is_file():
+            image_paths.append(reference)
+        prompt = ("Plan conservative material-only edits. The images show candidate region overlays, six current "
+                  "block views, and the labeled FUNES contact sheet when provided. Photo registration is unverified; "
+                  "do not equate camera and block directions. Include alignments for windows, entrances, walls, "
+                  "roofs and distinctive components when observed. Use empty region_ids and unknown status when "
+                  "they cannot be spatially localized. Cite actual photo IDs and distinguish function from appearance. "
+                  "Review the exact candidate masks and their broad coverage before making edits. A window must not "
+                  "cause a whole wall to become glass. Only propose material changes supported by appearance and "
+                  "architectural role. Raised caps and roof plateaus provide smaller independently editable masks. "
+                  "When a discrete patch is visibly supported, prefer a conservative approximate material for that "
+                  "patch with stated uncertainty. Leave ambiguous regions unchanged. Preserve occupied coordinates. "
+                  "Return at most six edits.\n"
                   + json.dumps({"semantic_summary": summary.model_dump(mode="json"), "regions": candidates,
                                 "building": state, "palette": palette}))
-        result = self.client.generate(self.agent, prompt, schema=EditPlan, image_urls=images, image_detail="low",
-                                      budget=GenerationBudget(8192, self.budget / 2), max_output_tokens=1600)
-        assert isinstance(result, EditPlan)
+        result = self.client.generate(self.agent, prompt, schema=GroundedPlan, image_urls=png_inputs(*image_paths),
+                                      image_detail="high", budget=GenerationBudget(16_384, self.budget * 0.4),
+                                      max_output_tokens=4_000)
+        assert isinstance(result, GroundedPlan)
+        image_ids = set(summary.supporting_image_ids)
+        for alignment in result.alignments:
+            if not set(alignment.supporting_image_ids) <= image_ids:
+                alignment.supporting_image_ids = sorted(set(alignment.supporting_image_ids) & image_ids)
+            if (alignment.status == "unknown" or not alignment.region_ids
+                    or not set(alignment.region_ids) <= tools.regions.keys() or not alignment.supporting_image_ids):
+                alignment.status = "unknown"
+                alignment.region_ids = []
         edits = []
         for edit in result.edits[:6]:
             region = tools.regions.get(edit.target_region)
@@ -237,38 +290,68 @@ class LivePlanner:
             region.evidence.extend(edit.evidence)
             region.proposed_materials = [edit.block_id]
             edits.append(edit)
-        return EditPlan(edits=edits)
+        return GroundedPlan(edits=edits, alignments=result.alignments)
 
     def execute(self, plan: EditPlan, tools: EditingTools) -> tuple[dict, int]:
         allowed = {(edit.target_region, edit.block_id) for edit in plan.edits}
         names = ("list_regions", "inspect_region", "get_region_materials", "get_floorplan",
-                 "get_edit_diff", "replace_region_material")
+                 "get_edit_diff", "replace_region_material", "rollback_last_edit")
         specifications = [{"type": "function", "name": name, "description": name.replace("_", " "),
                            "parameters": TOOLS[name].model_json_schema(), "strict": False} for name in names]
         feedback = []
         iteration = 0
-        # Reserve half the budget for planning. At most two model tool turns use the rest.
-        for iteration in range(1, min(2, tools.config["max_iterations"]) + 1):
-            if not allowed or len(tools.trace) + 6 >= tools.limit:
+        for spec in specifications:
+            if spec["name"] in ("replace_region_material", "rollback_last_edit"):
+                spec["parameters"]["properties"]["rationale"] = {"type": "string", "description": "Brief visual or semantic evidence"}
+                spec["parameters"].setdefault("required", []).append("rationale")
+        # Planning reserves 40%; each of two rounds and the visual reviewer reserve 20%.
+        for round_number in range(1, min(2, tools.config["max_iterations"]) + 1):
+            reviewed = round_number > 1 and bool(tools.history) and tools.config["features"]["visual_feedback"]
+            if (not allowed and not reviewed) or len(tools.trace) + 6 >= tools.limit:
                 break
+            iteration = round_number
+            images = ()
+            if reviewed:
+                snapshot = render_multiview_sheet(tools.blocks(), f"round_{iteration - 1}", tools.output, tools.colors())
+                reference = tools.output / "reference_images.png"
+                images = png_inputs(reference, snapshot) if reference.is_file() else png_inputs(snapshot)
             prompt = ("Use local tools to execute the material-only approved plan. Observe tool results before "
-                      "additional edits. Use only region/block pairs in the plan. Stop when satisfied.\n"
-                      + json.dumps({"plan": plan.model_dump(mode="json"), "feedback": feedback}))
-            calls = self.client.tool_turn(self.agent, prompt, specifications, GenerationBudget(6144, self.budget / 4))
+                      "additional edits. Use only remaining region/block pairs. In the first round apply warranted "
+                      "edits directly. When images are attached, compare the reference and current block views, "
+                      "and apply a remaining edit only if it improves the result. You may undo only the last edit. "
+                      "Give a short rationale on each edit or undo. Stop when satisfied.\n"
+                      + json.dumps({"plan": plan.model_dump(mode="json"), "remaining_pairs": sorted(allowed),
+                                    "feedback": feedback}))
+            if images:
+                calls = self.client.tool_turn(self.agent, prompt, specifications,
+                                              GenerationBudget(12_288, self.budget * 0.2),
+                                              image_urls=images, max_output_tokens=2_200)
+            else:
+                calls = self.client.tool_turn(self.agent, prompt, specifications,
+                                              GenerationBudget(6144, self.budget * 0.2))
+            tools.trace.append({"event": "live_tool_round", "round": iteration, "visual_feedback": bool(images),
+                                "suggested_calls": len(calls)})
             if not calls:
                 break
-            for call in calls[:4]:
+            for call in calls[:6]:
                 reserved = 3 + len(tools.config["reachability_targets"]) + len(tools.history) + 1
                 if len(tools.trace) + 1 + reserved > tools.limit:
                     break
-                name, args = call["name"], call["arguments"]
-                if name not in names or not isinstance(args, dict):
+                name, original_args = call["name"], call["arguments"]
+                if name not in names or not isinstance(original_args, dict):
                     continue
+                args = dict(original_args)
+                rationale = args.pop("rationale", None)
                 pair = (args.get("region_id"), args.get("block_id"))
                 if name == "replace_region_material" and (not all(isinstance(v, str) for v in pair) or pair not in allowed):
                     feedback.append({"tool": name, "ok": False, "error": "Pair outside approved plan"})
                     continue
                 result = tools.call(name, args)
+                if name in ("replace_region_material", "rollback_last_edit"):
+                    matching = next((edit for edit in plan.edits if (edit.target_region, edit.block_id) == pair), None)
+                    tools.trace[-1].update(round=iteration, arguments=args,
+                                           rationale=rationale if isinstance(rationale, str) else None,
+                                           planning_evidence=matching.evidence if matching else [])
                 if name == "replace_region_material" and result.ok:
                     allowed.discard(pair)
                 feedback.append({"tool": name, **result.model_dump(mode="json")})
@@ -279,3 +362,30 @@ class LivePlanner:
             while tools.history:
                 tools.call("rollback_last_edit", {})
         return report, iteration
+
+    def review(self, tools: EditingTools, plan: EditPlan) -> VisualReview:
+        output = tools.output
+        images = [output / "before_multiview.png", output / "after_multiview.png"]
+        reference = output / "reference_images.png"
+        if reference.is_file():
+            images.insert(0, reference)
+        applied = []
+        for edit in plan.edits:
+            count = sum(tools.state(position) == edit.block_id
+                        and tools.initial.get(tools.world_position(position)) != edit.block_id
+                        for position in tools.masks[edit.target_region])
+            if count:
+                applied.append({"region_id": edit.target_region, "block_id": edit.block_id, "changed_blocks": count})
+        prompt = ("Compare the labeled FUNES reference photos (if provided) with the offline block views before "
+                  "and after a material-only edit. Evaluate whether the apparent material and semantic distinctions "
+                  "improved. Point out unresolved windows, entrances or mismatches only where visible. Camera "
+                  "registration is unverified. A planned edit is not evidence that it was applied. When describing "
+                  "edits, use the verified changes and visual evidence. Separate qualitative judgments from shape "
+                  "validation.\n"
+                  + json.dumps({"plan": plan.model_dump(mode="json"), "verified_material_changes": applied,
+                                "diff": tools.get_edit_diff()}))
+        result = self.client.generate(self.agent, prompt, schema=VisualReview, image_urls=png_inputs(*images),
+                                      image_detail="high", budget=GenerationBudget(12_288, self.budget * 0.2),
+                                      max_output_tokens=2_200)
+        assert isinstance(result, VisualReview)
+        return result

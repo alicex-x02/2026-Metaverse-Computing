@@ -12,7 +12,6 @@ import nbtlib
 import numpy as np
 import yaml
 from openai import APIError
-from PIL import Image, ImageDraw
 
 from src.agents.editing_tools import EditingTools, make_candidates, tool_schemas
 from src.agents.openai_client import PROJECT_ROOT, OpenAIClient, load_settings
@@ -24,7 +23,12 @@ from src.agents.semantic_editing import (
     mock_summary,
 )
 from src.geometry.block_observation import BlockGeometry, GeometrySource
-from src.geometry.editing_preview import VIEWS, render_sections, render_view
+from src.geometry.editing_preview import (
+    montage,
+    render_multiview_sheet,
+    render_sections,
+    render_view,
+)
 from src.minecraft.block_data import BlockData, read_schematic, write_schematic
 
 
@@ -61,22 +65,6 @@ def select_photos(image_dir: Path, previews: Path) -> list[dict]:
     return photos
 
 
-def montage(paths: list[tuple[str, Path]], path: Path, columns: int, width: int, height: int) -> None:
-    rows = (len(paths) + columns - 1) // columns
-    output = Image.new("RGB", (width * columns, (height + 30) * rows), "#e6ebf2")
-    draw = ImageDraw.Draw(output)
-    for i, (label, source) in enumerate(paths):
-        col, row = i % columns, i // columns
-        left, top = width * col, (height + 30) * row
-        with Image.open(source) as image:
-            ratio = min(width / image.width, height / image.height)
-            resized = image.convert("RGB").resize((int(image.width * ratio), int(image.height * ratio)),
-                                                 Image.Resampling.LANCZOS)
-        output.paste(resized, (left + (width - resized.width) // 2, top + 25))
-        draw.text((left + 5, top + 5), label, fill="#152438")
-    output.save(path)
-
-
 def make_gdpc_code(before: BlockData, after: BlockData, path: Path) -> None:
     original, result = before.to_mock_world().blocks, after.to_mock_world().blocks
     edits = [(tuple(int(p[i] - before.offset[i]) for i in range(3)), result.get(p, "minecraft:air"))
@@ -104,7 +92,7 @@ def run(config: dict, output: Path, *, stage: str = "edit", live_perception: boo
     geometry = BlockGeometry(data)
     features = config["features"]
     photos = select_photos(root / config["image_dir"], root / config["reference_selection"]) if features["original_image_input"] else []
-    regions, masks = make_candidates(geometry) if features["geometry_input"] else ([], {})
+    regions, masks = make_candidates(geometry, refine=live_editing) if features["geometry_input"] else ([], {})
     palette = config["palette"]
     output.mkdir(parents=True, exist_ok=False)
     tools = EditingTools(data, regions, masks, palette, config, output)
@@ -116,8 +104,7 @@ def run(config: dict, output: Path, *, stage: str = "edit", live_perception: boo
     if photos:
         montage([(f"{p['id']} | {Path(p['path']).name}", Path(p["path"])) for p in photos],
                 output / "reference_images.png", 3, 320, 240)
-    for view in VIEWS:
-        render_view(data, view, output / f"before_{view}.png", tools.colors())
+    render_multiview_sheet(data, "before", output, tools.colors())
     render_sections(data, output / "floorplan_preview.png")
     render_sections(data, output / "vertical_sections.png", axis=0)
     np.savez_compressed(output / "region_masks.npz", **masks)
@@ -155,8 +142,10 @@ def run(config: dict, output: Path, *, stage: str = "edit", live_perception: boo
         raise ValueError("Exported schematic disagrees with the edited block data.")
     make_gdpc_code(data, edited, output / "generated_edit.py")
     write_json(output / "executed_actions.json", tools.actions)
-    for view in ("front", "isometric"):
-        render_view(edited, view, output / f"after_{view}.png", tools.colors())
+    render_multiview_sheet(edited, "after", output, tools.colors())
+    if live_editing and features["visual_feedback"]:
+        validation["visual"]["live_review"] = planner.review(tools, plan).model_dump(mode="json")
+        tools.trace.append({"event": "live_visual_review", "verdict": validation["visual"]["live_review"]["verdict"]})
     if features["visual_feedback"]:
         visual = {}
         for view in ("front", "isometric"):
@@ -168,9 +157,13 @@ def run(config: dict, output: Path, *, stage: str = "edit", live_perception: boo
                                      / max(1, (before_silhouette | after_silhouette).sum()))
         validation["visual"]["before_after_silhouette_iou"] = visual
     write_json(output / "validation_report.json", validation)
-    montage([(name, output / f"{name.lower().replace(' ', '_')}.png") for name in
-             ("Before front", "After front", "Before isometric", "After isometric")],
-            output / "before_after_comparison.png", 2, 550, 416)
+    comparison = []
+    for view in ("front", "isometric"):
+        if photos:
+            photo = photos[min(len(photos) - 1, 1 if view == "front" else 2)]
+            comparison.append((f"FUNES original | {photo['id']}", Path(photo["path"])))
+        comparison.extend([(f"{stage.title()} | {view}", output / f"{stage}_{view}.png") for stage in ("before", "after")])
+    montage(comparison, output / "before_after_comparison.png", 3 if photos else 2, 550, 416)
     render_sections(edited, output / "interior_preview.png")
     changes = {tuple(position): [213, 87, 54] for action in tools.actions if action["status"] == "applied"
                for position, old, new in action["changes"] if old != new}
@@ -193,12 +186,15 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs/semantic_editing.yml")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--stage", choices=("observation", "edit"), default="edit")
+    parser.add_argument("--max-iterations", type=int, choices=(1, 2, 3))
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--cached-perception", action="store_true")
     modes.add_argument("--live-perception", action="store_true", help="run authorized paid multiview perception")
     parser.add_argument("--live-editing", action="store_true", help="run authorized paid planning and function calls")
     args = parser.parse_args()
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    if args.max_iterations is not None:
+        config["max_iterations"] = args.max_iterations
     destination = args.output or PROJECT_ROOT / config["output_dir"]
     if args.stage == "observation" and not args.output:
         destination = destination.with_name(destination.name + "-observation")

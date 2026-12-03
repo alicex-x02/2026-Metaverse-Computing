@@ -1,5 +1,7 @@
 # Detroit Observatory 편집 재현
 
+6장 실모델 인식과 함수 호출을 실행한 결과는 [실모델 편집 검증](SEMANTIC_EDITING_LIVE.md)에 기록했습니다.
+
 프로젝트 루트에서 `reality2craft` Conda 환경을 활성화한 뒤 실행합니다.
 
 ```bash

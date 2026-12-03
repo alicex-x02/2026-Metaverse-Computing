@@ -59,7 +59,7 @@ class BlockGeometry:
             "connected_components": count, "materials": self.data.material_distribution(),
         }
 
-    def candidates(self) -> list[tuple[str, np.ndarray, str]]:
+    def candidates(self, *, refine: bool = False) -> list[tuple[str, np.ndarray, str]]:
         """Partition surface blocks into non-overlapping, geometry-derived candidates."""
         coords = self.data.coordinates
         assigned = np.zeros(len(coords), dtype=bool)
@@ -73,6 +73,8 @@ class BlockGeometry:
             ("upper_surface", self.faces[:, 3] & (height >= high), "upward-facing upper third"),
             ("upward_surface", self.faces[:, 3], "upward-facing exterior"),
         ]
+        if refine:
+            choices[1:1] = self.roof_patches(minimum, maximum, low)
         for column, name in enumerate(("wall_neg_x", "wall_pos_x", "wall_neg_z", "wall_pos_z")):
             choices.append((name, sides[:, column], "side facing exterior air"))
         choices.append(("underside", self.faces[:, 2], "downward-facing exterior"))
@@ -92,6 +94,34 @@ class BlockGeometry:
                 regions.append((name, np.insert(seed, axis, depths, axis=1),
                                 "silhouette gap represented at mid-depth; depth and purpose unverified"))
         return regions
+
+    def roof_patches(self, minimum: int, maximum: int, low: int) -> list[tuple[str, np.ndarray, str]]:
+        """Isolate high exterior components and broad constant-height top surfaces."""
+        x, y, z = self.data.coordinates.T
+        levels = np.arange(self.data.dimensions[1])[None, :, None]
+        top = np.where(self.occupied, levels, -1).max(axis=1)
+        patches = []
+        cap_start = minimum + (maximum - minimum) * 3 // 4
+        if cap_start > low:
+            cap = self.surface & (levels >= cap_start)
+            components, count = ndimage.label(cap, structure=ndimage.generate_binary_structure(3, 2))
+            sizes = np.bincount(components.ravel())
+            order = sorted(range(1, count + 1), key=lambda i: -sizes[i])[:2]
+            patches.extend(("raised_cap", components[x, y, z] == i,
+                            f"Connected exterior component at Y >= {cap_start}; material is unknown")
+                           for i in order if sizes[i] >= 8)
+        minimum_area = max(8, int((top >= 0).sum()) // 20)
+        plateaus = []
+        for level in np.unique(top[top > low]):
+            components, count = ndimage.label(top == level)
+            sizes = np.bincount(components.ravel())
+            for index in range(1, count + 1):
+                if sizes[index] >= minimum_area:
+                    plateaus.append((sizes[index], int(level), components[x, z] == index))
+        for _, level, component in sorted(plateaus, key=lambda item: -item[0])[:3]:
+            patches.append(("roof_plateau", component & (y == level) & self.faces[:, 3],
+                            f"Connected topmost horizontal patch at Y={level}; material is unknown"))
+        return patches
 
 
 def bounding_box(coords: np.ndarray) -> dict:

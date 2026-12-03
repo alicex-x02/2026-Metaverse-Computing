@@ -239,10 +239,15 @@ class OpenAIClient:
         if not allowed:
             raise ValueError("Counted input would exceed the generation budget.")
 
-    def tool_turn(self, agent: str, prompt: str, tools: list[dict], budget: GenerationBudget) -> list[dict]:
+    def tool_turn(self, agent: str, prompt: str, tools: list[dict], budget: GenerationBudget,
+                  *, image_urls: tuple[str, ...] = (), max_output_tokens: int = 1200) -> list[dict]:
         model, effort = self.settings.resolve(agent)
-        request = {"model": model, "reasoning": {"effort": effort}, "input": prompt, "tools": tools,
-                   "max_output_tokens": 1200, "service_tier": "default", "store": False}
+        content = [{"type": "input_text", "text": prompt}, *(
+            {"type": "input_image", "image_url": url, "detail": "high"} for url in image_urls
+        )]
+        request = {"model": model, "reasoning": {"effort": effort}, "tools": tools,
+                   "input": [{"role": "user", "content": content}] if image_urls else prompt,
+                   "max_output_tokens": max_output_tokens, "service_tier": "default", "store": False}
         self._check_budget(agent, model, effort, request, budget)
         request["prompt_cache_options"] = {"ttl": "30m"}
         started, status, response = perf_counter(), "error", None

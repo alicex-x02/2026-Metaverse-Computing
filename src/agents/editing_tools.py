@@ -124,9 +124,9 @@ def tool_schemas() -> list[dict]:
              "result": ToolResult.model_json_schema()} for name, model in TOOLS.items()]
 
 
-def make_candidates(geometry: BlockGeometry) -> tuple[list[Region], dict[str, np.ndarray]]:
+def make_candidates(geometry: BlockGeometry, *, refine: bool = False) -> tuple[list[Region], dict[str, np.ndarray]]:
     regions, masks = [], {}
-    for index, (kind, coords, evidence) in enumerate(geometry.candidates(), 1):
+    for index, (kind, coords, evidence) in enumerate(geometry.candidates(refine=refine), 1):
         identifier = f"R{index:03d}"
         masks[identifier] = coords
         opening = kind.startswith("opening_")

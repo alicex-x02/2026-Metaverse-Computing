@@ -46,6 +46,14 @@ def test_partition_and_material_replacement_and_rollback(tools):
     assert tools.world.blocks == tools.initial
 
 
+def test_refined_candidates_partition_exterior(tools):
+    regions, masks = make_candidates(tools.geometry, refine=True)
+    occupied = [set(map(tuple, masks[region.region_id])) for region in regions if region.editable]
+    assert set.union(*occupied) == tools.exterior
+    assert sum(map(len, occupied)) == len(tools.exterior)
+    assert any(region.candidate_kind in {"raised_cap", "roof_plateau"} for region in regions)
+
+
 def test_protection_state_and_explicit_entrance(tools):
     args = {"position": [0, 0, 0], "block_id": "minecraft:air"}
     assert not tools.call("set_block", args).ok
@@ -118,6 +126,8 @@ def test_mock_pipeline_end_to_end(tmp_path):
     assert metrics["diff"]["material_changed"] > 0
     assert read_schematic(destination / "after_building.schem").material_distribution() == metrics["after"]["materials"]
     assert (destination / "before_after_comparison.png").is_file()
+    assert Image.open(destination / "before_after_comparison.png").size == (1650, 892)
+    assert all((destination / f"after_{view}.png").is_file() for view in ("front", "back", "left", "right", "top", "isometric"))
     compile((destination / "generated_edit.py").read_text(), "generated_edit.py", "exec")
 
 
