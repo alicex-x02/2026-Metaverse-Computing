@@ -1,5 +1,7 @@
 # Reality2Craft
 
+GPU 서버의 복원 결과를 로컬 Minecraft 블록으로 변환하려면 [Gaussian PLY 연동](docs/GAUSSIAN_INTEGRATION.md)과 [GPU 결과 전송](docs/GPU_LOCAL_TRANSFER.md)을 참고하세요.
+
 메타버스컴퓨팅 기말 프로젝트입니다. 공개 멀티뷰 사진을 입력으로 받아 3D Gaussian Splatting(3DGS)으로 건축물을 복원하고, 추출한 기하·시각 정보를 바탕으로 외관과 내부를 Minecraft에 재현하는 것을 목표로 합니다. 3DGS 복원은 별도 GPU 환경에서 수행하고, 로컬 WSL에서는 CPU 기반 데이터 처리와 OpenAI API 연동을 개발합니다.
 
 현재는 Python 개발 환경과 오프라인 검증을 제공합니다.

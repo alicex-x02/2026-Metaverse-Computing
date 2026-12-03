@@ -1,0 +1,15 @@
+input_limits:
+  max_file_bytes: 2000000000
+  max_working_bytes: 1500000000
+preprocessing:
+  up_axis: null
+  roi: null
+  min_alpha: 0.05
+  max_scale: null
+scenes: {}
+minecraft_offset: [0, 0, 0]
+max_voxels: 300000
+semantic_config: configs/semantic_editing.yml
+objtoschematic_atlas: third_party/objtoschematic/res/atlases/vanilla.atlas
+palette_source: auto
+fallback_block: minecraft:smooth_stone

@@ -143,12 +143,13 @@ def make_candidates(geometry: BlockGeometry, *, refine: bool = False) -> tuple[l
 
 class EditingTools:
     def __init__(self, source: BlockData, regions: list[Region], masks: dict[str, np.ndarray],
-                 palette: dict, config: dict, output: Path):
+                 palette: dict, config: dict, output: Path, *, geometry_origin: dict | None = None):
         self.source = source
         self.world = source.to_mock_world()
         self.offset = np.array(source.offset)
         self.initial = self.world.blocks.copy()
         self.geometry = BlockGeometry(source)
+        self.geometry_origin = geometry_origin
         self.regions = {region.region_id: region for region in regions}
         self.masks = {name: {tuple(map(int, row)) for row in coords} for name, coords in masks.items()}
         self.palette = palette
@@ -246,7 +247,10 @@ class EditingTools:
             self.world.set_block(world_position, state)
 
     def get_building_summary(self) -> dict:
-        return BlockGeometry(self.blocks()).summary()
+        result = BlockGeometry(self.blocks()).summary()
+        if self.geometry_origin:
+            result["geometry_origin"] = self.geometry_origin
+        return result
 
     def list_regions(self) -> dict:
         return {"regions": [region.model_dump(mode="json") for region in self.regions.values()]}

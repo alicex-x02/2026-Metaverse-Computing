@@ -40,6 +40,12 @@ class NpzGeometry:
         return BlockData.load_npz(self.directory / "block_data.npz")
 
     def provenance(self) -> dict:
+        file = self.directory / "provenance.json"
+        if file.is_file():
+            metadata = json.loads(file.read_text(encoding="utf-8"))
+            if not isinstance(metadata, dict) or not isinstance(metadata.get("source"), str):
+                raise ValueError(f"Invalid geometry source metadata: {file}")
+            return {**metadata, "path": str(self.directory)}
         return {"source": "OBJ-derived Minecraft blocks", "photo_registration": "unverified",
                 "protection": "exterior occupancy heuristic", "path": str(self.directory)}
 
@@ -86,6 +92,7 @@ def run(config: dict, output: Path, *, stage: str = "edit", live_perception: boo
     directory = root / config["source_dir"]
     geometry_source: GeometrySource = NpzGeometry(directory)
     data = geometry_source.blocks()
+    provenance = geometry_source.provenance()
     schematic = directory / "building.schem"
     if data.to_mock_world().blocks != read_schematic(schematic).to_mock_world().blocks:
         raise ValueError("Input NPZ and schematic do not describe the same blocks.")
@@ -95,10 +102,12 @@ def run(config: dict, output: Path, *, stage: str = "edit", live_perception: boo
     regions, masks = make_candidates(geometry, refine=live_editing) if features["geometry_input"] else ([], {})
     palette = config["palette"]
     output.mkdir(parents=True, exist_ok=False)
-    tools = EditingTools(data, regions, masks, palette, config, output)
+    geometry_origin = {key: provenance[key] for key in ("source", "input_kind", "backend", "photo_registration")
+                       if key in provenance} if provenance.get("backend") else None
+    tools = EditingTools(data, regions, masks, palette, config, output, geometry_origin=geometry_origin)
     for region in regions:
         region.current_materials = sorted(tools.get_region_materials(region.region_id)["materials"])
-    write_json(output / "observation.json", {"geometry": geometry.summary(), "provenance": geometry_source.provenance(),
+    write_json(output / "observation.json", {"geometry": geometry.summary(), "provenance": provenance,
                                              "photos": photos, "features": features})
     write_json(output / "tool_schemas.json", tool_schemas())
     if photos:
@@ -184,6 +193,7 @@ def run(config: dict, output: Path, *, stage: str = "edit", live_perception: boo
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs/semantic_editing.yml")
+    parser.add_argument("--source-dir", type=Path, help="Override the directory containing block_data.npz and building.schem.")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--stage", choices=("observation", "edit"), default="edit")
     parser.add_argument("--max-iterations", type=int, choices=(1, 2, 3))
@@ -193,6 +203,8 @@ def main() -> None:
     parser.add_argument("--live-editing", action="store_true", help="run authorized paid planning and function calls")
     args = parser.parse_args()
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    if args.source_dir is not None:
+        config["source_dir"] = args.source_dir.resolve()
     if args.max_iterations is not None:
         config["max_iterations"] = args.max_iterations
     destination = args.output or PROJECT_ROOT / config["output_dir"]
