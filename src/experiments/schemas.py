@@ -79,6 +79,7 @@ class MethodConfig(StrictConfig):
     semantic_agent: Path | None = None
     grounding: Literal["sam"] | None = None
     sam_manifest: Path | None = None
+    live_budget_phase: Slug | None = None
     agent_version: Literal["v1", "v2", "v3"] = "v1"
 
 

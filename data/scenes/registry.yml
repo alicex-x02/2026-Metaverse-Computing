@@ -1,4 +1,40 @@
 scenes:
+  spandet-kirke:
+    display_name: Spandet Kirke, Danmark.
+    input_ply: data/reconstruction/incoming/spandet-kirke/point_cloud.ply
+    source_type: sog_decoded_ply
+    source_url: https://superspl.at/scene/0b889e24
+    license: CC BY 4.0
+    reference_images: [data/reconstruction/incoming/spandet-kirke/reference_images/publisher.webp]
+    supported_resolutions: [64, 128]
+    metadata: {evaluation_split: generalization, reference_type: published_render, reconstruction_provenance: pretrained_public_3dgs}
+  house-low-density:
+    display_name: House (low density)
+    input_ply: data/reconstruction/incoming/house-low-density/point_cloud.ply
+    source_type: sog_decoded_ply
+    source_url: https://superspl.at/scene/db2c9baa
+    license: CC BY 4.0
+    reference_images: [data/reconstruction/incoming/house-low-density/reference_images/publisher.webp]
+    supported_resolutions: [64, 128]
+    metadata: {evaluation_split: generalization, reference_type: published_render, reconstruction_provenance: pretrained_public_3dgs}
+  museum-school-house:
+    display_name: Museum school house
+    input_ply: data/reconstruction/incoming/museum-school-house/point_cloud.ply
+    source_type: sog_decoded_ply
+    source_url: https://superspl.at/scene/86b6032e
+    license: CC BY 4.0
+    reference_images: [data/reconstruction/incoming/museum-school-house/reference_images/publisher.webp]
+    supported_resolutions: [64, 128]
+    metadata: {evaluation_split: generalization, reference_type: published_render, reconstruction_provenance: pretrained_public_3dgs}
+  exterior-capture-house:
+    display_name: Exterior Capture 001 House
+    input_ply: data/reconstruction/incoming/exterior-capture-house/point_cloud.ply
+    source_type: sog_decoded_ply
+    source_url: https://superspl.at/scene/40e6e2ba
+    license: CC BY 4.0
+    reference_images: [data/reconstruction/incoming/exterior-capture-house/reference_images/publisher.webp]
+    supported_resolutions: [64, 128]
+    metadata: {evaluation_split: generalization, reference_type: published_render, reconstruction_provenance: pretrained_public_3dgs}
   demo-building:
     display_name: Seem Kirke
     input_ply: data/reconstruction/incoming/demo-building/point_cloud.ply

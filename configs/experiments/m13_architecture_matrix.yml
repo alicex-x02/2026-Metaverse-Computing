@@ -1,0 +1,12 @@
+scenes: [spandet-kirke, house-low-density, museum-school-house, exterior-capture-house]
+resolutions: [64]
+backend: cpu
+methods:
+  - id: baseline
+    config: configs/experiments/architecture_baseline.yml
+  - id: llm
+    config: configs/experiments/architecture_llm.yml
+    models: [gpt_a]
+  - id: llm_sam
+    config: configs/experiments/architecture_llm_sam.yml
+    models: [gpt_a]

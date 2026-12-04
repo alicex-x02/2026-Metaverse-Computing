@@ -42,3 +42,18 @@ V3 kept the original cumulative ledger. The starting accounted amount was $0.677
 | V3 total | 13 / 13 | 47,353 | 18,630 | 7,566 | $0.082601045 | $0.1294271495 |
 
 All V3 HTTP requests settled, with no SDK retries or failed calls. The rejected Terra correction was an offline edit validation outcome, and its associated API generation is included. The combined V1–V3 totals are $0.464929420 estimated generation and $0.8066451745 conservatively accounted. Remaining authorized headroom is $2.1933548255 and working headroom is $1.9933548255. The cumulative request count is 84, comprising 42 generations and 42 token counts. Billing still has no invoice reconciliation. No extra runs were needed after the paired Luna and Terra conditions.
+
+## M-13 authorization and actual usage
+
+On 2026-12-04 the user authorized an additional $3.00. The same persistent ledger recorded a $6.00 cumulative authorized ceiling and a $5.80 working ceiling. The campaign began at $0.8066451745 conservatively accounted, leaving $5.1933548255 authorized and $4.9933548255 working. The 42 existing reservation records remained unchanged. M-13 used an incremental $1.50 ceiling with phase allocations of $0.30 for primary Luna, $0.70 for supplemental models, $0.30 for optional functional validation, $0.15 for debugging and $0.05 for contingency.
+
+| M-13 phase | Count / generation | Generation input | Cached subset | Output | Reasoning subset | Est. generation | Conservatively accounted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Luna primary including the first incomplete attempt | 28 / 28 | 98,818 | 6,700 | 50,562 | 28,410 | $0.03686065 | $0.0541341900 |
+| House Low Density geometry retry | 3 / 3 | 9,936 | 1,675 | 6,330 | 3,906 | $0.00421415 | $0.0060017650 |
+| Spandet Terra and Sol | 6 / 6 | 21,161 | 0 | 6,793 | 780 | $0.09224575 | $0.1458745750 |
+| Total | 37 / 37 | 129,915 | 8,375 | 63,685 | 33,096 | $0.13332055 | $0.2060105300 |
+
+One House Low Density generation returned an incomplete planning response at the 2,800-token output ceiling. That response accounted for $0.0027226925 and an estimated $0.00193755 of generation. The entire initial attempt, including its preceding successful perception, accounted for $0.00457116 and an estimated $0.003408225 of generation. The table includes both amounts in the primary phase. The explicit rerun used the same condition once. SDK retries and unresolved reservations were zero.
+
+The V1–M-13 ledger now shows 158 HTTP requests, $0.59824997 estimated generation and $1.0126557045 conservatively accounted. Remaining headroom is $4.9873442955 authorized, $4.7873442955 working and $1.29398947 under the M-13 incremental ceiling. No scheduled primary condition was omitted for cost. Functional and 128-resolution checks stayed offline due to the geometry and study scope. Supplementary Terra and Sol were limited to Spandet and reused its completed Luna comparator. Rates and token-count provisions follow the existing ledger calculation, and invoice charges have not been reconciled.

@@ -24,6 +24,7 @@ from src.experiments.artifacts import (
 )
 from src.experiments.budget import (
     LIMITS,
+    M13_PHASES,
     MODELS,
     PILOT_CAMPAIGN,
     TOTAL,
@@ -146,11 +147,13 @@ class RunPlan:
             prices[self.model.model_id], policy.max_input_tokens, tokens,
         )
         pairs = min(policy.max_requests // 2, 3 + min(policy.max_feedback_iterations, self.model.max_iterations))
+        ledger = self.root / "outputs/budget" / self.campaign_id / "budget_ledger.json"
+        cap = BudgetLedger.summary(load_json(ledger))["working_ceiling_usd"] if ledger.is_file() else TOTAL
         return {"max_input_tokens_per_generation": policy.max_input_tokens, "max_output_tokens_per_generation": tokens,
                 "max_http_requests_in_current_flow": 2 * pairs, "reservation_per_pair_usd": bound,
                 "raw_maximum_for_current_flow_usd": round(pairs * bound, 8),
                 "run_cap_usd": self.model.api_budget_usd, "phase_cap_usd": LIMITS[self.budget_phase],
-                "campaign_target_cap_usd": TOTAL}
+                "campaign_target_cap_usd": cap}
 
 
 def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
@@ -165,6 +168,10 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         raise ValueError("Unsupported method, resolution or backend.")
     path = (root / (config_path or Path("configs/experiments") / f"{method}.yml")).resolve()
     config = MethodConfig.model_validate(read_yaml(path))
+    if config.sam_manifest and "{scene}" in str(config.sam_manifest):
+        config = config.model_copy(update={"sam_manifest": Path(str(config.sam_manifest).replace("{scene}", scene_id))})
+    if budget_phase == "comparison" and config.live_budget_phase:
+        budget_phase = config.live_budget_phase
     if config.agent_version == "v2" and config.mode == "live":
         if budget_phase == "comparison":
             budget_phase = "v2_sam" if method == "llm_sam" else "v2_comparison"
@@ -174,10 +181,10 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     elif config.agent_version == "v3" and config.mode == "live":
         if budget_phase == "comparison":
             budget_phase = "v3_comparison"
-        if (budget_phase not in V3_LIMITS or campaign_id != PILOT_CAMPAIGN
+        if (budget_phase not in V3_LIMITS | M13_PHASES or campaign_id != PILOT_CAMPAIGN
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V3 live runs require a V3 phase in the original cumulative campaign.")
-    elif budget_phase in V2_LIMITS or budget_phase in V3_LIMITS:
+    elif budget_phase in V2_LIMITS or budget_phase in V3_LIMITS or budget_phase in M13_PHASES:
         raise ValueError("V2 phases are reserved for live V2 methods.")
     if config.method != method or ((method == "baseline") != (config.mode == "baseline")):
         raise ValueError("The configuration method or mode does not match --method.")
@@ -207,6 +214,13 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         missing.append(f"Missing Agent configuration: {root / config.agent_config}")
     if config.semantic_agent and not (root / config.semantic_agent).is_file():
         missing.append(f"Missing functional Agent configuration: {root / config.semantic_agent}")
+    if budget_phase in M13_PHASES:
+        gate_path = root / "outputs/reports/m13-generalization" / scene_id / "quality_gate.json"
+        gate = load_json(gate_path) if gate_path.is_file() else {}
+        if (not initial or gate.get("status") not in {"ready", "ready_with_limitations"}
+                or gate.get("input_fingerprint") != initial.fingerprint
+                or not any((root / ref).is_file() for ref in scene.reference_images)):
+            missing.append("M-13 requires a passed offline quality gate for this exact input and a local reference.")
     sam_path = root / config.sam_manifest if config.sam_manifest else None
     sam_ready = method == "llm_sam" and sam_path is not None and sam_path.is_file()
     if (method == "llm" or sam_ready) and config.mode == "live":

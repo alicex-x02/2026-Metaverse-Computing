@@ -1,0 +1,27 @@
+input_limits:
+  max_file_bytes: 2000000000
+  max_working_bytes: 4200000000
+preprocessing:
+  up_axis: null
+  roi: null
+  min_alpha: 0.05
+  max_scale: null
+scenes:
+  spandet-kirke:
+    up_axis: -Y
+    roi: [[2.2, -26.9, -22.0], [36.0, 0.8, -6.7]]
+  house-low-density:
+    up_axis: -Y
+    roi: [[-4.0, -4.9, -4.5], [3.85, 0.30, 4.7]]
+  museum-school-house:
+    up_axis: -Y
+    roi: [[-31.0, -40.0, -24.5], [18.0, 2.1, 34.5]]
+  exterior-capture-house:
+    up_axis: -Y
+    roi: [[-3.7, -7.3, -3.15], [3.75, 0.28, 3.65]]
+minecraft_offset: [0, 0, 0]
+max_voxels: 300000
+semantic_config: configs/semantic_editing.yml
+objtoschematic_atlas: third_party/objtoschematic/res/atlases/vanilla.atlas
+palette_source: auto
+fallback_block: minecraft:smooth_stone

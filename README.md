@@ -120,3 +120,13 @@ python -m scripts.run_experiment --scene demo-building --method llm --agent-vers
 ```
 
 [실험 결과와 schematic 경로](docs/AGENT_V3_EXPERIMENT.md) · [V3 구조](docs/AGENT_V3_ARCHITECTURE.md) · [SAM 활용](docs/SAM_V3_UTILIZATION.md) · [누적 비용](docs/API_BUDGET_REPORT.md)
+
+## M-13 건축물 3DGS 일반화 실험
+
+기존 Seem Kirke 결과를 기준으로 공개 SuperSplat 건축물 4개를 추가했습니다. 64·128블록 CPU Baseline을 변환하고, 신규 건축물마다 64블록에서 Luna V3와 Luna V3 + MobileSAM을 실제 API로 비교했습니다. 전체 비교 이미지는 로컬 `outputs/reports/m13-generalization/generalization_comparison.png`에 있고, 같은 폴더의 `deployment_index.json`에서 검증한 schematic과 NPZ 경로를 찾을 수 있습니다.
+
+```bash
+python -m scripts.run_experiment_matrix --config configs/experiments/m13_architecture_matrix.yml --dry-run --live
+```
+
+위 명령은 API 호출 없이 조건과 비용 한도를 확인합니다. [데이터 출처와 라이선스](docs/ARCHITECTURAL_3DGS_DATASET.md) · [실험 결과와 재현 명령](docs/M13_EXPERIMENT_REPORT.md) · [Agent V3 일반화 결과](docs/AGENT_V3_GENERALIZATION.md) · [누적 비용](docs/API_BUDGET_REPORT.md)

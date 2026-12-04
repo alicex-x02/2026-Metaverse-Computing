@@ -11,10 +11,14 @@ V2_LIMITS = {"v2_debug": .15, "v2_geometry": .35, "v2_comparison": .75,
              "v2_sam_preparation": .30, "v2_sam": .45, "v2_verification": .25}
 V3_LIMITS = {"v3_development": .10, "v3_comparison": .15, "v3_terra": .30,
              "v3_correction": .15, "v3_contingency": .05}
+M13_PHASES = {"m13_luna": .30, "m13_models": .70, "m13_functional": .30,
+              "m13_debug": .15, "m13_contingency": .05}
 LIMITS = {"debug": .40, "comparison": 1.20, "sam": .80, "verification": .40, "reserve": .20,
-          **V2_LIMITS, **V3_LIMITS}
+          **V2_LIMITS, **V3_LIMITS, **M13_PHASES}
 PILOT_CAMPAIGN = "kirke-live-pilot-v1"
 TOTAL = 2.80
+BASE_AUTHORIZED = 3.00
+M13_AUTHORIZATION = "m13-additional-3-usd"
 MODELS = {"gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"}
 
 
@@ -42,12 +46,33 @@ class BudgetLedger:
     def summary(data: dict) -> dict:
         rows = data["requests"]
         total = sum(row["accounted_usd"] for row in rows)
-        return {"accounted_usd": round(total, 10), "authorized_remaining_usd": round(3 - total, 10),
-                "working_remaining_usd": round(TOTAL - total, 10),
+        authorized = data.get("authorized_ceiling_usd", BASE_AUTHORIZED)
+        working = data.get("target_ceiling_usd", TOTAL)
+        return {"accounted_usd": round(total, 10), "authorized_ceiling_usd": authorized,
+                "working_ceiling_usd": working, "authorized_remaining_usd": round(authorized - total, 10),
+                "working_remaining_usd": round(working - total, 10),
                 "known_generation_estimate_usd": round(sum(row.get("generation_estimate_usd") or 0 for row in rows), 10),
                 "by_phase": {phase: round(sum(row["accounted_usd"] for row in rows if row["phase"] == phase), 10)
                              for phase in LIMITS},
                 "unknown_or_in_progress_pairs": sum(row["status"] != "settled" for row in rows)}
+
+    def apply_m13_authorization(self) -> dict:
+        """Record the approved increase once on the original campaign."""
+        def commit(data):
+            if self.folder.name != PILOT_CAMPAIGN or not any(r["phase"] in V3_LIMITS for r in data["requests"]):
+                raise ValueError("M-13 requires the original ledger and its V3 history.")
+            history = data.setdefault("authorization_changes", [])
+            if not any(item["id"] == M13_AUTHORIZATION for item in history):
+                if (data["authorized_ceiling_usd"], data["target_ceiling_usd"]) != (3.0, 2.8):
+                    raise ValueError("Unexpected previous authorization limits.")
+                history.append({"id": M13_AUTHORIZATION, "utc": datetime.now(UTC).isoformat(),
+                                "previous_authorized_usd": 3.0, "additional_authorized_usd": 3.0,
+                                "new_authorized_usd": 6.0, "previous_working_usd": 2.8, "new_working_usd": 5.8,
+                                "accounted_at_update_usd": self.summary(data)["accounted_usd"]})
+                data.update(authorized_ceiling_usd=6.0, target_ceiling_usd=5.8)
+            return self.summary(data)
+
+        return self._change(commit)
 
     def reserve(self, *, amount: float, phase: str, operation: str, model: str, run: str) -> str:
         if phase not in LIMITS or model not in MODELS or not math.isfinite(amount) or amount <= 0:
@@ -69,7 +94,18 @@ class BudgetLedger:
                     raise ValueError("Model is unavailable in this V3 budget phase.")
                 if amount + sum(summary["by_phase"][key] for key in V3_LIMITS) > .75:
                     raise ValueError("Incremental V3 ceiling would be exceeded.")
-            if amount + summary["accounted_usd"] > TOTAL or amount + summary["by_phase"][phase] > LIMITS[phase]:
+            if phase in M13_PHASES:
+                if self.folder.name != PILOT_CAMPAIGN or not any(
+                    item["id"] == M13_AUTHORIZATION for item in data.get("authorization_changes", [])
+                ):
+                    raise ValueError("M-13 requires the updated original cumulative ledger.")
+                allowed = MODELS - {"gpt-6-luna"} if phase == "m13_models" else {"gpt-6-luna"}
+                if model not in allowed:
+                    raise ValueError("Model is unavailable in this M-13 phase.")
+                if amount + sum(summary["by_phase"][key] for key in M13_PHASES) > 1.50:
+                    raise ValueError("Incremental M-13 ceiling would be exceeded.")
+            if (amount + summary["accounted_usd"] > summary["working_ceiling_usd"]
+                    or amount + summary["by_phase"][phase] > LIMITS[phase]):
                 raise ValueError(f"Campaign budget blocked {phase}/{operation} before any HTTP request.")
             data["requests"].append({"id": token, "utc": datetime.now(UTC).isoformat(), "phase": phase,
                                      "operation": operation, "model": model, "run": run,

@@ -1,0 +1,7 @@
+method: llm
+mode: live
+model: gpt_a
+agent_version: v3
+gaussian_config: configs/gaussian_architecture_m13.yml
+semantic_agent: configs/agents/v3/semantic_agent.yml
+live_budget_phase: m13_luna

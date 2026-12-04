@@ -1,0 +1,3 @@
+method: baseline
+mode: baseline
+gaussian_config: configs/gaussian_architecture_m13.yml
