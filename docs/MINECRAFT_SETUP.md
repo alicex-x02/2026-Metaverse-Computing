@@ -1,5 +1,7 @@
 # Windows Minecraft와 WSL GDPC 설정
 
+Prism Launcher의 Minecraft 1.19.2 환경에서 GDMC-HTTP 1.6.0과 GDPC 8.1.0의 실제 읽기·배치·재조회가 검증됐습니다. 현재 인스턴스에서 실험을 재현하려면 [Minecraft 전시 월드](MINECRAFT_EXHIBITION.md)를 참고하세요. 아래 1.21.4 구성은 별도 인스턴스에 사용할 수 있습니다.
+
 2026년 12월 2일에 배포 문서와 버전 정보를 확인했습니다. 아래 조합은 GDPC 8.1.0이 명시한 Minecraft 버전과 GDMC-HTTP 범위에 맞춥니다. 실제 게임에서의 확인은 설치 후 진행합니다. [GDPC 8.1.0 릴리스](https://github.com/avdstaaij/gdpc/releases/tag/v8.1.0) · [GDMC-HTTP 호환표](https://github.com/Niels-NTG/gdmc_http_interface#gdmc-http-interface-mod)
 
 | 구성 요소 | 권장 버전 | 배포처 |

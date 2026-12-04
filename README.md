@@ -130,3 +130,12 @@ python -m scripts.run_experiment_matrix --config configs/experiments/m13_archite
 ```
 
 위 명령은 API 호출 없이 조건과 비용 한도를 확인합니다. [데이터 출처와 라이선스](docs/ARCHITECTURAL_3DGS_DATASET.md) · [실험 결과와 재현 명령](docs/M13_EXPERIMENT_REPORT.md) · [Agent V3 일반화 결과](docs/AGENT_V3_GENERALIZATION.md) · [누적 비용](docs/API_BUDGET_REPORT.md)
+
+## Minecraft 실험 전시
+
+Prism Launcher의 Minecraft 1.19.2 Creative Superflat 월드에서 Seem Kirke 64블록 Baseline과 Agent V1·V2·V3 결과를 두 줄로 배치했습니다. 여덟 건축물의 블록 63,776개를 실제 월드에서 전수 재조회했습니다. [환경, 실행 명령, 검증 및 관찰 좌표](docs/MINECRAFT_EXHIBITION.md)
+
+```bash
+python -m scripts.deploy_exhibition --dry-run
+python -m scripts.deploy_exhibition --verify
+```

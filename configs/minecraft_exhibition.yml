@@ -1,0 +1,27 @@
+scene: demo-building
+resolution: 64
+port: 9000
+origin: [192, 128]
+spacing: 22
+aisle: 28
+batch_size: 768
+max_blocks: 100000
+scratch: [200, 104]
+output: outputs/minecraft_deployment/seem-kirke
+conditions:
+  baseline: [agent-v3, Baseline]
+  v1-luna: [agent-pilot, Luna]
+  v1-terra: [agent-pilot, Terra]
+  v1-sol: [agent-pilot, Sol]
+  v1-luna-sam: [agent-pilot, Luna + MobileSAM]
+  v2-luna: [agent-v2, Luna]
+  v2-terra: [agent-v2, Terra]
+  v2-sol: [agent-v2, Sol]
+  v2-terra-sam: [agent-v2, V2 + MobileSAM]
+  v3-luna: [agent-v3, Luna V3]
+  v3-luna-sam: [agent-v3, Luna V3 + SAM]
+  v3-terra: [agent-v3, Terra V3]
+  v3-terra-sam: [agent-v3, Terra V3 + SAM]
+rows:
+  - [baseline, v1-luna, v2-terra, v3-luna]
+  - [v3-luna, v3-luna-sam, v3-terra, v3-terra-sam]
