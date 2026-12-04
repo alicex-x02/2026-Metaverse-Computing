@@ -1,0 +1,5 @@
+method: llm
+mode: live
+model: gpt_a
+agent_version: v3
+semantic_agent: configs/agents/v3/semantic_agent.yml

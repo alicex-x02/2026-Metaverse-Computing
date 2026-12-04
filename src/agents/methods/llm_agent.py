@@ -4,6 +4,7 @@ import shutil
 
 from scripts.run_semantic_editing import run
 from src.agents.functional_agent import FunctionalAgent
+from src.agents.global_agent import GlobalAgent
 from src.agents.methods.base import ExperimentMethod
 from src.experiments.artifacts import load_json, write_json
 from src.experiments.registry import read_yaml
@@ -24,7 +25,7 @@ class LlmAgentMethod(ExperimentMethod):
 
     def run(self, context: MethodContext) -> ExperimentResult:
         if context.config.semantic_agent is not None:
-            agent = FunctionalAgent(context)
+            agent = GlobalAgent(context) if context.config.agent_version == "v3" else FunctionalAgent(context)
             try:
                 return agent.run()
             except Exception:

@@ -9,7 +9,10 @@ from src.experiments.artifacts import load_json, write_json
 
 V2_LIMITS = {"v2_debug": .15, "v2_geometry": .35, "v2_comparison": .75,
              "v2_sam_preparation": .30, "v2_sam": .45, "v2_verification": .25}
-LIMITS = {"debug": .40, "comparison": 1.20, "sam": .80, "verification": .40, "reserve": .20, **V2_LIMITS}
+V3_LIMITS = {"v3_development": .10, "v3_comparison": .15, "v3_terra": .30,
+             "v3_correction": .15, "v3_contingency": .05}
+LIMITS = {"debug": .40, "comparison": 1.20, "sam": .80, "verification": .40, "reserve": .20,
+          **V2_LIMITS, **V3_LIMITS}
 PILOT_CAMPAIGN = "kirke-live-pilot-v1"
 TOTAL = 2.80
 MODELS = {"gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"}
@@ -59,6 +62,13 @@ class BudgetLedger:
                 raise ValueError("V2 requires the original persistent V1 campaign ledger.")
             if phase in V2_LIMITS and amount + sum(summary["by_phase"][key] for key in V2_LIMITS) > 2.25:
                 raise ValueError("Incremental V2 ceiling would be exceeded.")
+            if phase in V3_LIMITS:
+                if self.folder.name != PILOT_CAMPAIGN or not any(row["phase"] in V2_LIMITS for row in data["requests"]):
+                    raise ValueError("V3 requires the original cumulative ledger with V2 history.")
+                if model not in {"gpt-6-luna", "gpt-6.1-terra"} or (model == "gpt-6.1-terra" and phase != "v3_terra"):
+                    raise ValueError("Model is unavailable in this V3 budget phase.")
+                if amount + sum(summary["by_phase"][key] for key in V3_LIMITS) > .75:
+                    raise ValueError("Incremental V3 ceiling would be exceeded.")
             if amount + summary["accounted_usd"] > TOTAL or amount + summary["by_phase"][phase] > LIMITS[phase]:
                 raise ValueError(f"Campaign budget blocked {phase}/{operation} before any HTTP request.")
             data["requests"].append({"id": token, "utc": datetime.now(UTC).isoformat(), "phase": phase,

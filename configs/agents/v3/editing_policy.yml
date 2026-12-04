@@ -1,0 +1,25 @@
+max_total_changes: 4300
+max_added: 250
+max_removed: 2300
+max_material_changes: 4300
+max_interior_removed: 2300
+max_region_edits: 6
+max_structural_ratio: 0.05
+min_exterior_preservation: 0.98
+min_confidence: 0.75
+max_tool_calls: 24
+max_feedback_iterations: 1
+max_requests: 22
+max_input_tokens: 14000
+max_output_tokens: 2800
+material_confidence: 0.55
+localized_confidence: 0.70
+structural_confidence: 0.80
+max_material_patch: 400
+material_evidence:
+  minecraft:bricks: [brick, bricks, brickwork]
+  minecraft:stone_bricks: [stone, limestone, granite]
+  minecraft:smooth_stone: [stone, limestone, granite]
+  minecraft:white_concrete: [white, plaster, stucco]
+  minecraft:light_gray_concrete: [gray, grey, zinc, metal, slate, metallic]
+  minecraft:polished_andesite: [gray, grey, zinc, slate, metal, metallic]

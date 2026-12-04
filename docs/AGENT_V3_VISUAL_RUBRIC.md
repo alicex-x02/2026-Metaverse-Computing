@@ -1,0 +1,5 @@
+# M-12 visual improvement gate
+
+Freeze before V3 live generation. The publisher render supports warm red-brown masonry across the nave and tower, cool opaque roofs, separate main and raised structures, narrow dark arched openings, and a light base. Exact materials and reference-to-voxel registration are unknown.
+
+Compare both fixed scene views and enlarged component views. A useful result should improve warmth/coherence over a main wall or make an originally transparent-looking opaque roof more coherent, with localized tower treatment when justified. It must preserve the gross shape, validated openings and recognizable architectural boundaries. Reject extensive obvious roof/wall spill or broad loss of visible trim; uncertain voxel-to-reference areas are unscored. Count exact changed coordinates and verify occupancy and functional states. Counts and palette-bucket mismatch are diagnostics, not ground-truth fidelity. The optional Terra stage requires an independently supported visual improvement, plus a reason why another model would answer an unresolved research question.

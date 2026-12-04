@@ -1,0 +1,6 @@
+max_per_component: 2350
+max_material_total: 3500
+min_grounding: 0.58
+replaceable_sources:
+  wall: [minecraft:smooth_stone, minecraft:white_concrete, minecraft:iron_block, minecraft:light_gray_concrete, minecraft:polished_andesite]
+  roof: [minecraft:glass, minecraft:iron_block, minecraft:white_concrete, minecraft:smooth_stone, minecraft:polished_andesite, minecraft:light_gray_concrete]

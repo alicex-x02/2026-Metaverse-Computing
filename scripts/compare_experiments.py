@@ -48,6 +48,7 @@ def collect(root: Path, filters: dict) -> tuple[list[dict], list[dict]]:
             condition = object_hash({key: config.get(key) for key in (
                 "mode", "model_profile", "resolved_model_id", "experiment_config", "agent_config_sha256",
                 "seed_applied", "agent_version", "prompt_hashes", "policy_sha256", "agent_code_sha256",
+                "component_policy_sha256", "sam_manifest_sha256",
             )})
             complete[(*[row[key] for key in COHORT], row["method"], row["model"], condition)].append(row)
     groups = []
@@ -109,7 +110,7 @@ def main() -> None:
     parser.add_argument("--scene", dest="scene_id")
     parser.add_argument("--input-fingerprint")
     parser.add_argument("--method")
-    parser.add_argument("--agent-version", choices=("v1", "v2"))
+    parser.add_argument("--agent-version", choices=("v1", "v2", "v3"))
     parser.add_argument("--model")
     parser.add_argument("--resolution", type=int)
     parser.add_argument("--backend")

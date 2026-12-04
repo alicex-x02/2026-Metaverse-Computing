@@ -22,7 +22,15 @@ from src.experiments.artifacts import (
     load_json,
     write_json,
 )
-from src.experiments.budget import LIMITS, MODELS, PILOT_CAMPAIGN, TOTAL, V2_LIMITS
+from src.experiments.budget import (
+    LIMITS,
+    MODELS,
+    PILOT_CAMPAIGN,
+    TOTAL,
+    V2_LIMITS,
+    V3_LIMITS,
+    BudgetLedger,
+)
 from src.experiments.evaluator import (
     FUTURE_METRICS,
     check_geometry,
@@ -97,19 +105,29 @@ class RunPlan:
         }
 
     def provenance(self) -> dict:
-        if self.config.agent_version != "v2" or not self.config.semantic_agent:
+        if self.config.agent_version == "v1" or not self.config.semantic_agent:
             return {}
         path = self.root / self.config.semantic_agent
         if not path.is_file():
             return {}
         opts = read_yaml(path)
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=self.root, capture_output=True, text=True, check=False)
+        sam = self.root / self.config.sam_manifest if self.config.sam_manifest else None
+        ledger = self.root / "outputs/budget" / self.campaign_id / "budget_ledger.json"
+        sam_info = load_json(sam.parent / "segmentation.json") if sam and sam.is_file() and (sam.parent / "segmentation.json").is_file() else {}
         return {"git_commit": commit.stdout.strip() if commit.returncode == 0 else None,
                 "agent_code_sha256": {str(p.relative_to(self.root)): sha256_file(p) for p in
                                       sorted((self.root / "src/agents").rglob("*.py"))},
                 "prompt_hashes": {p.name: sha256_file(p) for p in sorted((self.root / opts["prompts"]).glob("*.md"))},
                 "policy_sha256": sha256_file(self.root / opts["policy"]),
+                "component_policy_sha256": sha256_file(self.root / opts["component_policy"])
+                if self.config.agent_version == "v3" else None,
                 "tool_registry_sha256": sha256_file(self.root / opts["tools"]),
+                "grounding_config_sha256": sha256_file(self.config_path),
+                "sam_manifest_sha256": sha256_file(sam) if sam and sam.is_file() else None,
+                "sam_checkpoint_sha256": sam_info.get("checkpoint_sha256"),
+                "sam_model_revision": sam_info.get("revision"),
+                "campaign_budget_snapshot": BudgetLedger.summary(load_json(ledger)) if ledger.is_file() else None,
                 "grounding_provider": "geometry+automatic_voxel_sam" if self.config.grounding else "geometry"}
 
     def cost_preflight(self) -> dict | None:
@@ -153,7 +171,13 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         if (budget_phase not in V2_LIMITS or campaign_id != PILOT_CAMPAIGN
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V2 live runs must use a V2 phase in the original persistent campaign.")
-    elif budget_phase in V2_LIMITS:
+    elif config.agent_version == "v3" and config.mode == "live":
+        if budget_phase == "comparison":
+            budget_phase = "v3_comparison"
+        if (budget_phase not in V3_LIMITS or campaign_id != PILOT_CAMPAIGN
+                or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
+            raise ValueError("V3 live runs require a V3 phase in the original cumulative campaign.")
+    elif budget_phase in V2_LIMITS or budget_phase in V3_LIMITS:
         raise ValueError("V2 phases are reserved for live V2 methods.")
     if config.method != method or ((method == "baseline") != (config.mode == "baseline")):
         raise ValueError("The configuration method or mode does not match --method.")
@@ -267,7 +291,7 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
                 reference_images=plan.references, camera_metadata=plan.cameras, config=plan.config,
                 model=plan.model,
                 grounding_provider=SamAdapter(plan.root / plan.config.sam_manifest,
-                                              require_automatic=plan.config.agent_version == "v2")
+                                              require_automatic=plan.config.agent_version != "v1")
                 if plan.config.sam_manifest else None,
                 seed=plan.seed, output_dir=directory, palette=plan.initial.colors,
                 live_opt_in=plan.live_opt_in,

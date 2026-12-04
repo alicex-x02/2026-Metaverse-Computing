@@ -198,7 +198,7 @@ class FunctionalAgent:
         if context.model:
             policy.max_tool_calls = min(policy.max_tool_calls, context.model.max_tool_calls)
             policy.max_feedback_iterations = min(policy.max_feedback_iterations, context.model.max_iterations)
-        self.v2 = context.config.agent_version == "v2"
+        self.v2 = context.config.agent_version != "v1"
         if self.v2 != (policy.material_confidence is not None):
             raise ValueError("The Agent version and editing policy are inconsistent.")
         if regions is not None:

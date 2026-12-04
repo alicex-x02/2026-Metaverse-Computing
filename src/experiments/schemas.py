@@ -79,7 +79,7 @@ class MethodConfig(StrictConfig):
     semantic_agent: Path | None = None
     grounding: Literal["sam"] | None = None
     sam_manifest: Path | None = None
-    agent_version: Literal["v1", "v2"] = "v1"
+    agent_version: Literal["v1", "v2", "v3"] = "v1"
 
 
 class MatrixMethod(StrictConfig):

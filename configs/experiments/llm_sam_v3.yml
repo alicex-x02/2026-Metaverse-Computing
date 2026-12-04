@@ -1,0 +1,7 @@
+method: llm_sam
+mode: live
+model: gpt_a
+agent_version: v3
+semantic_agent: configs/agents/v3/semantic_agent.yml
+grounding: sam
+sam_manifest: outputs/grounding/demo-building/agent-v2-auto-v1/grounding_manifest.json
