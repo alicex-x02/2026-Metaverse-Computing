@@ -28,3 +28,17 @@ V2 used the original kirke-live-pilot-v1 persistent ledger. The starting V1 acco
 | V2 total | 12 / 12 | 110,485 | 13,065 | 2,610 | $0.197318275 | $0.3713053025 |
 
 Terra + SAM reported 3,085 cached input tokens. V2 had no failed HTTP calls, retries or unresolved reservations. Combined V1 + V2 totals are $0.382328375 estimated generation and $0.677218025 conservatively accounted. Remaining authorized headroom is $2.322781975 and working headroom is $2.122781975. The cumulative request count is 58, comprising 29 generations and 29 token counts. Provider billing has not been reconciled against an invoice. All planned 64-block model and SAM conditions completed. The optional 128 test stayed offline for experimental scope and unresolved opening geometry, not for budget.
+
+## M-12 Agent V3 continuation
+
+V3 kept the original cumulative ledger. The starting accounted amount was $0.677218025. The incremental ceiling was $0.75, with the unchanged $2.80 working and $3.00 authorized cumulative limits.
+
+| V3 run | Count / generation | Input | Output | Reasoning subset | Est. generation | Conservatively accounted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Luna development, reused | 3 / 3 | 10,220 | 4,815 | 2,166 | $0.003684775 | $0.0054585025 |
+| Luna + SAM | 3 / 3 | 11,230 | 4,829 | 2,156 | $0.003625170 | $0.0055318120 |
+| Terra | 4 / 4 | 14,775 | 5,530 | 2,577 | $0.046115750 | $0.0710429500 |
+| Terra + SAM | 3 / 3 | 11,128 | 3,456 | 667 | $0.029175350 | $0.0473938850 |
+| V3 total | 13 / 13 | 47,353 | 18,630 | 7,566 | $0.082601045 | $0.1294271495 |
+
+All V3 HTTP requests settled, with no SDK retries or failed calls. The rejected Terra correction was an offline edit validation outcome, and its associated API generation is included. The combined V1–V3 totals are $0.464929420 estimated generation and $0.8066451745 conservatively accounted. Remaining authorized headroom is $2.1933548255 and working headroom is $1.9933548255. The cumulative request count is 84, comprising 42 generations and 42 token counts. Billing still has no invoice reconciliation. No extra runs were needed after the paired Luna and Terra conditions.

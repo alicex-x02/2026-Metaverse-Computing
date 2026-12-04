@@ -1,0 +1,7 @@
+# Global component Agent V3
+
+Agent V3 adds scene-wide appearance planning to the existing single-Agent experiment runner. Baseline conversion, Method IDs, V1 and V2 dictionaries, policy files, and pinned historical commits remain available. V3 uses the same immutable BlockData cache and final schematic roundtrip. Use --agent-version v3 with llm or llm_sam. Dry-run with --live prints the model, provider, initial identity, conservative budget balance and reservation bound without sending a request.
+
+Perception produces typed, reference-citing components with independent C identifiers. Deterministic geometry forms surface groups and optional MobileSAM provides measured support on those same registered coordinates. A component plan names an exact C ID, a compatible surface scope, a target or explicit defer, and source evidence. Python forms the exact union, removes conflicts and protected features, validates the whole transaction and saves the comparison. The critic receives actual committed changes, coverage, unresolved high-priority components and current previews, and can request a bounded correction or component rollback.
+
+The run records Git and source hashes, prompts, both policies, model, source PLY, initial block artifact, and optional SAM bundle/checkpoint identity. Real geometry and SAM conditions share the same policy and planner. V3 material editing and the unchanged V2 functional tools are separate. The material pilot did not call placement or carving tools.

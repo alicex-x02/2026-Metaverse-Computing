@@ -85,3 +85,15 @@ outputs/experiments/<scene_id>/<input_fingerprint>/resolution_<N>/<method>/<mode
 Seem Kirke 64블록의 첫 실행은 E-04 결과를 가져왔고, 두 번째 실행은 실험 캐시를 재사용했습니다. 초기와 두 Baseline 결과의 NPZ SHA-256은 `88a8c2d0fdb11c84ce46e0b9dab29a600d490945e2b98be58ba5732253c22373`로 일치했습니다. 각 결과에서 블록 7,972개, 초기 상태 대비 IoU 1.0, 연결 성분 247개를 확인했습니다. 기존 Agent의 관찰과 mock 편집에도 같은 artifact를 사용했습니다. 기본 matrix dry-run은 10개 조합 중 Baseline 2개를 실행 가능으로 표시했습니다. 실제 matrix에서는 Baseline 2개가 완료됐고 나머지 8개의 차단 이유가 기록됐습니다. 전체 pytest 57개와 Ruff가 통과했습니다.
 
 향후 확장 경로는 [실험 프로토콜](EXPERIMENT_PROTOCOL.md)에 있습니다. 코드에서 각 경계는 `src/experiments`, `src/agents/methods`, `src/agents/grounding`에 정의합니다.
+
+## Versioned component editing
+
+Use `--agent-version v3` to select the appearance-focused component planner for either LLM method. Both live variants require the original cumulative ledger. The SAM variant uses the full validated MobileSAM bundle while preserving the same initial blocks and editing policy.
+
+```bash
+python -m scripts.run_experiment --scene demo-building --method llm --model gpt_a --resolution 64 --backend cpu --agent-version v3 --live --dry-run
+python -m scripts.run_experiment --scene demo-building --method llm_sam --model gpt_a --resolution 64 --backend cpu --agent-version v3 --live --dry-run
+python -m scripts.compare_experiments --scene demo-building --agent-version v3
+```
+
+See [M-12 results](AGENT_V3_EXPERIMENT.md) and [V3 architecture](AGENT_V3_ARCHITECTURE.md).

@@ -34,7 +34,7 @@ class ComponentEditor:
         self.voxel_provenance = {}
         self.assigned_groups = {}
 
-    def process(self, goal, components, source_ids):
+    def process(self, goal, components, source_ids, *, view_ids=()):
         row = goal.model_dump(mode="json")
         row["state"] = "assessed"
         self.events.append(row)
@@ -58,8 +58,8 @@ class ComponentEditor:
             reason = "scope_already_claimed"
         elif goal.confidence < self.policy.min_grounding or not goal.preserve_geometry or not goal.preserve_openings:
             reason = "insufficient_grounding_or_protection"
-        elif (component["evidence"]["status"] != "observed" or not set(goal.evidence_ids) <= source_ids
-              or not set(goal.evidence_ids) & set(component["evidence_ids"])):
+        elif (component["evidence"]["status"] != "observed" or not set(goal.evidence_ids) <= source_ids | set(view_ids)
+              or not set(goal.evidence_ids) & source_ids & set(component["evidence_ids"])):
             reason = "unsupported_reference"
         else:
             words = set(re.findall(r"[a-z]+", component["apparent_material"].lower()))

@@ -1,0 +1,7 @@
+# Global component material editing
+
+Each plan gives a goal for a recognized architectural instance. The editable candidate scope joins fragment masks exactly. The policy requires an observed source material, an allowed opaque replacement, a compatible scope and minimum inferred grounding of 0.58. Fragments sharing a spatial group are edited in one transaction. The geometry, openings and functional block states are invariant during the appearance pass.
+
+The wall policy permits generic gray/light reconstruction materials to change, while keeping existing brick, stone-brick trim and planks. The roof policy can replace transparent glass within a supported opaque roof, while preserving stone-brick and other excluded material islands. Opening masks and their immediate neighborhoods, foundation candidates, functional states and cross-component conflicts cannot be included. Per-component and scene-wide caps are 2,350 and 3,500 actual state changes, respectively. They are maxima. The shared local and structural policies and Minecraft block-state validation remain available.
+
+The editor records full histograms, policy-eligible mismatch proxies, exact changed coordinates, component provenance and validation. It can roll back a disjoint component without undoing other groups. The completion report includes observations that were deferred or omitted, and distinguishes validated in-scope replacements from unresolved coordinates. Pending semantics do not authorize edits.

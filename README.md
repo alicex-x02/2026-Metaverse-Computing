@@ -110,3 +110,13 @@ python -m scripts.run_experiment_matrix --config configs/experiments/agent_v2_ma
 ```
 
 V2 유료 실행은 기존 `kirke-live-pilot-v1` 장부의 누적 한도를 사용합니다. [실험 결과와 schematic 경로](docs/AGENT_V2_EXPERIMENT.md) · [V2 구조](docs/AGENT_V2_ARCHITECTURE.md) · [GPT 비교](docs/GPT_V2_COMPARISON.md) · [SAM 자동화](docs/SAM_PROMPT_AUTOMATION.md) · [누적 비용](docs/API_BUDGET_REPORT.md)
+
+## M-12 Agent V3
+
+Seem Kirke에서 벽·지붕·타워 영역을 구성 요소 단위로 조립해 실제 유료 API로 편집했습니다. Luna와 Terra는 3,210개, Terra + MobileSAM은 3,249개의 재질을 바꿨으며 모든 초기 블록 좌표를 보존했습니다. 로컬 결과는 `outputs/reports/agent-v3/`에 있습니다.
+
+```bash
+python -m scripts.run_experiment --scene demo-building --method llm --agent-version v3 --model gpt_a --live --dry-run
+```
+
+[실험 결과와 schematic 경로](docs/AGENT_V3_EXPERIMENT.md) · [V3 구조](docs/AGENT_V3_ARCHITECTURE.md) · [SAM 활용](docs/SAM_V3_UTILIZATION.md) · [누적 비용](docs/API_BUDGET_REPORT.md)

@@ -123,7 +123,7 @@ class GlobalAgent(FunctionalAgent):
             if key in self.seen:
                 continue
             self.seen.add(key)
-            self.batch.process(goal, self.components, source_ids)
+            self.batch.process(goal, self.components, source_ids, view_ids={"front", "back", "isometric"})
 
     def _completion(self):
         rows = []

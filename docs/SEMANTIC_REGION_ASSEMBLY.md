@@ -1,0 +1,7 @@
+# Assembling semantic surface masks
+
+V3 reuses V2 connected exterior face proposals and compact framed opening hypotheses. It derives the footprint of raised columns from the scene's height span and separates main and raised lateral walls and roof surfaces. The algorithm groups disconnected facade fragments within the same candidate without bridging the gaps or filling the bounding box. Where a building has no distinct raised footprint it exposes the main envelopes without inventing a tower.
+
+Each geometry group stores exact occupied coordinates and per-fragment membership. SAM evidence is intersected with the corresponding geometry candidate and its assembled part. Conflicting ownership or opening/foundation protection excludes coordinates from appearance edits. Direct observations, coincident geometry/SAM support, raw region overlaps and protected coordinate lists are retained. There is no inferred geometric expansion. The publisher image does not have an independently registered camera. The whole component scope is an evidence-supported interpretation of the geometry, with remaining uncertainty around true architectural edges.
+
+On Seem Kirke, offline validated scopes were 1,502 main wall, 848 main roof, 1,696 raised wall and 132 raised roof cells. The scan independently verified the original PLY/cache identity and all 11 full-mask registry records. The multiscale V2 interior detector remains conservative because no independent wall/floor cavity was verified.

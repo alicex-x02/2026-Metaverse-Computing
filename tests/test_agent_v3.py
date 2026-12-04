@@ -72,7 +72,11 @@ def test_global_batch_multiple_surfaces_exact_masks_and_independent_rollback():
     wall = goal("C001", "wall", "main_wall", "minecraft:bricks")
     rejected = batch.process(wall.model_copy(update={"target_material": "minecraft:stone_bricks"}), components, {"S1"})
     assert rejected["reason_code"] == "unsupported_target_material"
-    first = batch.process(wall, components, {"S1"})
+    revised = wall.model_copy(update={"evidence_ids": ["S1", "front", "isometric"]})
+    wrong_view = wall.model_copy(update={"evidence_ids": ["S1", "fabricated_view"]})
+    invalid = batch.process(wrong_view, components, {"S1"}, view_ids={"front", "isometric"})
+    assert invalid["reason_code"] == "unsupported_reference"
+    first = batch.process(revised, components, {"S1"}, view_ids={"front", "isometric"})
     second = batch.process(roof, components, {"S1"})
     assert first["changed"] > 20 and second["changed"] > 20
     assert ed.initial.keys() == ed.blocks.keys()
