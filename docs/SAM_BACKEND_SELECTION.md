@@ -1,0 +1,10 @@
+# Segmentation backends
+
+| Backend | Prompt and representation | Checkpoints and deployment |
+| --- | --- | --- |
+| MobileSAM ViT-T | Boxes and positive/negative points on RGB, returning pixel masks. V4 lifts only registered frontmost voxel IDs. | Official checkpoint, Apache-2.0 repo, verified on local CPU with no additional training. [MobileSAM](https://github.com/ChaoningZhang/MobileSAM) |
+| Meta SAM 3 | Text or image exemplars find instances on images or video. A voxel adapter would still need registered views and lifting. | Gated official weights under the SAM License. The official runtime targets CUDA and local CPU feasibility was unverified. No additional training is required for the documented inference path. [SAM 3](https://github.com/facebookresearch/sam3) · [License](https://github.com/facebookresearch/sam3/blob/main/LICENSE) |
+| Pointcept SAM3D | Segments posed RGB images with SAM and fuses masks over a supplied point cloud. The method needs verified camera poses or internally rendered views. | Reuses pretrained SAM weights and the repository's CUDA-oriented stack. No task-specific training in its described pipeline. CPU execution and the repository's own license scope were unverified. [Code](https://github.com/Pointcept/SegmentAnything3D) · [Method](https://arxiv.org/abs/2306.03908) |
+| Point-SAM ViT-L | A point prompt yields a mask over an existing point cloud. A voxel or Gaussian adapter would need to retain the exact index mapping. | The official MIT repository links pretrained weights and documents compiled CUDA dependencies. No additional training for that inference path. CPU runtime was unverified. [Point-SAM](https://github.com/zyc00/Point-SAM) |
+
+Meta SAM 3D Objects produces an object reconstruction from a single image. That capability does not perform point-mask segmentation over the existing Reality2Craft volume. Only MobileSAM was installed for V4, through the existing pinned environment. [Meta SAM 3D Objects](https://github.com/facebookresearch/sam-3d-objects)

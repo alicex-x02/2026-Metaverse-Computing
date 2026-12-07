@@ -16,7 +16,8 @@ def sha(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def segment(root: Path, prompts: Path, checkpoint: Path, revision: str, *, automatic: bool = False) -> None:
+def segment(root: Path, prompts: Path, checkpoint: Path, revision: str, *, automatic: bool = False,
+            prompt_source: str | None = None) -> None:
     import torch
     from mobile_sam import SamPredictor, sam_model_registry
 
@@ -72,7 +73,8 @@ def segment(root: Path, prompts: Path, checkpoint: Path, revision: str, *, autom
     (root / "segmentation.json").write_text(json.dumps({
         "method": "MobileSAM ViT-T", "revision": revision, "source": "https://github.com/ChaoningZhang/MobileSAM",
         "checkpoint_sha256": sha(checkpoint), "device": "cpu", "torch": torch.__version__,
-        "prompt_source": "automatic_geometry" if automatic else "manual box and positive/negative clicks on registered voxel images",
+        "prompt_source": prompt_source or (
+            "automatic_geometry" if automatic else "manual box and positive/negative clicks on registered voxel images"),
         "prompt_file_sha256": sha(prompts),
         "runtime_seconds": round(perf_counter() - started, 3), "masks": rows,
     }, indent=2) + "\n", encoding="utf-8")
@@ -85,8 +87,10 @@ def main() -> None:
     parser.add_argument("--checkpoint", required=True, type=Path)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--automatic", action="store_true")
+    parser.add_argument("--prompt-source")
     args = parser.parse_args()
-    segment(args.views, args.prompts, args.checkpoint, args.revision, automatic=args.automatic)
+    segment(args.views, args.prompts, args.checkpoint, args.revision, automatic=args.automatic,
+            prompt_source=args.prompt_source)
 
 
 if __name__ == "__main__":

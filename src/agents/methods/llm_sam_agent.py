@@ -11,6 +11,8 @@ class LlmSamMethod(LlmAgentMethod):
 
     def prepare(self, context: MethodContext) -> None:
         super().prepare(context)
+        if context.config.agent_version == "v4":
+            return
         provider = context.grounding_provider
         if provider is None or context.config.semantic_agent is None:
             raise ValueError("Method 03 requires validated masks and a functional Agent configuration.")

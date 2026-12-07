@@ -57,3 +57,17 @@ On 2026-12-04 the user authorized an additional $3.00. The same persistent ledge
 One House Low Density generation returned an incomplete planning response at the 2,800-token output ceiling. That response accounted for $0.0027226925 and an estimated $0.00193755 of generation. The entire initial attempt, including its preceding successful perception, accounted for $0.00457116 and an estimated $0.003408225 of generation. The table includes both amounts in the primary phase. The explicit rerun used the same condition once. SDK retries and unresolved reservations were zero.
 
 The V1–M-13 ledger now shows 158 HTTP requests, $0.59824997 estimated generation and $1.0126557045 conservatively accounted. Remaining headroom is $4.9873442955 authorized, $4.7873442955 working and $1.29398947 under the M-13 incremental ceiling. No scheduled primary condition was omitted for cost. Functional and 128-resolution checks stayed offline due to the geometry and study scope. Supplementary Terra and Sol were limited to Spandet and reused its completed Luna comparator. Rates and token-count provisions follow the existing ledger calculation, and invoice charges have not been reconciled.
+
+## M-14 V4 campaign
+
+The persistent ledger started M-14 at $1.0126557045 conservatively accounted and $0.5982499700 estimated generation. The cumulative authorization stayed at $6.00, the working ceiling stayed at $5.80, and the new V4 phase allocations shared a $1.00 incremental ceiling.
+
+| Phase | Counts / generations | Input tokens | Output tokens | Est. generation | Conservatively accounted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Perception, includes one incomplete response | 2 / 2 | 2,114 | 5,817 | $0.003172600 | $0.0037805350 |
+| Initial localization | 2 / 2 | 5,790 | 3,491 | $0.002469100 | $0.0035121350 |
+| Editing | 4 / 4 | 9,117 | 6,386 | $0.004332325 | $0.0060191450 |
+| Critics and targeted localization | 5 / 5 | 14,507 | 8,111 | $0.005868500 | $0.0084500625 |
+| M-14 total | 13 / 13 | 31,528 | 23,805 | $0.015842525 | $0.0217618775 |
+
+The incomplete Luna generation used 2,800 output tokens and accounted for $0.0018239925. There were no SDK retries or unresolved reservations. All actual calls used Luna, with 15,638 reasoning tokens included in output and zero cached input. The cumulative ledger has 184 HTTP requests and records $0.6140924950 of estimated generation and $1.0344175820 conservatively accounted. Remaining headroom is $4.9655824180 authorized, $4.7655824180 working and $0.9782381225 for V4. Charges are estimates rather than reconciled invoice amounts.

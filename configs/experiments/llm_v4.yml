@@ -1,0 +1,6 @@
+method: llm
+mode: live
+model: gpt_a
+agent_version: v4
+semantic_agent: configs/agents/v4/semantic_agent.yml
+live_budget_phase: v4_editing

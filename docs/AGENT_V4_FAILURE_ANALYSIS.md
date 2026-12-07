@@ -1,0 +1,7 @@
+# V4 failure analysis
+
+- Luna's first ontology request ended at the historical 2,800 output-token ceiling. The persistent budget records the returned usage. A bounded retry used a compact perception instruction with a V4-specific 5,000-token ceiling. Historical models and configurations retained their existing limits.
+- The publisher render has an unregistered viewpoint. Front-only localization produced visually plausible boxes that did not always overlap the intended edit surface. The primary nave-wall box touched occupied faces but had insufficient corroboration. V4 retained the failed localization and re-observed that surface from additional registered views.
+- MobileSAM rejected masks for incompatible point evidence or leakage. Its pixels cannot demonstrate what lies behind an aperture. Accepted primary roof masks supplied fewer actionable roof cells than the boxes condition. The masks and exact committed coordinate differences are available in the local report.
+- The window and door appearances were stronger evidence than the voxel openings. Jambs, header, supports, clearance or a pose-aligned facade were missing. The 128 replay improved no verified opening. Functional attempts were deferred and no interior was carved.
+- The first critic suggested corrections citing instance IDs as evidence. The editor rejected those requests. The follow-up supplies the publisher evidence identifier explicitly, and still requires a grounded editable mask before mutation.

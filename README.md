@@ -139,3 +139,7 @@ Prism Launcher의 Minecraft 1.19.2 Creative Superflat 월드에서 Seem Kirke 64
 python -m scripts.deploy_exhibition --dry-run
 python -m scripts.deploy_exhibition --verify
 ```
+
+## M-14 Semantic-first Agent V4
+
+Seem Kirke에서 Luna의 의미 검색, 등록 복셀 뷰 리프팅, CPU MobileSAM을 실제로 검증했습니다. 정면만 사용한 첫 비교에 이어 후면·사시도 위치 제안을 한 번 추가했습니다. 결과 이미지는 로컬 `outputs/reports/agent-v4/`에 있습니다. [실험 및 schematic 경로](docs/AGENT_V4_EXPERIMENT.md) · [아키텍처와 재현 방법](docs/AGENT_V4_ARCHITECTURE.md) · [실패 분석](docs/AGENT_V4_FAILURE_ANALYSIS.md) · [API 비용](docs/API_BUDGET_REPORT.md)

@@ -80,7 +80,8 @@ class MethodConfig(StrictConfig):
     grounding: Literal["sam"] | None = None
     sam_manifest: Path | None = None
     live_budget_phase: Slug | None = None
-    agent_version: Literal["v1", "v2", "v3"] = "v1"
+    focus_run: Path | None = None
+    agent_version: Literal["v1", "v2", "v3", "v4"] = "v1"
 
 
 class MatrixMethod(StrictConfig):

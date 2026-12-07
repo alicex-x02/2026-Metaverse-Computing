@@ -13,8 +13,10 @@ V3_LIMITS = {"v3_development": .10, "v3_comparison": .15, "v3_terra": .30,
              "v3_correction": .15, "v3_contingency": .05}
 M13_PHASES = {"m13_luna": .30, "m13_models": .70, "m13_functional": .30,
               "m13_debug": .15, "m13_contingency": .05}
+V4_PHASES = {"v4_perception": .10, "v4_localization": .20, "v4_editing": .20,
+             "v4_terra": .25, "v4_verification": .15, "v4_contingency": .10}
 LIMITS = {"debug": .40, "comparison": 1.20, "sam": .80, "verification": .40, "reserve": .20,
-          **V2_LIMITS, **V3_LIMITS, **M13_PHASES}
+          **V2_LIMITS, **V3_LIMITS, **M13_PHASES, **V4_PHASES}
 PILOT_CAMPAIGN = "kirke-live-pilot-v1"
 TOTAL = 2.80
 BASE_AUTHORIZED = 3.00
@@ -104,6 +106,15 @@ class BudgetLedger:
                     raise ValueError("Model is unavailable in this M-13 phase.")
                 if amount + sum(summary["by_phase"][key] for key in M13_PHASES) > 1.50:
                     raise ValueError("Incremental M-13 ceiling would be exceeded.")
+            if phase in V4_PHASES:
+                if (self.folder.name != PILOT_CAMPAIGN or not any(
+                    row["id"] == M13_AUTHORIZATION for row in data.get("authorization_changes", [])
+                ) or summary["authorized_ceiling_usd"] != 6.0):
+                    raise ValueError("V4 requires the authorized historical cumulative ledger.")
+                if model != ("gpt-6.1-terra" if phase == "v4_terra" else "gpt-6-luna"):
+                    raise ValueError("Model is unavailable in this V4 budget phase.")
+                if amount + sum(summary["by_phase"][key] for key in V4_PHASES) > 1:
+                    raise ValueError("Incremental V4 ceiling would be exceeded.")
             if (amount + summary["accounted_usd"] > summary["working_ceiling_usd"]
                     or amount + summary["by_phase"][phase] > LIMITS[phase]):
                 raise ValueError(f"Campaign budget blocked {phase}/{operation} before any HTTP request.")

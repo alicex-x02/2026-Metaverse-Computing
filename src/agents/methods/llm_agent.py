@@ -6,6 +6,7 @@ from scripts.run_semantic_editing import run
 from src.agents.functional_agent import FunctionalAgent
 from src.agents.global_agent import GlobalAgent
 from src.agents.methods.base import ExperimentMethod
+from src.agents.semantic_first_agent import SemanticFirstAgent
 from src.experiments.artifacts import load_json, write_json
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult, MethodContext
@@ -25,13 +26,17 @@ class LlmAgentMethod(ExperimentMethod):
 
     def run(self, context: MethodContext) -> ExperimentResult:
         if context.config.semantic_agent is not None:
-            agent = GlobalAgent(context) if context.config.agent_version == "v3" else FunctionalAgent(context)
+            agent_class = {"v3": GlobalAgent, "v4": SemanticFirstAgent}.get(context.config.agent_version, FunctionalAgent)
+            agent = agent_class(context)
             try:
                 return agent.run()
             except Exception:
                 decision = getattr(agent, "decision", None)
                 if decision is not None:
                     write_json(context.output_dir / "failed_model_usage.json", decision.usage())
+                if context.config.agent_version == "v4":
+                    shutil.copytree(agent.output, context.output_dir / "diagnostics",
+                                    ignore=shutil.ignore_patterns("api_usage.jsonl"))
                 raise
             finally:
                 log = agent.output / "api_usage.jsonl"
@@ -60,5 +65,14 @@ class LlmAgentMethod(ExperimentMethod):
     def export(self, result, context, output_dir) -> None:
         super().export(result, context, output_dir)
         source = context.working_input.parent / "agent"
+        if context.config.agent_version == "v4":
+            # The method already persisted API usage directly in the experiment directory.
+            for entry in source.iterdir():
+                if entry.name == "api_usage.jsonl":
+                    continue
+                if entry.is_dir():
+                    shutil.copytree(entry, output_dir / entry.name)
+                else:
+                    shutil.copyfile(entry, output_dir / entry.name)
         if (source / "environment_observation.json").is_file():
             shutil.copytree(source, output_dir, dirs_exist_ok=True)
