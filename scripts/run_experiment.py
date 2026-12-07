@@ -18,7 +18,10 @@ def main() -> None:
     parser.add_argument("--resolution", type=int, choices=(32, 64, 128), default=64)
     parser.add_argument("--backend", choices=("cpu", "auto", "gpu"), default="cpu")
     parser.add_argument("--config", type=Path)
-    parser.add_argument("--agent-version", choices=("v1", "v2", "v3", "v4"))
+    parser.add_argument("--agent-version", choices=("v1", "v2", "v3", "v4", "v5"))
+    parser.add_argument("--max-iterations", type=int, choices=(1, 3, 5, 10))
+    parser.add_argument("--early-stopping", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--resume-checkpoint", type=Path)
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--run-name")
@@ -33,10 +36,12 @@ def main() -> None:
         if args.repeat < 1:
             raise ValueError("Repeat count must be positive.")
         config = args.config
-        if config is None and args.agent_version in {"v2", "v3", "v4"} and args.method != "baseline":
+        if config is None and args.agent_version in {"v2", "v3", "v4", "v5"} and args.method != "baseline":
             config = Path(f"configs/experiments/{args.method}_{args.agent_version}.yml")
         plan = plan_run(args.scene, args.method, args.resolution, args.backend, input_dir=args.input_dir,
                         model=args.model, config_path=config, seed=args.seed, live_opt_in=args.live, focus_run=args.focus_run,
+                        max_iterations=args.max_iterations, early_stopping=args.early_stopping,
+                        resume_checkpoint=args.resume_checkpoint,
                         campaign_id=args.campaign, budget_phase=args.budget_phase or
                         ("sam" if args.method == "llm_sam" and config is None else "comparison"))
         if args.agent_version and args.method != "baseline" and plan.config.agent_version != args.agent_version:

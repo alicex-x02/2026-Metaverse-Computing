@@ -5,6 +5,7 @@ import shutil
 from scripts.run_semantic_editing import run
 from src.agents.functional_agent import FunctionalAgent
 from src.agents.global_agent import GlobalAgent
+from src.agents.iterative_semantic_agent import IterativeAgent
 from src.agents.methods.base import ExperimentMethod
 from src.agents.semantic_first_agent import SemanticFirstAgent
 from src.experiments.artifacts import load_json, write_json
@@ -26,7 +27,8 @@ class LlmAgentMethod(ExperimentMethod):
 
     def run(self, context: MethodContext) -> ExperimentResult:
         if context.config.semantic_agent is not None:
-            agent_class = {"v3": GlobalAgent, "v4": SemanticFirstAgent}.get(context.config.agent_version, FunctionalAgent)
+            agent_class = {"v3": GlobalAgent, "v4": SemanticFirstAgent, "v5": IterativeAgent}.get(
+                context.config.agent_version, FunctionalAgent)
             agent = agent_class(context)
             try:
                 return agent.run()
@@ -40,7 +42,7 @@ class LlmAgentMethod(ExperimentMethod):
                 raise
             finally:
                 log = agent.output / "api_usage.jsonl"
-                if log.is_file():
+                if log.is_file() and log != context.output_dir / log.name:
                     shutil.copyfile(log, context.output_dir / log.name)
         config = read_yaml(context.root / context.config.agent_config)
         config.update(scene=context.scene.scene_id, source_dir=str(context.working_input))

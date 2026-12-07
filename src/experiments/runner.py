@@ -31,6 +31,7 @@ from src.experiments.budget import (
     V2_LIMITS,
     V3_LIMITS,
     V4_PHASES,
+    V5_PHASES,
     BudgetLedger,
 )
 from src.experiments.evaluator import (
@@ -143,12 +144,13 @@ class RunPlan:
         if self.model.model_id not in prices:
             return None
         policy = EditPolicy.model_validate(read_yaml(self.root / read_yaml(path)["policy"]))
-        tokens = (self.model.max_output_tokens if self.config.agent_version == "v4" else
+        tokens = (self.model.max_output_tokens if self.config.agent_version in {"v4", "v5"} else
                   min(policy.max_output_tokens, self.model.max_output_tokens))
         bound = GenerationBudget(policy.max_input_tokens, self.model.api_budget_usd).estimate(
             prices[self.model.model_id], policy.max_input_tokens, tokens,
         )
-        pairs = (min(policy.max_requests // 2, 5) if self.config.agent_version == "v4" else
+        pairs = (4 * (self.config.max_iterations or 5) if self.config.agent_version == "v5" else
+                 min(policy.max_requests // 2, 5) if self.config.agent_version == "v4" else
                  min(policy.max_requests // 2, 3 + min(policy.max_feedback_iterations, self.model.max_iterations)))
         ledger = self.root / "outputs/budget" / self.campaign_id / "budget_ledger.json"
         cap = BudgetLedger.summary(load_json(ledger))["working_ceiling_usd"] if ledger.is_file() else TOTAL
@@ -163,7 +165,8 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
              model: str | None = None, config_path: Path | None = None, input_dir: Path | None = None,
              seed: int | None = None, root: Path = ROOT, live_opt_in: bool = False,
              campaign_id: str = "kirke-live-pilot-v1", budget_phase: str = "comparison",
-             focus_run: Path | None = None) -> RunPlan:
+             focus_run: Path | None = None, max_iterations: int | None = None, early_stopping: bool | None = None,
+             resume_checkpoint: Path | None = None) -> RunPlan:
     SLUG.validate_python(scene_id)
     SLUG.validate_python(campaign_id)
     if budget_phase not in LIMITS:
@@ -172,6 +175,12 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         raise ValueError("Unsupported method, resolution or backend.")
     path = (root / (config_path or Path("configs/experiments") / f"{method}.yml")).resolve()
     config = MethodConfig.model_validate(read_yaml(path))
+    if any(item is not None for item in (max_iterations, early_stopping, resume_checkpoint)):
+        if config.agent_version != "v5":
+            raise ValueError("Iteration and checkpoint options require V5.")
+        config = MethodConfig.model_validate({**config.model_dump(), **{
+            key: value for key, value in {"max_iterations": max_iterations, "early_stopping": early_stopping,
+                                          "resume_checkpoint": resume_checkpoint}.items() if value is not None}})
     if focus_run is not None:
         if config.agent_version != "v4":
             raise ValueError("Only V4 supports a targeted localization follow-up.")
@@ -192,13 +201,22 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         if (budget_phase not in V3_LIMITS | M13_PHASES or campaign_id != PILOT_CAMPAIGN
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V3 live runs require a V3 phase in the original cumulative campaign.")
+    elif config.agent_version == "v5":
+        if scene_id != "demo-building" or resolution not in {64, 128} or input_dir is not None:
+            raise ValueError("V5 is scoped to the archived Seem Kirke inputs.")
+        if config.mode == "live" and (budget_phase not in V5_PHASES or campaign_id != PILOT_CAMPAIGN
+                                    or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
+            raise ValueError("V5 paid runs require the existing cumulative ledger and a V5 phase.")
+        if config.mode == "live" and config.max_iterations == 10 and (not config.resume_checkpoint or
+                budget_phase not in {"v5_extension", "v5_terra"}):
+            raise ValueError("Paid extension to ten requires the original trajectory checkpoint and authorized extension phase.")
     elif config.agent_version == "v4":
         if scene_id != "demo-building" or resolution not in {64, 128} or input_dir is not None:
             raise ValueError("The V4 experiment is scoped to the archived Seem Kirke 64/128 inputs.")
         if (config.mode == "live" and (budget_phase not in V4_PHASES or campaign_id != PILOT_CAMPAIGN
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file())):
             raise ValueError("V4 paid execution requires the original cumulative ledger and a V4 phase.")
-    elif budget_phase in V2_LIMITS or budget_phase in V3_LIMITS or budget_phase in M13_PHASES or budget_phase in V4_PHASES:
+    elif budget_phase in (V2_LIMITS | V3_LIMITS | M13_PHASES | V4_PHASES | V5_PHASES):
         raise ValueError("V2 phases are reserved for live V2 methods.")
     if config.method != method or ((method == "baseline") != (config.mode == "baseline")):
         raise ValueError("The configuration method or mode does not match --method.")
@@ -211,7 +229,7 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     if method == "baseline" and request is not None:
         raise ValueError("Baseline does not accept a model profile.")
     profile, issue = model_settings(root, config, request)
-    if config.agent_version == "v4" and profile and config.semantic_agent and (root / config.semantic_agent).is_file():
+    if config.agent_version in {"v4", "v5"} and profile and config.semantic_agent and (root / config.semantic_agent).is_file():
         ceiling = read_yaml(root / config.semantic_agent)["output_token_ceiling"]
         profile = profile.model_copy(update={"max_output_tokens": ceiling})
     missing = [issue] if issue else []
@@ -239,7 +257,7 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
                 or not any((root / ref).is_file() for ref in scene.reference_images)):
             missing.append("M-13 requires a passed offline quality gate for this exact input and a local reference.")
     sam_path = root / config.sam_manifest if config.sam_manifest else None
-    sam_ready = method == "llm_sam" and (config.agent_version == "v4" or sam_path is not None and sam_path.is_file())
+    sam_ready = method == "llm_sam" and (config.agent_version in {"v4", "v5"} or sam_path is not None and sam_path.is_file())
     if (method == "llm" or sam_ready) and config.mode == "live":
         if not profile or profile.availability_status != "verified" or not profile.model_id:
             missing.append("The requested profile has no verified API model ID.")
@@ -249,8 +267,8 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
                 missing.append("Live execution requires an API key and an explicitly priced model.")
             if profile.model_id not in MODELS:
                 missing.append("The model is outside the approved pilot model list.")
-            if config.agent_version == "v4" and profile.model_id not in {"gpt-6-luna", "gpt-6.1-terra"}:
-                missing.append("V4 supports Luna and Terra only.")
+            if config.agent_version in {"v4", "v5"} and profile.model_id not in {"gpt-6-luna", "gpt-6.1-terra"}:
+                missing.append("This campaign supports Luna and Terra only.")
             if profile.provider != "openai" or not {"image_input", "structured_outputs"} <= set(profile.supported_features):
                 missing.append("Live execution requires an OpenAI profile with declared multimodal Structured Outputs support.")
         if not (config.semantic_agent and live_opt_in):

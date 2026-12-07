@@ -1,0 +1,11 @@
+policy: configs/agents/v3/editing_policy.yml
+component_policy: configs/agents/v3/component_policy.yml
+tools: configs/agents/tool_registry.yml
+prompts: prompts/semantic_agent/v5
+reference_experiment: outputs/reports/agent-v4/run_index.json
+output_token_ceiling: 2600
+max_reference_images: 1
+max_iterations: 5
+tasks_per_iteration: 4
+sam_revision: f706ad9c4eb7f219c00d9050e46328518ffb65d2
+materials: {}

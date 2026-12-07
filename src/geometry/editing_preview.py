@@ -54,8 +54,9 @@ def render_multiview_sheet(data: BlockData, tag: str, output: Path, palette: dic
 
 
 def render_view(data: BlockData, view: str, path: Path, palette: dict,
-                *, masks: dict[str, np.ndarray] | None = None, diff: dict | None = None) -> dict:
-    direction = VIEWS[view]
+                *, masks: dict[str, np.ndarray] | None = None, diff: dict | None = None,
+                direction: tuple[float, float, float] | None = None) -> dict:
+    direction = direction if direction is not None else VIEWS[view]
     basis = _view(direction)
     extents = np.asarray(data.dimensions, dtype=float)
     corners = np.array(list(np.ndindex(2, 2, 2))) * extents - 0.5

@@ -1,0 +1,5 @@
+# Iterative refinement and evaluation rubric
+
+The frozen comparison counts cells matching the first structured palette candidate in fixed V3 geometry masks for reference-backed major surfaces. A valid installed door or pane region contributes 35 points. The proxy uses material semantics from the shared cached perception. It reports consistency with a palette approximation, and exact architectural accuracy remains unmeasured. The rule was fixed before live V5 execution. The LLM critic observes publisher, baseline, parent and actual candidate views and supplies qualitative evidence without setting checkpoint scores.
+
+The scheduler prioritizes high-value outstanding surface objectives and then narrower detail. Completed scopes and exhausted attempts leave the queue. Improved score or useful fresh grounding can continue the trajectory. Two iterations without improvement or new actionable evidence, an exhausted queue, or the configured iteration or budget ceiling stop it. On equal validated scores, the earlier checkpoint wins. Intermediate checkpoints in one trajectory are correlated observations.

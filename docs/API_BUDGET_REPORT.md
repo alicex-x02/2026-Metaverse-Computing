@@ -71,3 +71,21 @@ The persistent ledger started M-14 at $1.0126557045 conservatively accounted and
 | M-14 total | 13 / 13 | 31,528 | 23,805 | $0.015842525 | $0.0217618775 |
 
 The incomplete Luna generation used 2,800 output tokens and accounted for $0.0018239925. There were no SDK retries or unresolved reservations. All actual calls used Luna, with 15,638 reasoning tokens included in output and zero cached input. The cumulative ledger has 184 HTTP requests and records $0.6140924950 of estimated generation and $1.0344175820 conservatively accounted. Remaining headroom is $4.9655824180 authorized, $4.7655824180 working and $0.9782381225 for V4. Charges are estimates rather than reconciled invoice amounts.
+
+## M-15 V5 campaign
+
+The original ledger started M-15 at $1.0344175820 conservatively accounted. The cumulative authorization and working ceiling stayed $6.00 and $5.80. V5 used a $0.75 incremental ceiling and all actual calls were Luna in the $0.25 paired phase.
+
+| Condition | Iteration | Counts / generations | Input | Output | Conservatively accounted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Boxes | 1 | 4 / 4 | 8,408 | 3,743 | $0.0043705200 |
+| Boxes | 2 | 2 / 2 | 3,809 | 1,474 | $0.0018580100 |
+| Boxes | 3 | 2 / 2 | 3,157 | 1,224 | $0.0015412100 |
+| MobileSAM | 1 | 4 / 4 | 8,663 | 3,072 | $0.0040715950 |
+| MobileSAM | 2 | 2 / 2 | 3,811 | 960 | $0.0015758600 |
+| MobileSAM | 3 | 2 / 2 | 3,159 | 2,517 | $0.0022529100 |
+| M-15 total |  | 16 / 16 | 31,007 | 12,990 | $0.0156701050 |
+
+Estimated generation was $0.0103696750, including 10,397 reasoning tokens as a subset of output. All requests completed and no reservations remained. The local SAM checkpoint publication failed after its requests had settled. Recovery and continuation used the already billed checkpoint, with the same ledger and no repeat of iteration 1.
+
+The cumulative ledger contains 216 HTTP requests, $0.6244621700 estimated generation and $1.0500876870 conservatively accounted. Headroom is $4.9499123130 authorized, $4.7499123130 working and $0.7343298950 for M-15. Values are usage estimates, with no invoice reconciliation.

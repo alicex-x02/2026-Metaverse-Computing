@@ -81,7 +81,10 @@ class MethodConfig(StrictConfig):
     sam_manifest: Path | None = None
     live_budget_phase: Slug | None = None
     focus_run: Path | None = None
-    agent_version: Literal["v1", "v2", "v3", "v4"] = "v1"
+    max_iterations: Literal[1, 3, 5, 10] | None = None
+    early_stopping: bool = True
+    resume_checkpoint: Path | None = None
+    agent_version: Literal["v1", "v2", "v3", "v4", "v5"] = "v1"
 
 
 class MatrixMethod(StrictConfig):
