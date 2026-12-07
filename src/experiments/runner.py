@@ -23,8 +23,10 @@ from src.experiments.artifacts import (
     write_json,
 )
 from src.experiments.budget import (
+    ASTRA,
     LIMITS,
     M13_PHASES,
+    M16_PHASES,
     MODELS,
     PILOT_CAMPAIGN,
     TOTAL,
@@ -204,7 +206,7 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     elif config.agent_version == "v5":
         if scene_id != "demo-building" or resolution not in {64, 128} or input_dir is not None:
             raise ValueError("V5 is scoped to the archived Seem Kirke inputs.")
-        if config.mode == "live" and (budget_phase not in V5_PHASES or campaign_id != PILOT_CAMPAIGN
+        if config.mode == "live" and (budget_phase not in V5_PHASES | M16_PHASES or campaign_id != PILOT_CAMPAIGN
                                     or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V5 paid runs require the existing cumulative ledger and a V5 phase.")
         if config.mode == "live" and config.max_iterations == 10 and (not config.resume_checkpoint or
@@ -216,7 +218,7 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
         if (config.mode == "live" and (budget_phase not in V4_PHASES or campaign_id != PILOT_CAMPAIGN
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file())):
             raise ValueError("V4 paid execution requires the original cumulative ledger and a V4 phase.")
-    elif budget_phase in (V2_LIMITS | V3_LIMITS | M13_PHASES | V4_PHASES | V5_PHASES):
+    elif budget_phase in (V2_LIMITS | V3_LIMITS | M13_PHASES | V4_PHASES | V5_PHASES | M16_PHASES):
         raise ValueError("V2 phases are reserved for live V2 methods.")
     if config.method != method or ((method == "baseline") != (config.mode == "baseline")):
         raise ValueError("The configuration method or mode does not match --method.")
@@ -229,6 +231,13 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     if method == "baseline" and request is not None:
         raise ValueError("Baseline does not accept a model profile.")
     profile, issue = model_settings(root, config, request)
+    if budget_phase in M16_PHASES or config.shared_perception or (profile and profile.model_id == ASTRA):
+        expected_phase = {"llm": "m16_boxes", "llm_sam": "m16_sam"}.get(method)
+        if (config.agent_version != "v5" or config.mode != "live" or budget_phase != expected_phase
+                or not config.shared_perception or not profile or profile.model_id != ASTRA
+                or profile.reasoning_effort != "medium" or resolution != 64 or backend != "cpu"
+                or (config.max_iterations or 5) > 5 or not config.early_stopping):
+            raise ValueError("M-16 requires paired 64-block CPU Astra V5 with shared Astra perception and early stopping.")
     if config.agent_version in {"v4", "v5"} and profile and config.semantic_agent and (root / config.semantic_agent).is_file():
         ceiling = read_yaml(root / config.semantic_agent)["output_token_ceiling"]
         profile = profile.model_copy(update={"max_output_tokens": ceiling})
@@ -267,7 +276,8 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
                 missing.append("Live execution requires an API key and an explicitly priced model.")
             if profile.model_id not in MODELS:
                 missing.append("The model is outside the approved pilot model list.")
-            if config.agent_version in {"v4", "v5"} and profile.model_id not in {"gpt-6-luna", "gpt-6.1-terra"}:
+            if (config.agent_version in {"v4", "v5"} and budget_phase not in M16_PHASES
+                    and profile.model_id not in {"gpt-6-luna", "gpt-6.1-terra"}):
                 missing.append("This campaign supports Luna and Terra only.")
             if profile.provider != "openai" or not {"image_input", "structured_outputs"} <= set(profile.supported_features):
                 missing.append("Live execution requires an OpenAI profile with declared multimodal Structured Outputs support.")

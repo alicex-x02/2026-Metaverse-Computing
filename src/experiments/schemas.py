@@ -84,6 +84,7 @@ class MethodConfig(StrictConfig):
     max_iterations: Literal[1, 3, 5, 10] | None = None
     early_stopping: bool = True
     resume_checkpoint: Path | None = None
+    shared_perception: Path | None = None
     agent_version: Literal["v1", "v2", "v3", "v4", "v5"] = "v1"
 
 

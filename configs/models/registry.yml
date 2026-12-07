@@ -1,5 +1,15 @@
 # Models metadata retrieval verified 2026-12-03. Capabilities from the official API catalog.
 profiles:
+  gpt_astra:
+    provider: openai
+    model_id: gpt-6.2-astra
+    reasoning_effort: medium
+    max_output_tokens: 2800
+    max_tool_calls: 24
+    max_iterations: 2
+    api_budget_usd: 0.55
+    supported_features: [image_input, responses_tools, structured_outputs]
+    availability_status: verified
   gpt_a:
     provider: openai
     model_id: gpt-6-luna

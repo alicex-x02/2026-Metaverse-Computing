@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -160,6 +161,7 @@ class OpenAIClient:
         schema: type[Output] | None = None, max_output_tokens: int = 1024,
         image_detail: Literal["auto", "high", "low", "original"] = "auto",
         budget: GenerationBudget | None = None,
+        reserve_generation: Callable[[float], None] | None = None,
     ) -> str | Output:
         model, effort = self.settings.resolve(agent)
         content: list[ResponseInputContent] = [{"type": "input_text", "text": prompt}]
@@ -180,7 +182,7 @@ class OpenAIClient:
                     "type": "json_schema", "name": schema.__name__,
                     "schema": to_strict_json_schema(schema), "strict": True,
                 }}
-            self._check_budget(agent, model, effort, request, budget)
+            self._check_budget(agent, model, effort, request, budget, reserve_generation)
             request["prompt_cache_options"] = {"ttl": "30m"}
         started = perf_counter()
         status = "error"
@@ -216,12 +218,13 @@ class OpenAIClient:
         finally:
             self._record("responses", model, started, status, agent=agent, effort=effort, response=response)
 
-    def _check_budget(self, agent: str, model: str, effort: Effort, request: dict, budget: GenerationBudget) -> None:
+    def _check_budget(self, agent: str, model: str, effort: Effort, request: dict, budget: GenerationBudget,
+                      reserve_generation: Callable[[float], None] | None = None) -> None:
         price = self.settings.prices.get(model)
         if price is None or not 0 < budget.max_input_tokens <= 272_000 or not budget.max_cost_usd > 0:
             raise ValueError("A known price and a positive short-context budget are required.")
         output_limit = request["max_output_tokens"]
-        if budget.estimate(price, budget.max_input_tokens, output_limit) > budget.max_cost_usd:
+        if reserve_generation is None and budget.estimate(price, budget.max_input_tokens, output_limit) > budget.max_cost_usd:
             raise ValueError("Configured token limits exceed the cost budget.")
         params = {key: request[key] for key in ("model", "reasoning", "input", "text", "tools") if key in request}
         started = perf_counter()
@@ -242,6 +245,8 @@ class OpenAIClient:
                          agent=agent, effort=effort, preflight=metrics)
         if not allowed:
             raise ValueError("Counted input would exceed the generation budget.")
+        if reserve_generation is not None:
+            reserve_generation(estimate)
 
     def tool_turn(self, agent: str, prompt: str, tools: list[dict], budget: GenerationBudget,
                   *, image_urls: tuple[str, ...] = (), max_output_tokens: int = 1200) -> list[dict]:

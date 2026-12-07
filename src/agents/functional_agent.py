@@ -36,7 +36,7 @@ from src.agents.semantic_editing import (
     validate_observation_evidence,
 )
 from src.experiments.artifacts import write_json
-from src.experiments.budget import MODELS, BudgetLedger
+from src.experiments.budget import M16_PHASES, MODELS, BudgetLedger
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult, MethodContext
 from src.geometry.block_observation import BlockGeometry, bounding_box
@@ -144,7 +144,10 @@ class LiveDecision:
 
     def request(self, phase: str, prompt: str, schema, images: tuple[str, ...]):
         budget = GenerationBudget(self.policy.max_input_tokens, self.profile.api_budget_usd - self.reserved)
-        reserve = budget.estimate(self.price, budget.max_input_tokens, self.max_tokens)
+        measured_reservation = self.phase in M16_PHASES
+        count_rate = max(self.price.input, self.price.cache_write)
+        reserve = (1.1 * budget.max_input_tokens * count_rate / 1_000_000 if measured_reservation else
+                   budget.estimate(self.price, budget.max_input_tokens, self.max_tokens))
         if 2 * (len(self.calls) + 1) > self.policy.max_requests or self.reserved + reserve > self.profile.api_budget_usd:
             raise ValueError("API request or estimated cost ceiling reached before sending.")
         token = self.ledger.reserve(amount=reserve, phase=self.phase, operation=phase,
@@ -154,10 +157,21 @@ class LiveDecision:
         started = perf_counter()
         call = {"phase": phase, "reserved_upper_usd": reserve, "status": "error"}
         self.calls.append(call)
+
+        def reserve_generation(amount: float) -> None:
+            nonlocal reserve
+            self.ledger.resize_m16(token, amount)
+            self.reserved += amount - reserve
+            reserve = amount
+            call["reserved_upper_usd"] = amount
+
         try:
             value = self.client.generate("functional_editing", prompt, schema=schema, image_urls=images,
-                                         max_output_tokens=self.max_tokens, budget=budget, image_detail="low")
+                                         max_output_tokens=self.max_tokens, budget=budget, image_detail="low",
+                                         **({"reserve_generation": reserve_generation} if measured_reservation else {}))
         except Exception as error:  # noqa: BLE001 - Keep SDK bodies and image payloads out of logs.
+            if measured_reservation and isinstance(error, ValueError) and "budget" in str(error).lower():
+                raise ValueError(str(error)) from None
             raise RuntimeError(f"Live {phase} failed ({type(error).__name__}).") from None
         finally:
             call["seconds"] = round(perf_counter() - started, 6)
@@ -166,7 +180,10 @@ class LiveDecision:
             counted = next((r["input_tokens"] for r in rows if r["endpoint"] == "responses.input_tokens.count"), None)
             actual = None
             if observed is not None and counted is not None:
-                actual = 1.1 * (observed + counted * max(self.price.input, self.price.cache_write) / 1_000_000)
+                actual = 1.1 * (observed + counted * count_rate / 1_000_000)
+            elif measured_reservation and counted is not None and all(row["endpoint"] != "responses" for row in rows):
+                actual = 1.1 * counted * count_rate / 1_000_000
+            if actual is not None:
                 self.reserved += actual - reserve
             self.ledger.settle(token, amount=actual, generation=observed, rows=rows)
         call["status"] = "completed"

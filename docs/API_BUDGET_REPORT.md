@@ -89,3 +89,18 @@ The original ledger started M-15 at $1.0344175820 conservatively accounted. The 
 Estimated generation was $0.0103696750, including 10,397 reasoning tokens as a subset of output. All requests completed and no reservations remained. The local SAM checkpoint publication failed after its requests had settled. Recovery and continuation used the already billed checkpoint, with the same ledger and no repeat of iteration 1.
 
 The cumulative ledger contains 216 HTTP requests, $0.6244621700 estimated generation and $1.0500876870 conservatively accounted. Headroom is $4.9499123130 authorized, $4.7499123130 working and $0.7343298950 for M-15. Values are usage estimates, with no invoice reconciliation.
+
+## M-16 Astra frozen V5
+
+The actual starting ledger showed $1.050087687 accounted and zero open reservations. The cumulative limits stayed $6.00 authorized and $5.80 working. The $1.50 M-16 allowance comes from the existing authorization. Phase ceilings were $0.25 for shared perception, $0.55 for each condition and $0.15 contingency. The extra $0.05 in the perception phase preserved the historical successful 5,000-token output limit. A count-only reservation protects the first HTTP request. A measured pair reservation replaces it before Standard generation and includes the full configured output ceiling and a 10% margin. Returned usage and the count provision reconcile each reservation. [OpenAI Standard pricing](https://developers.openai.com/api/docs/pricing)
+
+| Phase | Count / generation | Input | Cached subset | Output | Reasoning subset | Estimated generation | Accounted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared perception | 1 / 1 | 1,162 | 0 | 1,809 | 0 | $0.08397400 | $0.10515340 |
+| Boxes, including partial round 3 | 7 / 7 | 14,287 | 0 | 1,985 | 395 | $0.22222800 | $0.40160780 |
+| MobileSAM | 8 / 8 | 16,175 | 5,671 | 1,739 | 189 | $0.17682040 | $0.37242744 |
+| Total | 16 / 16 | 31,624 | 5,671 | 5,533 | 584 | $0.48302240 | $0.87918864 |
+
+All generation and count pairs settled, with zero retries or unresolved reservations. The cost calculation includes reported cache-write charges when applicable and reasoning as a subset of billed output. A pair was refused before its first HTTP request during round 3 of the boxes run. The completed view-planning pair for that partial round accounts for $0.04925140 in the table. The metadata checks returned the requested model ID and are separate from the count/generation ledger. Contingency spending was zero.
+
+The persistent ledger now contains 248 count/generation HTTP requests, $1.107484570 estimated generation and $1.929276327 conservatively accounted. Remaining approved headroom is **$4.070723673**, conservative working headroom **$3.870723673**, and remaining M-16 headroom **$0.62081136** across its allocations. Provider invoice amounts were not reconciled. Detailed outcomes are in [the M-16 report](M16_ASTRA_V5_EXPERIMENT.md).

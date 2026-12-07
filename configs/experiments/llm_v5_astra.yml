@@ -1,0 +1,9 @@
+method: llm
+mode: live
+model: gpt_astra
+agent_version: v5
+semantic_agent: configs/agents/v5/semantic_agent.yml
+live_budget_phase: m16_boxes
+shared_perception: outputs/reports/m16-astra/shared
+max_iterations: 5
+early_stopping: true

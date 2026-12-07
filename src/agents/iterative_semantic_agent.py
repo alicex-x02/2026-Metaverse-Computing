@@ -125,6 +125,17 @@ class IterativeAgent(FunctionalAgent):
                 "policy": cfg["policy_sha256"], "component_policy": sha256_file(self.context.root / self.opts["component_policy"])}
 
     def source(self):
+        if shared := self.context.config.shared_perception:
+            folder = self.context.root / shared
+            identity = load_json(folder / "perception_manifest.json")
+            expected = {"initial_sha256": sha256_file(self.context.working_input / "block_data.npz"),
+                        "reference_sha256": [sha256_file(p) for p in self.references],
+                        "model": self.context.model.model_id, "reasoning": self.context.model.reasoning_effort}
+            artifact = folder / "component_registry.json"
+            if (any(identity.get(key) != value for key, value in expected.items())
+                    or identity.get("registry_sha256") != sha256_file(artifact)):
+                raise ValueError("Shared perception does not match the model, Baseline, or publisher reference.")
+            return artifact
         index = load_json(self.context.root / self.opts["reference_experiment"])
         archive = self.context.root / index["runs"]["V4 boxes"]
         artifact = archive / "component_registry.json"
