@@ -147,3 +147,7 @@ Seem Kirke에서 Luna의 의미 검색, 등록 복셀 뷰 리프팅, CPU MobileS
 ## M-15 Persistent Iterative Agent V5
 
 Seem Kirke에서 이전 편집 상태를 이어받는 Luna V5 두 조건을 실제로 실행했습니다. 각 조건은 세 번째 관측에서 멈췄고, 첫 편집 체크포인트를 최종 schematic으로 선택했습니다. [실험 결과와 로컬 경로](docs/AGENT_V5_EXPERIMENT.md) · [실행 및 재개](docs/AGENT_V5_ARCHITECTURE.md) · [API 비용](docs/API_BUDGET_REPORT.md)
+
+## M-17 Agent V6 컴포넌트 재질 통일
+
+Seem Kirke 64에서 Luna가 선택한 재질을 고정하고 Seed-only, Boxes, CPU MobileSAM을 비교했습니다. 검증된 컴포넌트에는 각각 단일 재질을 적용했고 기존 블록 7,972개의 점유 좌표를 유지했습니다. 미리보기와 schematic은 로컬 `outputs/reports/agent-v6/`에 있습니다. [실험 결과와 경로](docs/AGENT_V6_EXPERIMENT.md) · [재현 명령](docs/AGENT_V6_ARCHITECTURE.md) · [마스크 완성](docs/SEMANTIC_MASK_COMPLETION.md) · [실패 분석](docs/AGENT_V6_FAILURE_ANALYSIS.md)

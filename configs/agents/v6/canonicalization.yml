@@ -1,0 +1,27 @@
+model_profile: gpt_a
+scene: demo-building
+resolution: 64
+backend: cpu
+baseline: outputs/gaussian_conversion/demo-building/resolution_64/block_data.npz
+baseline_sha256: 88a8c2d0fdb11c84ce46e0b9dab29a600d490945e2b98be58ba5732253c22373
+input_ply: data/reconstruction/incoming/demo-building/point_cloud.ply
+input_ply_sha256: 050caca30819e84ecb7ffb3eaf61a96ce514512ace34c25dff1e703080ae1132
+occupied_count: 7972
+reference: data/reconstruction/incoming/demo-building/reference_images/seem_reference.webp
+reference_sha256: a9aeb83982a98fa2e5a288e2ea8e9b59f95cc38e4b873a216f9d385df0030f98
+seed_index: outputs/reports/agent-v5/run_index.json
+sam_revision: f706ad9c4eb7f219c00d9050e46328518ffb65d2
+max_iterations: 5
+early_stopping: true
+patience: 2
+min_proxy_coverage: 0.90
+wave_steps: 3
+max_seed_steps: 9
+surface_materials:
+  - minecraft:bricks
+  - minecraft:polished_andesite
+  - minecraft:light_gray_concrete
+  - minecraft:stone_bricks
+  - minecraft:smooth_stone
+  - minecraft:white_concrete
+

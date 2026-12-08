@@ -18,9 +18,10 @@ V4_PHASES = {"v4_perception": .10, "v4_localization": .20, "v4_editing": .20,
 V5_PHASES = {"v5_debug": .10, "v5_pair": .25, "v5_extension": .15,
              "v5_terra": .20, "v5_contingency": .05}
 M16_PHASES = {"m16_perception": .25, "m16_boxes": .55, "m16_sam": .55, "m16_contingency": .15}
+M17_PHASE = "m17_materials"
 ASTRA = "gpt-6.2-astra"
 LIMITS = {"debug": .40, "comparison": 1.20, "sam": .80, "verification": .40, "reserve": .20,
-          **V2_LIMITS, **V3_LIMITS, **M13_PHASES, **V4_PHASES, **V5_PHASES, **M16_PHASES}
+          **V2_LIMITS, **V3_LIMITS, **M13_PHASES, **V4_PHASES, **V5_PHASES, **M16_PHASES, M17_PHASE: .25}
 PILOT_CAMPAIGN = "kirke-live-pilot-v1"
 TOTAL = 2.80
 BASE_AUTHORIZED = 3.00
@@ -137,6 +138,10 @@ class BudgetLedger:
                     raise ValueError("M-16 requires the original cumulative budget with the Luna V5 history.")
                 if amount + sum(summary["by_phase"][key] for key in M16_PHASES) > 1.50:
                     raise ValueError("Incremental M-16 budget ceiling would be exceeded.")
+            if phase == M17_PHASE and (model != "gpt-6-luna" or self.folder.name != PILOT_CAMPAIGN
+                    or (summary["authorized_ceiling_usd"], summary["working_ceiling_usd"]) != (6, 5.8)
+                    or not any(row["phase"] in M16_PHASES and row["status"] == "settled" for row in data["requests"])):
+                raise ValueError("M-17 requires Luna and the original cumulative ledger with settled Astra history.")
             if (amount + summary["accounted_usd"] > summary["working_ceiling_usd"]
                     or amount + summary["by_phase"][phase] > LIMITS[phase]):
                 raise ValueError(f"Campaign budget blocked {phase}/{operation} before any HTTP request.")
