@@ -1,0 +1,11 @@
+historical_index: outputs/reports/agent-v6/run_index.json
+max_iterations: 5
+early_stopping: true
+patience: 2
+wave_steps: 5
+seed_distance_fraction: 1.0
+onset_area_ratio: 0.84
+max_roof_distance: 36
+min_view_angles: 2
+atlas: third_party/objtoschematic/res/atlases/vanilla.atlas
+roof_candidates: [polished_andesite, light_gray_concrete, gray_concrete, cyan_terracotta, gray_terracotta, deepslate_tiles, smooth_stone, white_concrete]

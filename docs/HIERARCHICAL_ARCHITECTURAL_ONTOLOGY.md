@@ -1,0 +1,5 @@
+# Hierarchical architectural ontology
+
+Historical roles map to stable labels under `building.wall`, `building.roof` and `building.foundation`. The old raised wall maps to `building.wall.tower_wall`. The old raised roof maps to `building.roof.steep_roof.spire_roof`. The main roof uses a conventional policy, and the spire uses the steep exterior policy. The hierarchy also represents secondary roof observations, windows, doors and apex details as deferred records when they lack sufficient geometry. Distinct gable, dome, trim and secondary roof edits require a separately supported mask. Their identification is available as an extension to the role/policy mapping.
+
+Each registry links to the archived publisher instance identifier, appearance, original seeds, accepted and unresolved coordinates and evidence. The shared roof material is inherited by both roof roles. A justified child override is supported and tested. Main wall, tower wall and foundation inherit their original V6 material choices. [Roof material evidence](REFERENCE_GUIDED_ROOF_MATERIALS.md)

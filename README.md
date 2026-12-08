@@ -151,3 +151,7 @@ Seem Kirke에서 이전 편집 상태를 이어받는 Luna V5 두 조건을 실�
 ## M-17 Agent V6 컴포넌트 재질 통일
 
 Seem Kirke 64에서 Luna가 선택한 재질을 고정하고 Seed-only, Boxes, CPU MobileSAM을 비교했습니다. 검증된 컴포넌트에는 각각 단일 재질을 적용했고 기존 블록 7,972개의 점유 좌표를 유지했습니다. 미리보기와 schematic은 로컬 `outputs/reports/agent-v6/`에 있습니다. [실험 결과와 경로](docs/AGENT_V6_EXPERIMENT.md) · [재현 명령](docs/AGENT_V6_ARCHITECTURE.md) · [마스크 완성](docs/SEMANTIC_MASK_COMPLETION.md) · [실패 분석](docs/AGENT_V6_FAILURE_ANALYSIS.md)
+
+## M-18 Agent V6.1 급경사 지붕 분류
+
+Seem Kirke 64에서 탑 단면과 등록 뷰를 이용해 첨탑 마스크를 보완했습니다. 기하 개선, 재질 통일, 전체 방법을 각각 실행했고 점유 좌표 7,972개를 보존했습니다. [실험 결과와 schematic 경로](docs/AGENT_V6_1_EXPERIMENT.md) · [실행과 재개](docs/AGENT_V6_1_ARCHITECTURE.md) · [벽·지붕 경계](docs/TOWER_ROOF_BOUNDARY_REFINEMENT.md)

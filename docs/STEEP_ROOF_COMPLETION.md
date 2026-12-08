@@ -1,0 +1,5 @@
+# Steep roof completion
+
+The conventional main roof retains the validated V6 ownership. The steep policy estimates a sustained change in tower cross-sectional area and searches the exterior for retreating side contours, nearby exposed upper faces and inset upper structure. It retains thin protrusions as apex candidates where the reference identifies an ornament. The data-derived onset is a search prior. Each cardinal direction can have a different local contraction profile.
+
+Only voxels in the steep domain can propagate. The 18-neighbor wave advances in bounded steps, with a maximum path length proportional to the measured upper tower span and capped by policy. Both a seed-connected path and registered visibility are required. Previously owned walls also require angular corroboration. The procedure leaves air, interiors, uncertain transitions and disconnected background unchanged. It records the new and old labels, rule, registered views, supporting slope and the first assignment round.

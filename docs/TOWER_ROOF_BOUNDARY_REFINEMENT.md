@@ -1,0 +1,5 @@
+# Tower roof boundary refinement
+
+The tower footprint is derived from historical tower-wall and roof geometry anchors. Each retained Y slice records area, span, centroid, exterior contour and column-height distribution. Median-smoothed sections had sustained contraction beginning around local Y=37. Per-view profiles supplement this onset by comparing exterior setbacks at nearby heights. Upright side bands near the transition preserve wall identity, and a persistent narrow apex stem is protected separately.
+
+The full run accepted 123 wall-to-roof transfers and zero roof-to-wall transfers. Historical wall ownership required two registered angles plus the steep-domain connectivity rule. Candidate regions whose continuation could not be established retained their historical labels or remained unresolved. The exported overlays show six views, with four cardinal directions identifying local contour differences. The source has no independent registered wall–roof labels, so the overlays and counts support audit and review rather than an accuracy claim.
