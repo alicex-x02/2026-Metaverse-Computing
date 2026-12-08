@@ -1,0 +1,11 @@
+scene: demo-building
+resolutions: [64, 128]
+voxelization_backend: numpy-center-cpu-development
+geometry_gate:
+  largest_component_ratio_min: 0.90
+  isolated_ratio_max: 0.05
+  silhouette_iou_min_per_axis: 0.90
+grounding:
+  mode: boxes
+  model_profile: gpt_a
+  output_token_ceiling: 5600

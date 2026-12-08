@@ -11,6 +11,7 @@ from src.agents.grounding.candidate_regions import surface_candidates
 from src.agents.material_registry_v6 import ROLES
 from src.experiments.artifacts import load_json
 from src.geometry.block_observation import BlockGeometry
+from src.geometry.spatial_scale import NATIVE_SCALE, SpatialScale
 from src.minecraft.block_data import BlockData, split_block_state
 from src.minecraft.functional_blocks import full_support, registry
 from src.minecraft.interior import virtual_interior_mask
@@ -55,6 +56,7 @@ def original_seeds(source):
 
 def build_domains(source):
     data = source.data
+    s = SpatialScale(getattr(source, "pitch_ratio", 1.0))
     geom = BlockGeometry(data)
     occupied = geom.occupied
     shape = occupied.shape
@@ -67,20 +69,20 @@ def build_domains(source):
     shell = geom.surface & principal
     levels = np.arange(shape[1])[None, :, None]
     top = np.where(principal, levels, -1).max(axis=1)
-    high = ndimage.median_filter(top, size=3, mode="nearest")
-    steps = ndimage.maximum_filter(top, size=3) - ndimage.minimum_filter(top, size=3)
-    roof_slope = (steps >= 1) & (steps <= 6)
+    high = ndimage.median_filter(top, size=s.kernel(3), mode="nearest")
+    steps = ndimage.maximum_filter(top, size=s.kernel(3)) - ndimage.minimum_filter(top, size=s.kernel(3))
+    roof_slope = (steps >= s.distance(1)) & (steps <= s.distance(6))
     lower, upper = (int(np.min(data.coordinates[:, 1])), int(np.max(data.coordinates[:, 1])))
-    roof_start = lower + max(2, int(.22 * (upper - lower)))
-    base_stop = lower + max(1, int(.05 * (upper - lower)))
+    roof_start = lower + max(s.distance(2), int(.22 * (upper - lower)))
+    base_stop = lower + max(s.distance(1), int(.05 * (upper - lower)))
     old = original_seeds(source)
     seed = {role: array_mask(shape, points) & principal for role, points in old.items()}
     footprint = (seed["raised_wall"] | seed["raised_roof"]).any(axis=1)
-    raised = ndimage.binary_dilation(footprint, iterations=1)[:, None, :]
+    raised = ndimage.binary_dilation(footprint, iterations=s.distance(1))[:, None, :]
     depth = top[:, None, :] - levels
-    roof = shell & (levels >= roof_start) & ((depth == 0) | ((depth == 1) & roof_slope[:, None, :] & side))
-    roof &= (abs(top - high) <= 3)[:, None, :]
-    wall = shell & side & (levels > base_stop) & (depth >= 2)
+    roof = shell & (levels >= roof_start) & ((depth == 0) | ((depth <= s.distance(1)) & roof_slope[:, None, :] & side))
+    roof &= (abs(top - high) <= s.distance(3))[:, None, :]
+    wall = shell & side & (levels > base_stop) & (depth > s.distance(1))
     # The inherited semantic seed surfaces remain fixed anchors, including a few steep roof edges.
     eligible = {"main_wall": (wall & ~raised) | seed["main_wall"],
                 "main_roof": (roof & ~raised) | seed["main_roof"],
@@ -88,10 +90,10 @@ def build_domains(source):
                 "raised_roof": (roof & raised) | seed["raised_roof"]}
     # Adopt a possible base only where its exposed side is under the footprint of a seeded wall.
     wall_foot = (seed["main_wall"] | seed["raised_wall"]).any(axis=1)
-    wall_foot = ndimage.binary_dilation(wall_foot, iterations=1)[:, None, :]
-    patches = surface_candidates(data, source.render_palette, virtual_interior_mask(data))
+    wall_foot = ndimage.binary_dilation(wall_foot, iterations=s.distance(1))[:, None, :]
+    patches = surface_candidates(data, source.render_palette, virtual_interior_mask(data), scale=s)
     base_proposals = array_mask(shape, set().union(*(p.cells for p in patches.values() if p.kind == "foundation")))
-    eligible["foundation"] = shell & side & wall_foot & (levels <= base_stop) & (depth >= 3)
+    eligible["foundation"] = shell & side & wall_foot & (levels <= base_stop) & (depth >= s.distance(3))
     seed["foundation"] = base_proposals & eligible["foundation"]
     # Only supported glazed frame candidates qualify. Raw glass scattered over roofs is baseline color noise.
     framed = {cell for p in patches.values() if p.kind == "window" and (p.geometry_metadata or {}).get("frame_support")
@@ -99,13 +101,13 @@ def build_domains(source):
     states = local_states(data)
     actual = {loc for loc, state in states.items() if split_block_state(state)[1]
               or (not full_support(state) and state != "minecraft:glass") or state.endswith("_pane")}
-    glazed = {p for p in framed if states.get(p) == "minecraft:glass" and side[p] and depth[p] >= 2
+    glazed = {p for p in framed if states.get(p) == "minecraft:glass" and side[p] and depth[p] > s.distance(1)
               and p[1] > base_stop}
     unknown = {loc for loc, state in states.items() if split_block_state(state)[0] not in registry()}
     finial_context = any(row["semantic_type"] == "decorative_element" and row["presence"] == "present"
                          for row in source.semantics.values())
     pinnacle = (levels == upper) & up & raised & (depth == 0) if finial_context else np.zeros(shape, dtype=bool)
-    if int(pinnacle.sum()) > 4:
+    if int(pinnacle.sum()) > s.area(4):
         pinnacle[:] = False
     protected = {"functional_or_stateful": array_mask(shape, actual), "plausible_framed_glazing": array_mask(shape, glazed),
                  "unknown": array_mask(shape, unknown), "possible_apex_detail": pinnacle, "outside_main_component": occupied & ~principal}
@@ -126,7 +128,7 @@ def reachable(seed, eligible, steps):
     return ndimage.binary_dilation(seed, structure=SURFACE_NEIGHBORS, iterations=steps, mask=eligible) & eligible
 
 
-def global_semantic_mask_completion(domains, prior, multiview, sam, steps, bound):
+def global_semantic_mask_completion(domains, prior, multiview, sam, steps, bound, scale=NATIVE_SCALE):
     """Extend only within disjoint surface domains and bounded seed connectivity."""
     if not 0 < steps <= bound:
         raise ValueError("Mask completion requires a finite positive seed distance.")
@@ -138,8 +140,8 @@ def global_semantic_mask_completion(domains, prior, multiview, sam, steps, bound
         start = seed | prior[role]
         grown = reachable(start, permitted, steps) & near
         # Weakly observed exposed voxels enter only when attached to the already grounded surface.
-        observed = votes & reachable(grown, permitted, 1) & near
-        supported = sam.get(role, np.zeros_like(seed)) & reachable(grown | observed, permitted, 2) & near
+        observed = votes & reachable(grown, permitted, scale.distance(1)) & near
+        supported = sam.get(role, np.zeros_like(seed)) & reachable(grown | observed, permitted, scale.distance(2)) & near
         sam_only[role] = supported & ~(grown | observed | start)
         output[role] = (start | grown | observed | supported) & permitted
     return output, sam_only

@@ -11,6 +11,7 @@ from src.agents.grounding.canonicalization_v6 import (
     reachable,
 )
 from src.geometry.block_observation import BlockGeometry
+from src.geometry.spatial_scale import NATIVE_SCALE, SpatialScale
 
 CARDINAL = ((0, -1, "left"), (0, 1, "right"), (2, -1, "front"), (2, 1, "back"))
 
@@ -52,26 +53,28 @@ def section_profile(tower):
     return sections
 
 
-def estimate_onset(area, seed_levels, ratio):
+def estimate_onset(area, seed_levels, ratio, scale=NATIVE_SCALE):
     if len(seed_levels) < 4 or not np.any(area):
         return None
     top = int(np.flatnonzero(area)[-1])
     anchor = int(np.percentile(seed_levels, 55))
-    left = max(1, anchor - max(4, (top-anchor)//3))
-    reference = np.median(area[left:anchor+2])
-    smooth = ndimage.median_filter(area, size=3, mode="nearest")
-    for y in range(left+2, top-3):
-        if (reference >= 8 and smooth[y-1] >= ratio*reference and smooth[y] < ratio*reference
-                and np.count_nonzero(smooth[y:y+5] < ratio*reference) >= 4
-                and smooth[y+4] < .72 * reference):
+    d = scale.distance
+    left = max(1, anchor - max(d(4), (top-anchor)//3))
+    reference = np.median(area[left:anchor+d(2)])
+    smooth = ndimage.median_filter(area, size=scale.kernel(3), mode="nearest")
+    for y in range(left+d(2), top-d(3)):
+        if (reference >= scale.area(8) and smooth[y-1] >= ratio*reference and smooth[y] < ratio*reference
+                and y+d(4) < len(smooth) and np.count_nonzero(smooth[y:y+d(4)+1] < ratio*reference) >= d(4)
+                and smooth[y+d(4)] < .72 * reference):
             return y
     return None
 
 
-def side_taper(tower, onset):
+def side_taper(tower, onset, scale=NATIVE_SCALE):
     result = np.zeros(tower.shape, bool)
     upright = np.zeros(tower.shape, bool)
     sides = {}
+    d = scale.distance
     for axis, sign, label in CARDINAL:
         volume = tower if axis == 0 else tower.transpose(2, 1, 0)
         length = volume.shape[0]
@@ -79,20 +82,20 @@ def side_taper(tower, onset):
         present = scanned.any(axis=0)
         depth = np.argmax(scanned, axis=0)
         rows = []
-        for y in range(max(1, onset-4), volume.shape[1]):
+        for y in range(max(1, onset-d(4)), volume.shape[1]):
             marked = []
             for tangent in np.flatnonzero(present[y]):
                 position = int(depth[y, tangent])
-                lower = np.arange(max(0, y-5), max(0, y-1))
-                upper = np.arange(y+2, min(volume.shape[1], y+6))
+                lower = np.arange(max(0, y-d(5)), max(0, y-d(1)))
+                upper = np.arange(y+d(2), min(volume.shape[1], y+d(5)+1))
                 low = depth[lower, tangent][present[lower, tangent]]
                 high = depth[upper, tangent][present[upper, tangent]]
                 rotated = position if sign < 0 else length-1-position
                 p = (rotated, y, int(tangent)) if axis == 0 else (int(tangent), y, rotated)
-                if len(low) >= 2 and position >= np.median(low)+1:
+                if len(low) >= 2 and position >= np.median(low)+d(1):
                     result[p] = True
                     marked.append([int(tangent), position])
-                elif len(low) >= 2 and len(high) >= 2 and np.ptp(np.r_[low, position, high]) <= 1:
+                elif len(low) >= 2 and len(high) >= 2 and np.ptp(np.r_[low, position, high]) <= d(1):
                     upright[p] = True
             if marked:
                 rows.append({"height": y, "contracting_contour": marked})
@@ -101,19 +104,21 @@ def side_taper(tower, onset):
 
 
 def infer(data, old_domain, opts, *, protect_apex=True):
+    scale = SpatialScale(opts.get("pitch_ratio", 1.0))
+    d = scale.distance
     geometry = BlockGeometry(data)
     seed = old_domain.seed["raised_roof"]
     wall_seed = old_domain.seed["raised_wall"]
-    footprint = ndimage.binary_dilation((seed | wall_seed).any(axis=1), iterations=1)
+    footprint = ndimage.binary_dilation((seed | wall_seed).any(axis=1), iterations=d(1))
     tower = old_domain.scope & footprint[:, None, :]
     area = tower.sum(axis=(0, 2))
-    onset = estimate_onset(area, np.argwhere(seed)[:, 1], opts["onset_area_ratio"])
+    onset = estimate_onset(area, np.argwhere(seed)[:, 1], opts["onset_area_ratio"], scale)
     sections = section_profile(tower)
     empty = np.zeros_like(tower)
     if onset is None:
         return TowerRoof(seed.copy(), old_domain.eligible["raised_roof"].copy(), empty.copy(), empty.copy(),
-                         empty.copy(), empty.copy(), empty.copy(), sections, None, footprint, opts["wave_steps"])
-    slope, upright, sides = side_taper(tower, onset)
+                         empty.copy(), empty.copy(), empty.copy(), sections, None, footprint, {}, opts["wave_steps"])
+    slope, upright, sides = side_taper(tower, onset, scale)
     y = np.arange(tower.shape[1])[None, :, None]
     top = int(np.flatnonzero(area)[-1])
     protected = np.logical_or.reduce(list(old_domain.protected.values()))
@@ -121,21 +126,21 @@ def infer(data, old_domain, opts, *, protect_apex=True):
     upward = array_mask(tower.shape, map(tuple, data.coordinates[geometry.faces[:, 3]]))
     # A persistent pencil-thin cap is an uncertain finial candidate when the reference supplies apex evidence.
     cap = top
-    while cap > onset and 0 < area[cap-1] <= 3:
+    while cap > onset and 0 < area[cap-1] <= scale.area(3):
         cap -= 1
-    apex = exposed & (y >= cap) if protect_apex and top-cap >= 2 and area[top] <= 3 else empty.copy()
-    near_slope = ndimage.binary_dilation(slope, structure=SURFACE_NEIGHBORS, iterations=2)
-    shoulder = np.any(tower[:, max(0, onset-4):onset, :], axis=1)
-    inset = ndimage.binary_erosion(shoulder, iterations=2)[:, None, :]
-    supported = (slope & (y >= onset-1)) | (inset & (y >= onset+4)) | (upward & near_slope & (y >= onset))
+    apex = exposed & (y >= cap) if protect_apex and top-cap >= d(2) and area[top] <= scale.area(3) else empty.copy()
+    near_slope = ndimage.binary_dilation(slope, structure=SURFACE_NEIGHBORS, iterations=d(2))
+    shoulder = np.any(tower[:, max(0, onset-d(4)):onset, :], axis=1)
+    inset = ndimage.binary_erosion(shoulder, iterations=d(2))[:, None, :]
+    supported = (slope & (y >= onset-d(1))) | (inset & (y >= onset+d(4))) | (upward & near_slope & (y >= onset))
     candidate = exposed & supported & ~protected & ~apex
     # Near the onset, a continuous vertical facade keeps its wall identity.
-    wall = exposed & upright & ~slope & (y < onset+4) & ~protected
+    wall = exposed & upright & ~slope & (y < onset+d(4)) & ~protected
     candidate &= ~wall
     anchor = seed & candidate
     bound = max(opts["wave_steps"], min(opts["max_roof_distance"], round((top-onset)*opts["seed_distance_fraction"])))
     connected = reachable(anchor, candidate, bound)
-    transition = exposed & (y >= onset-2) & (y <= onset+5) & ~connected & ~wall & ~protected & ~apex
+    transition = exposed & (y >= onset-d(2)) & (y <= onset+d(5)) & ~connected & ~wall & ~protected & ~apex
     return TowerRoof(anchor, candidate, connected, transition, wall, apex, slope, sections, onset, footprint, sides, bound)
 
 

@@ -96,7 +96,7 @@ def surface(view, mask, occupied, role):
     return result
 
 
-def opening_hypothesis(view, mask, prompt, occupied, kind):
+def opening_hypothesis(view, mask, prompt, occupied, kind, *, spatial_scale=None):
     """Infer air only on a supported facade plane of a cardinal registered view."""
     vec = view.camera["camera_direction"]
     axes = [a for a in (0, 2) if vec[a]]
@@ -107,13 +107,14 @@ def opening_hypothesis(view, mask, prompt, occupied, kind):
     side = 2 - axis
     visible = view.lift(mask)
     box = bmask(mask.shape, prompt["box"])
-    ring = ndimage.binary_dilation(box, iterations=max(4, round(view.camera["scale"]))) & ~box
+    depth_tolerance = 1 if spatial_scale is None else spatial_scale.distance(1)
+    ring = ndimage.binary_dilation(box, iterations=max(4, round(view.camera["scale"]*depth_tolerance))) & ~box
     frame = view.lift(ring)
     depths, counts = np.unique([p[axis] for p in frame], return_counts=True)
     if len(depths) == 0 or counts.max() < 4:
         return {"reason": "no_supported_facade_plane", "cells": set(), "frame": frame}
     depth = int(depths[counts.argmax()])
-    frame = {p for p in frame if abs(p[axis] - depth) <= 1}
+    frame = {p for p in frame if abs(p[axis] - depth) <= depth_tolerance}
     wall_plane = np.array([p for p in occupied if p[axis] == depth], dtype=int)
     side_indices = range(max(0, min(p[side] for p in frame) - 1),
                          min(view.dimensions[side], max(p[side] for p in frame) + 2))
@@ -134,7 +135,8 @@ def opening_hypothesis(view, mask, prompt, occupied, kind):
         if code and (np.unravel_index(code - 1, view.dimensions)[axis] - depth) * sign >= 0:
             continue
         cells.add(p)
-    if not cells or len(cells) > (56 if kind == "window" else 32):
+    max_air = (56 if spatial_scale is None else spatial_scale.area(56)) if kind == "window" else 32
+    if not cells or len(cells) > max_air:
         return {"reason": "missing_or_overlarge_opening_air", "cells": set(), "frame": frame}
     # Require a closed connected jamb/header pattern before an opening can authorize a write.
     low = min(p[1] for p in cells)

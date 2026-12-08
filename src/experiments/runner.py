@@ -27,6 +27,7 @@ from src.experiments.budget import (
     LIMITS,
     M13_PHASES,
     M16_PHASES,
+    M21_PHASE,
     MODELS,
     PILOT_CAMPAIGN,
     TOTAL,
@@ -206,7 +207,7 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     elif config.agent_version == "v5":
         if scene_id != "demo-building" or resolution not in {64, 128} or input_dir is not None:
             raise ValueError("V5 is scoped to the archived Seem Kirke inputs.")
-        if config.mode == "live" and (budget_phase not in V5_PHASES | M16_PHASES or campaign_id != PILOT_CAMPAIGN
+        if config.mode == "live" and (budget_phase not in V5_PHASES.keys() | M16_PHASES.keys() | {M21_PHASE} or campaign_id != PILOT_CAMPAIGN
                                     or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V5 paid runs require the existing cumulative ledger and a V5 phase.")
         if config.mode == "live" and config.max_iterations == 10 and (not config.resume_checkpoint or
@@ -231,6 +232,17 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     if method == "baseline" and request is not None:
         raise ValueError("Baseline does not accept a model profile.")
     profile, issue = model_settings(root, config, request)
+    if budget_phase == M21_PHASE:
+        study = read_yaml(root / "configs/m21_resolution_study.yml")
+        gate_path = root / "outputs/reports/m21-resolution-study/geometry_diagnostics/quality_gate.json"
+        archive = root / "outputs/gaussian_conversion/demo-building/resolution_128/block_data.npz"
+        gate = load_json(gate_path) if gate_path.is_file() else {}
+        if (config.agent_version != "v5" or method != "llm" or config.mode != "live" or resolution != 128
+                or backend != "cpu" or not profile or profile.model_id != "gpt-6-luna"
+                or scene_id != study["scene"] or request != study["grounding"]["model_profile"]
+                or study["grounding"]["mode"] != "boxes"
+                or not gate.get("ready") or gate.get("r128_block_sha256") != sha256_file(archive)):
+            raise ValueError("M-21 requires the verified R128 CPU gate, V5 Boxes groundwork and Luna.")
     if budget_phase in M16_PHASES or config.shared_perception or (profile and profile.model_id == ASTRA):
         expected_phase = {"llm": "m16_boxes", "llm_sam": "m16_sam"}.get(method)
         if (config.agent_version != "v5" or config.mode != "live" or budget_phase != expected_phase
@@ -239,7 +251,8 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
                 or (config.max_iterations or 5) > 5 or not config.early_stopping):
             raise ValueError("M-16 requires paired 64-block CPU Astra V5 with shared Astra perception and early stopping.")
     if config.agent_version in {"v4", "v5"} and profile and config.semantic_agent and (root / config.semantic_agent).is_file():
-        ceiling = read_yaml(root / config.semantic_agent)["output_token_ceiling"]
+        ceiling = (study["grounding"]["output_token_ceiling"] if budget_phase == M21_PHASE
+                   else read_yaml(root / config.semantic_agent)["output_token_ceiling"])
         profile = profile.model_copy(update={"max_output_tokens": ceiling})
     missing = [issue] if issue else []
     initial = None

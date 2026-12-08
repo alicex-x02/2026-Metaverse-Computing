@@ -166,7 +166,7 @@ def run(source, opts, roof, domains, history, old, frozen, shared, choices, vari
     write_json(root/"material_inheritance.json", {"preserved_original": variant == "geometry-only",
                "parent_material": (registry_data["decision"] or {}).get("shared_material"),
                "child_materials": {key: choices[key] for key in ("main_roof", "raised_roof")}})
-    write_json(root/"run_config.json", {"scene_id": source.opts["scene"], "resolution": 64, "method": "llm",
+    write_json(root/"run_config.json", {"scene_id": source.opts["scene"], "resolution": source.opts["resolution"], "method": "llm",
                "actual_model_id": "gpt-6-luna", "agent_version": "v6_1", "variant": variant, "run_id": run_id,
                "git_commit": check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                "backend": "cpu", "sam": False, "settings": opts})

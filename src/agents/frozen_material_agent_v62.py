@@ -200,7 +200,8 @@ def evaluate(data, source, choices, tables, opts):
 
 def run(source, variant, grouped, plan, opts, tables, shared, report, seconds):
     begin = perf_counter()
-    root = report/"runs"/f"m19-v62-{variant}-{datetime.now(UTC):%y%m%dT%H%M%SZ}-{uuid4().hex[:8]}"
+    experiment = getattr(source, "experiment", "m19")
+    root = report/"runs"/f"{experiment}-v62-{variant}-{datetime.now(UTC):%y%m%dT%H%M%SZ}-{uuid4().hex[:8]}"
     root.mkdir(parents=True)
     choices = {role: grouped[group] for group,roles in opts["groups"].items() for role in roles}
     registry = load_json(shared/"eligible_material_registry.json")
@@ -226,7 +227,8 @@ def run(source, variant, grouped, plan, opts, tables, shared, report, seconds):
     if any(sha256_file(source.root/name) != digest for name,digest in source.hashes.items()):
         raise ValueError("Archived V6.1 artifacts changed.")
     metrics = evaluate(final, source, choices, tables, opts)
-    write_json(root/"run_config.json", {"scene_id": "demo-building", "resolution": 64, "method": "llm",
+    write_json(root/"run_config.json", {"scene_id": getattr(source, "scene", "demo-building"),
+               "resolution": getattr(source, "resolution", 64), "method": "llm",
                "actual_model_id": "gpt-6-luna" if variant == "full" else None, "agent_version": "v6_2",
                "run_id": root.name, "variant": variant, "cpu": True, "minecraft_version": opts["version"]})
     write_json(root/"run_manifest.json", {"frozen_input": str(source.root), "shared": str(shared),
@@ -248,7 +250,8 @@ def run(source, variant, grouped, plan, opts, tables, shared, report, seconds):
                "final_block_data_sha256": sha256_file(root/"block_data.npz"), "material_changes": len(edits), **validation})
     write_json(root/"runtime_report.json", {**seconds, "material_replacement_seconds": replacement_time,
                "export_and_verification_wall_seconds": perf_counter()-begin})
-    (root/"api_usage.jsonl").write_text((shared/"api_usage.jsonl").read_text(encoding="utf-8") if variant == "full" else "",
+    (root/"api_usage.jsonl").write_text((shared/"api_usage.jsonl").read_text(encoding="utf-8")
+                                        if variant == "full" and experiment == "m19" else "",
                                         encoding="utf-8")
     write_json(root/"status.json", {"status": "completed", "run": root.name})
     return root

@@ -86,8 +86,7 @@ class Save:
         return result
 
 
-def main():
-    manifest = load_json(REPORT/"deployment_manifest.json")
+def inspect_save(manifest):
     folder = Path(manifest["world"]["save_folder"])
     save = Save(folder)
     results = {}
@@ -101,7 +100,13 @@ def main():
             materials.update(state[0] for state in observed.values())
         results[slot["condition"]] = {**offsets, "verified": not any(offsets.values()), "occupied": materials.total(),
                                        "materials": dict(materials), "expected": slot["source_blocks"]}
-    write_json(REPORT/"saved_world_validation.json", {"source": str(folder), "conditions": results})
+    return {"source": str(folder), "conditions": results}
+
+
+def main():
+    report = inspect_save(load_json(REPORT/"deployment_manifest.json"))
+    write_json(REPORT/"saved_world_validation.json", report)
+    results = report["conditions"]
     for name,row in results.items():
         print(name, row["occupied"], row["verified"])
     if any(not row["verified"] for row in results.values()):

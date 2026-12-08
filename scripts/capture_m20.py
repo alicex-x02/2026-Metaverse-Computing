@@ -54,10 +54,13 @@ def comparison(destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=REPORT)
-    parser.add_argument("--only", nargs="+", choices=SHOT_ORDER)
+    parser.add_argument("--only", nargs="+", help="Camera names from the deployment manifest.")
     parser.add_argument("--hide-hud", action="store_true", help="Toggle a visible HUD off during the capture.")
     args = parser.parse_args()
     plan = load_json(args.output/"deployment_manifest.json")
+    names = args.only or SHOT_ORDER
+    if unknown := set(names) - plan["cameras"].keys():
+        parser.error(f"Unknown cameras: {', '.join(sorted(unknown))}")
     configured = Path(plan["world"]["save_folder"])
     world = Minecraft.connect()
     anchor = (*plan["anchor"][:1], plan["ground_y"], plan["anchor"][1])
@@ -81,11 +84,11 @@ def main():
         if args.hide_hud:
             press(harness, "F1")
             hud_toggled = True
-        for name in args.only or SHOT_ORDER:
+        for name in names:
             guard()
             pose = plan["cameras"][name]
             world.command(command_for(pose, "@p").lstrip("/"))
-            time.sleep(7 if name == "baseline-v62-comparison" else 3)
+            time.sleep(7 if name in {"baseline-v62-comparison", "actual-scale", "agent-actual-scale"} else 3)
             screenshot = native_f2(raw, harness)
             target = destination/f"{name}.png"
             shutil.copyfile(screenshot, target)

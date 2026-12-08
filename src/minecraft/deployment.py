@@ -77,13 +77,13 @@ def local_runs(config):
     return output
 
 
-def layout(config, *, selection=None, source=None, start=None):
+def layout(config, *, selection=None, source=None, start=None, verified_catalog=None):
     if source:
         catalog = {"custom": {"condition": "custom", "source": str(source), "source_sha256": sha256_file(source),
                               "method": "custom", "model": None, "sam": False, "agent_version": None}}
         rows = [["custom"]]
     else:
-        catalog = local_runs(config)
+        catalog = local_runs(config) if verified_catalog is None else verified_catalog
         rows = [[selection]] if selection and selection not in {name for row in config["rows"] for name in row} else config["rows"]
         if start and selection:
             rows = [[selection]]

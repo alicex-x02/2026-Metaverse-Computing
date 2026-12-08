@@ -29,6 +29,7 @@ from src.agents.refinement_v5 import (
 )
 from src.experiments.artifacts import load_json, object_hash, sha256_file, write_json
 from src.geometry.editing_preview import render_view
+from src.geometry.spatial_scale import SpatialScale
 
 VARIANTS = ("seed-only", "boxes", "mobilesam")
 MASK_FILES = ("initial_component_masks.npz", "completed_component_masks.npz", "protected_masks.npz",
@@ -156,7 +157,7 @@ def run(source, registry, registry_path, destination, variant, *, resuming=None)
                 source.render_palette, domains, masks, memory, choices,
                 source.opts["sam_revision"] if variant == "mobilesam" else None)
             pending, sam_only = global_semantic_mask_completion(domains, masks, observed, sam,
-                source.opts["wave_steps"], source.opts["max_seed_steps"])
+                source.opts["wave_steps"], source.opts["max_seed_steps"], SpatialScale(getattr(source, "pitch_ratio", 1.0)))
         before_cells = sum(int(mask.sum()) for mask in masks.values())
         residual_before = unresolved_material(current, domains, masks, choices)
         result, edits, assigned, state, rollback = trial(current, pending, choices, protected, masks, number)
