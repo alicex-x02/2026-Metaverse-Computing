@@ -155,3 +155,7 @@ Seem Kirke 64에서 Luna가 선택한 재질을 고정하고 Seed-only, Boxes, C
 ## M-18 Agent V6.1 급경사 지붕 분류
 
 Seem Kirke 64에서 탑 단면과 등록 뷰를 이용해 첨탑 마스크를 보완했습니다. 기하 개선, 재질 통일, 전체 방법을 각각 실행했고 점유 좌표 7,972개를 보존했습니다. [실험 결과와 schematic 경로](docs/AGENT_V6_1_EXPERIMENT.md) · [실행과 재개](docs/AGENT_V6_1_ARCHITECTURE.md) · [벽·지붕 경계](docs/TOWER_ROOF_BOUNDARY_REFINEMENT.md)
+
+## M-19 Agent V6.2 바닐라 재질 검색
+
+Minecraft Java 1.19.2의 레지스트리와 텍스처에서 건축용 후보를 추출했습니다. Seem Kirke V6.1의 좌표와 마스크를 고정한 채 CIEDE2000 색상 비교, 재질 적합성 검색, Luna 선택을 대조했습니다. [실험 결과와 schematic 경로](docs/AGENT_V6_2_EXPERIMENT.md) · [팔레트 재현](docs/MINECRAFT_1_19_2_MATERIAL_PALETTE.md) · [실행 방법](docs/AGENT_V6_2_ARCHITECTURE.md)

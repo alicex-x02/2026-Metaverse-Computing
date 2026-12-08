@@ -1,0 +1,26 @@
+version: 1.19.2
+data_version: 3120
+top_k: 10
+groups:
+  wall: [main_wall, raised_wall]
+  roof: [main_roof, raised_roof]
+  foundation: [foundation]
+faces:
+  wall: {north: 0.25, south: 0.25, east: 0.25, west: 0.25}
+  roof: {up: 0.55, north: 0.1125, south: 0.1125, east: 0.1125, west: 0.1125}
+  foundation: {up: 0.30, north: 0.175, south: 0.175, east: 0.175, west: 0.175}
+family_patterns:
+  brick: 'bricks|(?:mud|nether|red_nether|end_stone|prismarine|quartz|(?:cracked_)?deepslate|(?:cracked_)?polished_blackstone)_bricks'
+  stone: '(?:smooth_|polished_|chiseled_|mossy_|cracked_)?(?:stone|stone_bricks|andesite|diorite|granite|cobblestone|deepslate(?:_tiles)?|blackstone|basalt|sandstone|red_sandstone|quartz_block|prismarine|purpur_block|calcite|tuff|dripstone_block|obsidian|end_stone)'
+  concrete: '[a-z_]+_concrete'
+  terracotta: '(?:[a-z_]+_)?terracotta'
+  metal: 'iron_block|gold_block|netherite_block|(?:waxed_(?:(?:exposed|weathered|oxidized)_)?|oxidized_)(?:copper|copper_block|cut_copper)'
+  ceramic: 'clay|packed_mud'
+  wood: '(?:oak|spruce|birch|jungle|acacia|dark_oak|mangrove|crimson|warped)_planks'
+compatibility:
+  wall: {brick: 0, terracotta: 3, stone: 6, concrete: 8, ceramic: 8, metal: 18, wood: 16}
+  roof: {metal: 0, concrete: 2, stone: 2, terracotta: 2, ceramic: 5, brick: 8, wood: 12}
+  foundation: {stone: 0, brick: 4, concrete: 3, terracotta: 6, ceramic: 6, metal: 15, wood: 16}
+client_sha1: 055b30d860ead928cba3849ba920c88b6950b654
+server_sha1: f69c284232d7c7580bd89a5a4931c3581eae1378
+behavior_sha256: b52ee372ac2257a1548acb27489135d15ba1792ef4b45fd2974384d7324c55d6

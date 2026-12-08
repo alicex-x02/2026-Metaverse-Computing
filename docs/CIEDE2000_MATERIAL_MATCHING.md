@@ -1,0 +1,5 @@
+# CIEDE2000 for material appearance
+
+V6.2 uses scikit-image 0.26 for sRGB to D65 CIELAB and CIEDE2000 with the standard unit weighting factors. Published Sharma, Wu and Dalal pairs test numerical accuracy. The historical material registry is scored again using the same texture source, face weights, sampled reference colors and metric. CIE76 is computed separately as a diagnostic. [Reference test data](https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/) · [Scikit-image color API](https://scikit-image.org/docs/stable/api/skimage.color.html#skimage.color.deltaE_ciede2000)
+
+Color sampling excludes background by polygon and trims the darkest and lightest 15% of sampled RGB intensity. It records median and mean sRGB, trimmed Lab, variance, lightness and chroma quantiles, and dominant Lab bins. The two roof appearances are weighted equally by default. Sample-count and editable-voxel weighted metrics are supplemental and identified separately. The optimization and evaluation use the same crops, with no held-out scene or physically calibrated reference. Scores measure fitting the photographed appearance.

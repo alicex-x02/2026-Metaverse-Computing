@@ -20,9 +20,11 @@ V5_PHASES = {"v5_debug": .10, "v5_pair": .25, "v5_extension": .15,
 M16_PHASES = {"m16_perception": .25, "m16_boxes": .55, "m16_sam": .55, "m16_contingency": .15}
 M17_PHASE = "m17_materials"
 M18_PHASE = "m18_roof_materials"
+M19_PHASE = "m19_palette_retrieval"
 ASTRA = "gpt-6.2-astra"
 LIMITS = {"debug": .40, "comparison": 1.20, "sam": .80, "verification": .40, "reserve": .20,
-          **V2_LIMITS, **V3_LIMITS, **M13_PHASES, **V4_PHASES, **V5_PHASES, **M16_PHASES, M17_PHASE: .25, M18_PHASE: .10}
+          **V2_LIMITS, **V3_LIMITS, **M13_PHASES, **V4_PHASES, **V5_PHASES, **M16_PHASES,
+          M17_PHASE: .25, M18_PHASE: .10, M19_PHASE: .05}
 PILOT_CAMPAIGN = "kirke-live-pilot-v1"
 TOTAL = 2.80
 BASE_AUTHORIZED = 3.00
@@ -147,6 +149,10 @@ class BudgetLedger:
                     or (summary["authorized_ceiling_usd"], summary["working_ceiling_usd"]) != (6, 5.8)
                     or not any(row["phase"] == M17_PHASE and row["status"] == "settled" for row in data["requests"])):
                 raise ValueError("M-18 requires Luna and the original cumulative ledger with settled V6 history.")
+            if phase == M19_PHASE and (model != "gpt-6-luna" or self.folder.name != PILOT_CAMPAIGN
+                    or (summary["authorized_ceiling_usd"], summary["working_ceiling_usd"]) != (6, 5.8)
+                    or not any(row["phase"] == M18_PHASE and row["status"] == "settled" for row in data["requests"])):
+                raise ValueError("M-19 requires Luna and the original cumulative ledger with settled V6.1 history.")
             if (amount + summary["accounted_usd"] > summary["working_ceiling_usd"]
                     or amount + summary["by_phase"][phase] > LIMITS[phase]):
                 raise ValueError(f"Campaign budget blocked {phase}/{operation} before any HTTP request.")

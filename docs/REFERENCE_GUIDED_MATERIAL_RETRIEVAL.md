@@ -1,0 +1,7 @@
+# Reference-guided material retrieval
+
+Reference evidence comes from the unregistered Seem Kirke publisher image. The original roof polygons are reused. Additional reviewed polygons sample warm masonry away from the main openings and the thin low foundation strip. The foundation measurement has lower confidence because the visible strip mixes mortar, stone and neighboring ground or wall pixels. All regions are used solely for appearance. [Publisher image](https://superspl.at/scene/e832997f)
+
+The editable palette uses face weights appropriate to the application. Walls average four sides, roofs use 55% top plus 45% sides, and foundations use 30% top plus 70% sides. The raw color comparator ranks stable valid materials exclusively by equal-weight ΔE00. Semantic retrieval adds explicit family preference and up to three points for difference in luminance standard deviation. That contrast cue compares an atlas tile with a perspective crop, so it receives only a small bounded weight. The shortlist preserves the historical choice, both comparator optima, and examples from different families. All candidates and close exclusions remain inspectable.
+
+Luna receives the original image, five reference patches, RGB and Lab targets, scores, architectural families and actual vanilla top and side swatches. It chooses one shared block per group from the eligible shortlist. The returned rank and block IDs are checked before applying anything. [Experiment results](AGENT_V6_2_EXPERIMENT.md)

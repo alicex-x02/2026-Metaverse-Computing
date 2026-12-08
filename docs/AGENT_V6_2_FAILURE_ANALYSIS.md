@@ -1,0 +1,7 @@
+# V6.2 material limitations
+
+The expanded palette retrieved clay for the shared roof. Its measured Lab b* of −7.36 is cooler than historical white concrete, but the two reference roof patches both measure near −19. The vanilla clay texture is mottled and still lacks the narrow roofing seams, metal response and exact blue-gray cast visible in the reference. Ice and packed ice were close on color and excluded by transparency or the architectural family policy. The modern texture preview shows the contrast and color change on the same geometry. It is an offline front view and retains the existing fixed face shading.
+
+The numerical color-only optimum chose waxed exposed copper instead of bricks. Its lower color error was real under the crop-based metric. The reviewed reference still shows recognizable brick courses, and both the deterministic family-aware method and Luna kept bricks. Luna also kept smooth stone because the foundation crop covers a narrow, partly mixed perimeter strip. The paid selection provided an explanation and reached the same final build as deterministic Semantic Retrieval.
+
+Complex models, state-dependent or tinted renderings, animated textures and unknown behavior remain outside production eligibility. The full registry has state data, but diagnostic texture summaries do not represent every variant of every block. Nothing in this experiment changes the unresolved tower or opening geometry inherited from V6.1.
