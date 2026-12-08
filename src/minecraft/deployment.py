@@ -65,7 +65,8 @@ def local_runs(config):
         initial = metrics["initial_block_data_sha256"]
         if basesh is None:
             basesh = initial
-        if initial != basesh:
+        expected_initial = config.get("expected_initial_digests", {}).get(name, basesh)
+        if initial != expected_initial:
             raise ValueError(f"Incompatible initial BlockData for {run}.")
         version = (meta.get("agent_version") or "v1") if meta["method"] != "baseline" else None
         item = {"condition": name, "source": str(path), "source_sha256": digest,
@@ -285,8 +286,8 @@ def deploy(world, plan, slot, manifest, batch_size):
         if not report["verified"]:
             raise RuntimeError(f"{slot['slot']} did not pass full world readback.")
         label = f"Agent {slot['agent_version'].upper()}" if slot["agent_version"] else slot["method"].title()
-        lines = [label, slot["model"] or "No model", "SAM: Yes" if slot["sam"] else "SAM: No",
-                 f"Blocks: {slot['source_blocks']}"]
+        lines = slot.get("label_lines") or [label, slot["model"] or "No model", "SAM: Yes" if slot["sam"] else "SAM: No",
+                                             f"Blocks: {slot['source_blocks']}"]
         sign = tuple(slot["sign"])
         if world.sign_text(sign) not in (None, [""] * 4, lines):
             raise ValueError(f"Unexpected existing label at {sign}.")

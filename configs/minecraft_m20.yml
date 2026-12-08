@@ -1,0 +1,42 @@
+scene: demo-building
+resolution: 64
+port: 9000
+origin: [0, 0]
+spacing: 46
+aisle: 64
+comparison_origin: [0, 315]
+batch_size: 768
+max_blocks: 100000
+conditions:
+  baseline: [agent-v3, Baseline]
+  v3-geometry: [agent-v3, Luna V3]
+  v5-luna: [agent-v5, V5 boxes]
+  v6-boxes: [agent-v6, V6 Boxes]
+  v61-full: [agent-v6-1, V6.1 Full]
+  v62-full: [agent-v6-2, full]
+  v5-astra: [m16-astra, Astra Boxes]
+  v6-sam: [agent-v6, V6 MobileSAM]
+  v62-color: [agent-v6-2, color-only]
+  v62-semantic: [agent-v6-2, semantic-retrieval]
+expected_initial_digests:
+  v62-full: 5bc7250d224105563e67a8afd5a4d5a869452abaa79aea86be7ddc2db115a7bc
+  v62-color: 5bc7250d224105563e67a8afd5a4d5a869452abaa79aea86be7ddc2db115a7bc
+  v62-semantic: 5bc7250d224105563e67a8afd5a4d5a869452abaa79aea86be7ddc2db115a7bc
+rows:
+  - [baseline, v3-geometry]
+  - [v5-luna, v6-boxes]
+  - [v61-full, v62-full]
+comparison_rows:
+  - [v5-astra, v6-sam]
+  - [v62-color, v62-semantic]
+labels:
+  baseline: [BASELINE, No Agent, Seem Kirke, Resolution 64]
+  v3-geometry: [AGENT V3, Geometry, Global editing, Resolution 64]
+  v5-luna: [AGENT V5, Luna Boxes, Iterative edits, Resolution 64]
+  v6-boxes: [AGENT V6, Boxes, Canonicalization, Resolution 64]
+  v61-full: [AGENT V6.1, Full, Hierarchical roof, Resolution 64]
+  v62-full: [AGENT V6.2, Full, Material retrieval, Same as Semantic]
+  v5-astra: [AGENT V5, Astra Boxes, Comparison, Resolution 64]
+  v6-sam: [AGENT V6, MobileSAM, Comparison, Resolution 64]
+  v62-color: [AGENT V6.2, Color-only, Comparison, Resolution 64]
+  v62-semantic: [AGENT V6.2, Semantic, Identical to Full, Resolution 64]
