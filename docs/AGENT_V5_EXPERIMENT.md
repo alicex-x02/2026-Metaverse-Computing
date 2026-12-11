@@ -27,3 +27,9 @@ Both exports have 7,972 occupied cells, 0 additions and 0 removals, with occupan
 The trajectory, active view, coordinate transform, SAM mask, component completion, change, functional, cost and final comparison panels are under `outputs/reports/agent-v5/`. `run_index.json` locates the completed runs. `deployment_index.json` identifies their checked selected NPZ and schematic files without modifying Minecraft. `iteration_metrics.csv` and each `iteration_NNN` directory hold attempted and actual edits, crop and camera identity, validations, memory and API usage. In the resumed run, `parent_path` points back to the original iteration 1. Use the [architecture commands](AGENT_V5_ARCHITECTURE.md) and [checkpoint instructions](CHECKPOINT_AND_ROLLBACK.md).
 
 Offline preflight matched 36 historical hashes and used a real CPU MobileSAM crop with 241 visible mapped voxels. After the experiments, the historical hashes and four V4 final BlockData hashes still matched. The existing Minecraft artifact catalog accepted both V5 run entries and a schematic dry-run read back 7,972 blocks. See [coordinate audit](LOCALIZATION_COORDINATE_AUDIT.md), [failure analysis](AGENT_V5_FAILURE_ANALYSIS.md), and [API budget report](API_BUDGET_REPORT.md).
+
+## GitHub image archive
+
+![agent v5 comparison](results/media/agent-v5/demo-building/v5/unrecorded/multiple-or-unrecorded/comparison/aae5829342a5/agent_v5_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-v5/README.md) · [Source credits](results/CREDITS.md)

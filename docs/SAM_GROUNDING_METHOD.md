@@ -39,3 +39,9 @@ python -m scripts.lift_sam_masks --views "$grounding" --source "$source_dir"
 ```
 
 Use a fresh output directory to repeat the grounding and point `sam_manifest` in a dedicated Method config at the new manifest. The default pilot bundle is `outputs/grounding/demo-building/pilot-v1/`. Both segmentation and lifting preserve existing output folders.
+
+## GitHub image archive
+
+![back roof.overlay](results/media/grounding/demo-building/v1/unrecorded/multiple-or-unrecorded/grounding/3fdc7c6c7096/back_roof.overlay.png)
+
+[All archived images for this experiment](results/galleries/grounding/README.md) · [Source credits](results/CREDITS.md)

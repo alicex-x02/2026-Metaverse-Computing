@@ -29,3 +29,9 @@ Both schematic and NPZ reload were verified. The orbit and stage comparison imag
 Fixtures cover blocked entrance replacement, inconsistent door halves, pane joins, shaped and misoriented stairs, slab validity, full/empty/leaking interiors, protected roof and foundation, closed/open/blocked navigation, source correspondence, unknown region/evidence rejection, successful and rolled-back edits and request ceilings. All 71 pytest cases and Ruff passed, including the existing Gaussian, OBJ BlockData, mock Agent and experiment tests. `--live --dry-run` resolved GPT-6.2 Sol without generation. In-game verification and SAM remain untested.
 
 Local fixture reports and comparison images are under `outputs/reports/semantic-functional/`. Seem Kirke stage comparisons and schematic are in the corresponding `outputs/experiments/demo-building/.../llm/gpt_c/` run folder.
+
+## GitHub image archive
+
+![pipeline comparison](results/media/semantic-functional/multiple-or-unrecorded/unrecorded/unrecorded/multiple-or-unrecorded/comparison/ecc901e25594/pipeline_comparison.png)
+
+[All archived images for this experiment](results/galleries/semantic-functional/README.md) · [Source credits](results/CREDITS.md)

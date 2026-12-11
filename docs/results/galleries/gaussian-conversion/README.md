@@ -1,0 +1,56 @@
+# gaussian_conversion
+
+[Master image archive](../../README.md) · [Gaussian Integration](../../../GAUSSIAN_INTEGRATION.md) · [Gaussian Demo Experiment](../../../GAUSSIAN_DEMO_EXPERIMENT.md) · [Gaussian Building Experiment](../../../GAUSSIAN_BUILDING_EXPERIMENT.md)
+
+| Scene | Agent | Model | Resolution | Category | Images | Pages |
+| --- | --- | --- | --- | --- | ---: | --- |
+| demo-building | baseline | none | 128 | charts | 1 | [1](demo-building-baseline-none-128-charts-bd69813e-01.md) |
+| demo-building | baseline | none | 128 | comparison | 1 | [1](demo-building-baseline-none-128-comparison-f3585a26-01.md) |
+| demo-building | baseline | none | 128 | geometry | 2 | [1](demo-building-baseline-none-128-geometry-94a24e6e-01.md) |
+| demo-building | baseline | none | 128 | views | 3 | [1](demo-building-baseline-none-128-views-d5b690f3-01.md) |
+| demo-building | baseline | none | 32 | charts | 1 | [1](demo-building-baseline-none-32-charts-f105d9e2-01.md) |
+| demo-building | baseline | none | 32 | comparison | 1 | [1](demo-building-baseline-none-32-comparison-ba6190e2-01.md) |
+| demo-building | baseline | none | 32 | geometry | 2 | [1](demo-building-baseline-none-32-geometry-7d79a4e8-01.md) |
+| demo-building | baseline | none | 32 | views | 3 | [1](demo-building-baseline-none-32-views-91634443-01.md) |
+| demo-building | baseline | none | 64 | charts | 1 | [1](demo-building-baseline-none-64-charts-69141239-01.md) |
+| demo-building | baseline | none | 64 | comparison | 1 | [1](demo-building-baseline-none-64-comparison-c541cfe4-01.md) |
+| demo-building | baseline | none | 64 | geometry | 2 | [1](demo-building-baseline-none-64-geometry-e002cf88-01.md) |
+| demo-building | baseline | none | 64 | views | 3 | [1](demo-building-baseline-none-64-views-6e0db29a-01.md) |
+| demo-building | baseline | none | multiple-or-unrecorded | charts | 1 | [1](demo-building-baseline-none-multiple-or-unrecorded-charts-938de183-01.md) |
+| demo-building | baseline | none | multiple-or-unrecorded | comparison | 2 | [1](demo-building-baseline-none-multiple-or-unrecorded-comparison-6de6abca-01.md) |
+| demo-building | baseline | none | multiple-or-unrecorded | detail | 1 | [1](demo-building-baseline-none-multiple-or-unrecorded-detail-2b4f57fe-01.md) |
+| demo-building | baseline | none | multiple-or-unrecorded | geometry | 3 | [1](demo-building-baseline-none-multiple-or-unrecorded-geometry-f651bcfc-01.md) |
+| demo-building | baseline | none | multiple-or-unrecorded | reference | 1 | [1](demo-building-baseline-none-multiple-or-unrecorded-reference-0fdc9a15-01.md) |
+| demo-building | baseline | none | multiple-or-unrecorded | views | 4 | [1](demo-building-baseline-none-multiple-or-unrecorded-views-9a6ceff7-01.md) |
+| demo-train | baseline | none | 128 | charts | 1 | [1](demo-train-baseline-none-128-charts-2e3286e6-01.md) |
+| demo-train | baseline | none | 128 | comparison | 1 | [1](demo-train-baseline-none-128-comparison-d52e0557-01.md) |
+| demo-train | baseline | none | 128 | geometry | 2 | [1](demo-train-baseline-none-128-geometry-9f12269b-01.md) |
+| demo-train | baseline | none | 128 | views | 3 | [1](demo-train-baseline-none-128-views-674a38bf-01.md) |
+| demo-train | baseline | none | 32 | charts | 1 | [1](demo-train-baseline-none-32-charts-1f28a30a-01.md) |
+| demo-train | baseline | none | 32 | comparison | 1 | [1](demo-train-baseline-none-32-comparison-c461189d-01.md) |
+| demo-train | baseline | none | 32 | geometry | 2 | [1](demo-train-baseline-none-32-geometry-24b9fa80-01.md) |
+| demo-train | baseline | none | 32 | views | 3 | [1](demo-train-baseline-none-32-views-e77ffc26-01.md) |
+| demo-train | baseline | none | 64 | charts | 1 | [1](demo-train-baseline-none-64-charts-fb6e7d0d-01.md) |
+| demo-train | baseline | none | 64 | comparison | 1 | [1](demo-train-baseline-none-64-comparison-bc4659f6-01.md) |
+| demo-train | baseline | none | 64 | geometry | 2 | [1](demo-train-baseline-none-64-geometry-7763136f-01.md) |
+| demo-train | baseline | none | 64 | views | 3 | [1](demo-train-baseline-none-64-views-d0b73d33-01.md) |
+| demo-train | baseline | none | multiple-or-unrecorded | comparison | 1 | [1](demo-train-baseline-none-multiple-or-unrecorded-comparison-b1351a49-01.md) |
+| demo-train | baseline | none | multiple-or-unrecorded | geometry | 2 | [1](demo-train-baseline-none-multiple-or-unrecorded-geometry-995db22d-01.md) |
+| demo-train | baseline | none | multiple-or-unrecorded | reference | 2 | [1](demo-train-baseline-none-multiple-or-unrecorded-reference-6af61102-01.md) |
+| demo-train | baseline | none | multiple-or-unrecorded | views | 2 | [1](demo-train-baseline-none-multiple-or-unrecorded-views-c89e8df4-01.md) |
+| multiple-or-unrecorded | baseline | none | multiple-or-unrecorded | reference | 2 | [1](multiple-or-unrecorded-baseline-none-multiple-or-unrecorded-reference-431476a5-01.md) |
+| multiple-or-unrecorded | baseline | none | multiple-or-unrecorded | views | 1 | [1](multiple-or-unrecorded-baseline-none-multiple-or-unrecorded-views-41a9707c-01.md) |
+| synthetic-house | baseline | none | 128 | charts | 1 | [1](synthetic-house-baseline-none-128-charts-b317553a-01.md) |
+| synthetic-house | baseline | none | 128 | comparison | 1 | [1](synthetic-house-baseline-none-128-comparison-0b398d9f-01.md) |
+| synthetic-house | baseline | none | 128 | geometry | 2 | [1](synthetic-house-baseline-none-128-geometry-801b1d84-01.md) |
+| synthetic-house | baseline | none | 128 | views | 3 | [1](synthetic-house-baseline-none-128-views-6be45c26-01.md) |
+| synthetic-house | baseline | none | 32 | charts | 1 | [1](synthetic-house-baseline-none-32-charts-4406882d-01.md) |
+| synthetic-house | baseline | none | 32 | comparison | 1 | [1](synthetic-house-baseline-none-32-comparison-dd2e8086-01.md) |
+| synthetic-house | baseline | none | 32 | geometry | 2 | [1](synthetic-house-baseline-none-32-geometry-7fe43427-01.md) |
+| synthetic-house | baseline | none | 32 | views | 3 | [1](synthetic-house-baseline-none-32-views-805b5908-01.md) |
+| synthetic-house | baseline | none | 64 | charts | 1 | [1](synthetic-house-baseline-none-64-charts-829f8eba-01.md) |
+| synthetic-house | baseline | none | 64 | comparison | 1 | [1](synthetic-house-baseline-none-64-comparison-5af33427-01.md) |
+| synthetic-house | baseline | none | 64 | geometry | 2 | [1](synthetic-house-baseline-none-64-geometry-b4c06864-01.md) |
+| synthetic-house | baseline | none | 64 | views | 3 | [1](synthetic-house-baseline-none-64-views-89ec4f10-01.md) |
+| synthetic-house | baseline | none | multiple-or-unrecorded | comparison | 1 | [1](synthetic-house-baseline-none-multiple-or-unrecorded-comparison-778088cc-01.md) |
+| synthetic-house | baseline | none | multiple-or-unrecorded | geometry | 1 | [1](synthetic-house-baseline-none-multiple-or-unrecorded-geometry-4cd08905-01.md) |

@@ -22,3 +22,9 @@ The full pytest suite passed 133 tests and Ruff passed. The archived masks and a
 - `m19-v62-color-only-261208T010641Z-2a28601c/building.schem`
 - `m19-v62-semantic-retrieval-261208T010642Z-ea34db98/building.schem`
 - `m19-v62-full-261208T010759Z-8e40520e/building.schem`
+
+## GitHub image archive
+
+![final comparison](results/media/agent-v6-2/demo-building/v6-2/unrecorded/64/comparison/3930d8760fd0/final_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-v6-2/README.md) · [Source credits](results/CREDITS.md)

@@ -1,0 +1,15 @@
+# agent-v6 · demo-building / v6 / unrecorded / 64 / charts
+
+[Experiment image index](README.md) · [Agent V6 Experiment](../../../AGENT_V6_EXPERIMENT.md) · [Agent V6 Failure Analysis](../../../AGENT_V6_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![residue 2 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/9488d2950aa1/residue-2-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/9488d2950aa1/residue-2-isometric.png) | residue 2 isometric<br><code>outputs/reports/agent-v6/tiles/residue-2-isometric.png</code><br>uploaded |
+| [![residue 3 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/64022c1cd1aa/residue-3-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/64022c1cd1aa/residue-3-isometric.png) | residue 3 isometric<br><code>outputs/reports/agent-v6/tiles/residue-3-isometric.png</code><br>uploaded |
+| [![residue 4 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/4d2ad2dd01d1/residue-4-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/4d2ad2dd01d1/residue-4-isometric.png) | residue 4 isometric<br><code>outputs/reports/agent-v6/tiles/residue-4-isometric.png</code><br>uploaded |
+| [![sam 0 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/b841d8634944/sam-0-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/b841d8634944/sam-0-isometric.png) | sam 0 isometric<br><code>outputs/reports/agent-v6/tiles/sam-0-isometric.png</code><br>uploaded |
+| [![sam 1 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/c170655a7196/sam-1-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/c170655a7196/sam-1-isometric.png) | sam 1 isometric<br><code>outputs/reports/agent-v6/tiles/sam-1-isometric.png</code><br>uploaded |
+| [![sam 2 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/4605cd809251/sam-2-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/4605cd809251/sam-2-isometric.png) | sam 2 isometric<br><code>outputs/reports/agent-v6/tiles/sam-2-isometric.png</code><br>uploaded |
+| [![sam 3 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/4d92ec070cef/sam-3-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/4d92ec070cef/sam-3-isometric.png) | sam 3 isometric<br><code>outputs/reports/agent-v6/tiles/sam-3-isometric.png</code><br>uploaded |
+| [![sam 4 isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/55eec12d1263/sam-4-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/55eec12d1263/sam-4-isometric.png) | sam 4 isometric<br><code>outputs/reports/agent-v6/tiles/sam-4-isometric.png</code><br>uploaded |
+| [![unresolved isometric](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/1654319d3077/unresolved-isometric.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/charts/1654319d3077/unresolved-isometric.png) | unresolved isometric<br><code>outputs/reports/agent-v6/tiles/unresolved-isometric.png</code><br>uploaded |

@@ -76,3 +76,9 @@ python scripts/download_dataset.py --offline
 - 학습에 필요한 이미지, 카메라, 포즈, 초기화 점군, split은 세 씬 모두 갖췄습니다. Graphdeco 계열에는 씬 폴더의 `images/`와 `sparse/0/`를 그대로 전달할 수 있으며, Nerfstudio 계열에는 `transforms.json`과 `sparse_pc.ply`를 포함해 전달합니다. 이미 보정된 이미지라 COLMAP 재실행이나 재왜곡 보정은 필요하지 않습니다. [Graphdeco 입력 구조](https://github.com/graphdeco-inria/gaussian-splatting#processing-your-own-scenes) · [FUNES 학습 예시](https://github.com/Funes-World/open-3d-architecture-dataset#quickstart-with-3d-gaussian-splatting--nerfstudio--gsplat--brush)
 - 별도 GPU 환경에서 첫 로드 시 사용 중인 데이터 로더가 씬별 `fx`, `fy`, `cx`, `cy`와 공식 split을 유지하는지 확인합니다. Haines와 Gyeongju는 해상도와 카메라 내부 파라미터가 여러 종류입니다. 메모리 때문에 크기를 줄일 경우 이미지와 내부 파라미터를 함께 조정합니다.
 - 건축물 치수나 Minecraft 블록 스케일 산출 전에는 SfM의 임의 스케일과 건축물의 위쪽 축을 실측 치수 또는 신뢰할 수 있는 기준에 맞춰 정렬합니다. 메시 비교가 필요하면 별도로 메시를 확보한 뒤 좌표계를 정합합니다. [FUNES 메시 및 스케일 참고](https://github.com/Funes-World/open-3d-architecture-dataset#technical-scope--evaluation-notes)
+
+## GitHub image archive
+
+![01  DSC8691](results/media/funes-capture-photos/gyeongju-tower/none/none/multiple-or-unrecorded/reference/fc38e414938e/_DSC8691.webp)
+
+[All archived images for this experiment](results/galleries/dataset-preview/README.md) · [Source credits](results/CREDITS.md)

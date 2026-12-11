@@ -75,3 +75,9 @@ NumPy의 기존 CPU 방식으로 Gaussian 중심을 균일한 격자에 넣었�
 ## 해석과 한계
 
 32에서는 형태가 굵게 뭉치고, 128에서는 더 세밀한 윤곽과 함께 표면의 빈 셀과 부유 블록도 더 뚜렷합니다. 중심점 점유는 Gaussian의 공간적 퍼짐과 광선 방향에 따른 합성을 계산하지 않아 연속 표면이나 내부를 보장하지 않습니다. 또 기존 팔레트의 초록 계열이 제한되어 참조 사진의 기관차 녹색은 대부분 회색·갈색 계열로 양자화됐습니다. 블록 ID는 RGB 유사도로 선택된 결과이므로 `bricks`의 비율이 원본 차량의 벽돌 재질을 뜻하지 않습니다. 실제 사진과 정합된 3DGS 렌더링, Minecraft 월드에서의 배치는 별도 검증이 필요합니다.
+
+## GitHub image archive
+
+![resolution comparison](results/media/gaussian-conversion/demo-train/baseline/none/multiple-or-unrecorded/comparison/3c64bdd7e449/resolution_comparison.png)
+
+[All archived images for this experiment](results/galleries/gaussian-conversion/README.md) · [Source credits](results/CREDITS.md)

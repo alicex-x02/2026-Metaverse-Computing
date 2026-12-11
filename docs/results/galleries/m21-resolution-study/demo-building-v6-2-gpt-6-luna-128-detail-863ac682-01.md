@@ -1,0 +1,9 @@
+# m21-resolution-study · demo-building / v6-2 / gpt-6-luna / 128 / detail
+
+[Experiment image index](README.md) · [M21 High Resolution Evaluation](../../../M21_HIGH_RESOLUTION_EVALUATION.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![raised roof](../../media/m21-resolution-study/demo-building/unrecorded/luna/128/detail/2d3db0ca7c54/raised_roof.png)](../../media/m21-resolution-study/demo-building/unrecorded/luna/128/detail/2d3db0ca7c54/raised_roof.png) | raised roof<br><code>outputs/reports/m21-resolution-study/agent_v62_r128/boxes/demo-building/aa5375978b2b75ffd000cf06f48caabbeffc57ae3702c2e707a599fc5a7e379c/resolution_128/llm/gpt_a/m21-luna-boxes-r128-261208T020348Z-a24c11bce6c3/.iteration_001-a1cbctt_/registered_parents/raised_roof.png</code><br>exact duplicate |
+| [![raised roof](../../media/m21-resolution-study/demo-building/unrecorded/luna/128/detail/2d3db0ca7c54/raised_roof.png)](../../media/m21-resolution-study/demo-building/unrecorded/luna/128/detail/2d3db0ca7c54/raised_roof.png) | raised roof<br><code>outputs/reports/m21-resolution-study/agent_v62_r128/boxes/demo-building/aa5375978b2b75ffd000cf06f48caabbeffc57ae3702c2e707a599fc5a7e379c/resolution_128/llm/gpt_a/m21-luna-boxes-r128-retr-261208T020612Z-220d9d06d736/iteration_001/registered_parents/raised_roof.png</code><br>uploaded |
+| [![raised roof](../../media/m21-resolution-study/demo-building/unrecorded/luna/128/detail/f8adb902cb11/raised_roof.png)](../../media/m21-resolution-study/demo-building/unrecorded/luna/128/detail/f8adb902cb11/raised_roof.png) | raised roof<br><code>outputs/reports/m21-resolution-study/agent_v62_r128/boxes/demo-building/aa5375978b2b75ffd000cf06f48caabbeffc57ae3702c2e707a599fc5a7e379c/resolution_128/llm/gpt_a/m21-luna-boxes-r128-retr-261208T020612Z-220d9d06d736/iteration_003/registered_parents/raised_roof.png</code><br>uploaded |

@@ -44,3 +44,9 @@ python -m scripts.run_experiment --scene demo-building --method llm_sam --agent-
 ```
 
 The full suite passed all 88 pytest cases. Ruff passed over src, scripts and tests. No paid SAM inference, GPU, Sol or Astra was used. See [costs](API_BUDGET_REPORT.md) and [SAM utilization](SAM_V3_UTILIZATION.md).
+
+## GitHub image archive
+
+![agent v3 comparison](results/media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/5469ccd13560/agent_v3_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-v3/README.md) · [Source credits](results/CREDITS.md)

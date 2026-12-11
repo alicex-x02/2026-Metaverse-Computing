@@ -63,3 +63,9 @@ python -m scripts.render_architecture_m13
 For paid runs, retain a reviewed quality_gate.json under the scene's local M-13 report directory. Its status may be ready or ready_with_limitations and its input_fingerprint must match baseline_64.json. SAM adds a successful separate binding check for that input and transform. The dry-run command sends no API requests. The generalization renderer resolves exact completed run directories and outputs six-view comparisons, component crops, actual voxel differences and registered mask overlays. The locally generated outputs/reports/m13-generalization/deployment_index.json records validated block files, dimensions, coordinates, model and run IDs for later deployment.
 
 Frozen Agent source and the Baseline converter come from revision `923cf9b5d335ff751a3764e16ed1c92f2e8713a9`. The scene manifests record source and PLY digests. The deployment index records each initial BlockData digest. The full test suite passed 90 tests. Ruff and all 36 historical artifact hash checks passed. The matrix dry run resolved all 12 new primary conditions. API usage is recorded in the existing cumulative ledger, with no unresolved reservations.
+
+## GitHub image archive
+
+![generalization comparison](results/media/m13-generalization/multiple-or-unrecorded/unrecorded/unrecorded/multiple-or-unrecorded/comparison/0dd2501f32ff/generalization_comparison.png)
+
+[All archived images for this experiment](results/galleries/m13-generalization/README.md) · [Source credits](results/CREDITS.md)

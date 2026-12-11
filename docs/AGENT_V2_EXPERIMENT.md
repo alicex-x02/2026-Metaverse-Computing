@@ -32,3 +32,9 @@ Run paths below are relative to outputs/experiments/demo-building/064c55bf02d00d
 | Terra V2 + SAM | llm_sam/best/m11-terra-sam-261203T083531Z-33e48f0bf1f6 |
 
 The ignored local run_index.json and offline_verification.json map the run folders and verify independently reloaded exports. SHA-256 checks confirm the selected historical NPZ, schematic, metrics and configuration files were preserved. The complete suite passed 86 pytest cases and Ruff. Latest usage and the distinction between estimated and budget-accounted costs are in [API budget report](API_BUDGET_REPORT.md).
+
+## GitHub image archive
+
+![gpt v2 comparison](results/media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/comparison/e058b50154ec/gpt_v2_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-v2/README.md) · [Source credits](results/CREDITS.md)

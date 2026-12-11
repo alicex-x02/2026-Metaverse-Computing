@@ -33,3 +33,9 @@ python -m scripts.run_semantic_editing \
 별도로 모델 메타데이터 조회 3회를 수행했습니다. 두 실행의 입력 토큰 사전 조회를 포함해 예약한 비용 상한의 합은 `$0.464585`입니다. 각 요청과 토큰 수는 해당 실행의 `api_usage.jsonl`에 기록했습니다. 실제 청구 금액은 계정의 Usage에서 확인할 수 있습니다.
 
 `before_after_comparison.png`는 왼쪽에 원본 사진, 중앙에 편집 전, 오른쪽에 편집 후를 배치합니다. 각 뷰의 `after_*.png`와 `after_multiview.png`를 생성했습니다. `semantic_summary.json`, `semantic_regions.json`, `edit_plan.json`, `agent_trace.jsonl`에서 관찰 근거와 도구 선택 이유를, `validation_report.json`에서 형상 및 시각 검토를 확인할 수 있습니다. 사진, 배치 산출물, API 로그와 `.env`는 Git 제외 대상입니다.
+
+## GitHub image archive
+
+![before after comparison](results/media/agent-editing/detroit-observatory/unrecorded/unrecorded/multiple-or-unrecorded/comparison/f7efd08559fd/before_after_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-editing/README.md) · [Source credits](results/CREDITS.md)

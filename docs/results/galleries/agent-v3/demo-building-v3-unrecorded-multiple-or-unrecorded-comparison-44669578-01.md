@@ -1,0 +1,10 @@
+# agent-v3 · demo-building / v3 / unrecorded / multiple-or-unrecorded / comparison
+
+[Experiment image index](README.md) · [Agent V3 Experiment](../../../AGENT_V3_EXPERIMENT.md) · [Agent V3 Generalization](../../../AGENT_V3_GENERALIZATION.md) · [Agent V3 Failure Analysis](../../../AGENT_V3_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![agent v3 comparison](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/5469ccd13560/agent_v3_comparison.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/5469ccd13560/agent_v3_comparison.png) | agent v3 comparison<br><code>outputs/reports/agent-v3/agent_v3_comparison.png</code><br>uploaded |
+| [![component material comparison](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/1dd0b432f240/component_material_comparison.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/1dd0b432f240/component_material_comparison.png) | component material comparison<br><code>outputs/reports/agent-v3/component_material_comparison.png</code><br>uploaded |
+| [![review agent v3 comparison](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/22b2316b5988/review_agent_v3_comparison.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/22b2316b5988/review_agent_v3_comparison.png) | review agent v3 comparison<br><code>outputs/reports/agent-v3/tiles/review_agent_v3_comparison.png</code><br>uploaded |
+| [![review component material comparison](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/f2bd33efcd96/review_component_material_comparison.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/comparison/f2bd33efcd96/review_component_material_comparison.png) | review component material comparison<br><code>outputs/reports/agent-v3/tiles/review_component_material_comparison.png</code><br>uploaded |

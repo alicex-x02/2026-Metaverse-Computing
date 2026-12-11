@@ -1,0 +1,11 @@
+# agent-v6 · demo-building / v6 / unrecorded / 64 / grounding
+
+[Experiment image index](README.md) · [Agent V6 Experiment](../../../AGENT_V6_EXPERIMENT.md) · [Agent V6 Failure Analysis](../../../AGENT_V6_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![o07 o07.candidate 1](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/3792d6bc0cd2/o07_o07.candidate_1.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/3792d6bc0cd2/o07_o07.candidate_1.png) | o07 o07.candidate 1<br><code>outputs/reports/agent-v6/runs/m17-v6-mobilesam-261207T062525Z-26ba4e13/iteration_003/observations/masks/o07_o07.candidate_1.png</code><br>uploaded |
+| [![o07 o07.candidate 2](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/36c7d0ad8649/o07_o07.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/36c7d0ad8649/o07_o07.png) | o07 o07.candidate 2<br><code>outputs/reports/agent-v6/runs/m17-v6-mobilesam-261207T062525Z-26ba4e13/iteration_003/observations/masks/o07_o07.candidate_2.png</code><br>exact duplicate |
+| [![o07 o07.overlay](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/5fa402463853/o07_o07.overlay.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/5fa402463853/o07_o07.overlay.png) | o07 o07.overlay<br><code>outputs/reports/agent-v6/runs/m17-v6-mobilesam-261207T062525Z-26ba4e13/iteration_003/observations/masks/o07_o07.overlay.png</code><br>uploaded |
+| [![o07 o07](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/36c7d0ad8649/o07_o07.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/36c7d0ad8649/o07_o07.png) | o07 o07<br><code>outputs/reports/agent-v6/runs/m17-v6-mobilesam-261207T062525Z-26ba4e13/iteration_003/observations/masks/o07_o07.png</code><br>uploaded |
+| [![review component segmentation](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/6c505a29044b/review-component_segmentation.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/grounding/6c505a29044b/review-component_segmentation.png) | review component segmentation<br><code>outputs/reports/agent-v6/tiles/review-component_segmentation.png</code><br>uploaded |

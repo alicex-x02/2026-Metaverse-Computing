@@ -40,3 +40,9 @@ The eight PNGs, run index and deployment index are under `outputs/reports/agent-
 - `m17-v6-mobilesam-261207T062525Z-26ba4e13/building.schem`
 
 The analysis reloaded all checkpoint chains, verified each delta and protection mask, reloaded the schematic exports, decoded all eight PNGs and loaded all three builds through the existing Minecraft deployment catalog. The preflight and postflight matched 36 historical hashes and sealed V5 Luna and Astra checkpoints. The final full pytest suite passed 116 tests and Ruff passed. Minecraft gameplay remains untested. The voxel builds share visualization cameras, and the publisher image is shown with its unknown pose. See [remaining limitations](AGENT_V6_FAILURE_ANALYSIS.md).
+
+## GitHub image archive
+
+![final comparison](results/media/agent-v6/demo-building/v6/unrecorded/64/comparison/9975b39fa757/final_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-v6/README.md) · [Source credits](results/CREDITS.md)

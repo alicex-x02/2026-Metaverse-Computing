@@ -42,3 +42,9 @@ From the repository root in the `reality2craft` environment, run `python -m scri
 The integrated server does not expose `save-all flush`. Pausing the game triggered normal Minecraft saving, which was confirmed in the game log. `python -m scripts.verify_m20_saved` independently opens the written Overworld Anvil region files and verifies each archived cell. When revisiting the exhibition, an unloaded far-edge chunk initially blocked a GDMC palette preflight. The deployer now moves the local player to safe ground near each building and waits for the chunk before its server-command checks.
 
 Additional paid API spending was **USD 0.00**. The existing USD 6.00 cumulative authorization remains in effect. This run reused archived results including the MobileSAM condition.
+
+## GitHub image archive
+
+![baseline v62 side by side](results/media/minecraft-live-deployment/demo-building/baseline/none/64/minecraft/66051fb91fd3/baseline-v62-side-by-side.png)
+
+[All archived images for this experiment](results/galleries/minecraft-live-deployment/README.md) · [Source credits](results/CREDITS.md)

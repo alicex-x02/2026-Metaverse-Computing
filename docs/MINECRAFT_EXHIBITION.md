@@ -46,3 +46,9 @@ python -m scripts.deploy_exhibition --verify
 Creative에서 비행을 켠 뒤 전체 조감도는 `/tp @s 350 118 103 0 70`으로 이동할 수 있습니다. 1행 각 동 앞은 `X=224,310,396,482`, `Z=115`이고, 2행은 같은 X에 `Z=169`입니다. 지상에서는 `/tp @s 224 -60 115 0 -10`을 사용할 수 있습니다. 개별 건축물의 상세 권장 방향과 좌표는 manifest의 `view`에서 확인할 수 있습니다.
 
 로컬 `outputs/minecraft_deployment/seem-kirke/`의 `screenshots/`에 Minecraft F2 화면이 있습니다. `deployment_manifest.json`은 배치 좌표, 원본과 SHA-256, 중복 결과를 기록합니다. `comparison_report.json`과 슬롯별 `*_validation.json`에는 전체 재조회 결과가 있고, `saved_world_validation.json`에는 최종 저장본 검사 결과가 있습니다. `deployment_comparison.csv`에서 슬롯별 수치를 한 표로 확인할 수 있습니다. `baseline.log`, `exhibition.log`, `verify_after_repair.log`에는 실행 기록이 있습니다. 스크린샷과 월드 파일은 로컬에 보존합니다. 추가 OpenAI 호출과 추론 비용은 $0입니다.
+
+## GitHub image archive
+
+![overview](results/media/minecraft-deployment/demo-building/unrecorded/unrecorded/64/minecraft/00afffc406d3/overview.png)
+
+[All archived images for this experiment](results/galleries/minecraft-deployment/README.md) · [Source credits](results/CREDITS.md)

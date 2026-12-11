@@ -1,0 +1,9 @@
+# m13-generalization · spandet-kirke / unrecorded / unrecorded / multiple-or-unrecorded / comparison
+
+[Experiment image index](README.md) · [M13 Experiment Report](../../../M13_EXPERIMENT_REPORT.md) · [Architectural 3Dgs Dataset](../../../ARCHITECTURAL_3DGS_DATASET.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![spandet kirke component material comparison](../../media/m13-generalization/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/comparison/ff0eda9aaab9/spandet-kirke_component_material_comparison.png)](../../media/m13-generalization/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/comparison/ff0eda9aaab9/spandet-kirke_component_material_comparison.png) | spandet kirke component material comparison<br><code>outputs/reports/m13-generalization/spandet-kirke_component_material_comparison.png</code><br>uploaded |
+| [![spandet kirke functional comparison](../../media/m13-generalization/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/comparison/50051eabd36d/spandet-kirke_functional_comparison.png)](../../media/m13-generalization/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/comparison/50051eabd36d/spandet-kirke_functional_comparison.png) | spandet kirke functional comparison<br><code>outputs/reports/m13-generalization/spandet-kirke_functional_comparison.png</code><br>uploaded |
+| [![spandet kirke method comparison](../../media/m13-generalization/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/comparison/b2a036d46882/spandet-kirke_method_comparison.png)](../../media/m13-generalization/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/comparison/b2a036d46882/spandet-kirke_method_comparison.png) | spandet kirke method comparison<br><code>outputs/reports/m13-generalization/spandet-kirke_method_comparison.png</code><br>uploaded |

@@ -1,0 +1,10 @@
+# m13-generalization · spandet-kirke / v3 / gpt-6-luna / multiple-or-unrecorded / edits
+
+[Experiment image index](README.md) · [M13 Experiment Report](../../../M13_EXPERIMENT_REPORT.md) · [Architectural 3Dgs Dataset](../../../ARCHITECTURAL_3DGS_DATASET.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![spandet kirke Luna V3 + SAM diff](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/24d24f7d4d54/spandet-kirke_Luna%20V3_diff.png)](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/24d24f7d4d54/spandet-kirke_Luna%20V3_diff.png) | spandet kirke Luna V3 + SAM diff<br><code>outputs/reports/m13-generalization/tiles/spandet-kirke_Luna V3 + SAM_diff.png</code><br>exact duplicate |
+| [![spandet kirke Luna V3 + SAM iso diff](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/b0be03763050/spandet-kirke_Luna%20V3_iso_diff.png)](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/b0be03763050/spandet-kirke_Luna%20V3_iso_diff.png) | spandet kirke Luna V3 + SAM iso diff<br><code>outputs/reports/m13-generalization/tiles/spandet-kirke_Luna V3 + SAM_iso_diff.png</code><br>exact duplicate |
+| [![spandet kirke Luna V3 diff](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/24d24f7d4d54/spandet-kirke_Luna%20V3_diff.png)](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/24d24f7d4d54/spandet-kirke_Luna%20V3_diff.png) | spandet kirke Luna V3 diff<br><code>outputs/reports/m13-generalization/tiles/spandet-kirke_Luna V3_diff.png</code><br>uploaded |
+| [![spandet kirke Luna V3 iso diff](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/b0be03763050/spandet-kirke_Luna%20V3_iso_diff.png)](../../media/m13-generalization/spandet-kirke/v3/luna/multiple-or-unrecorded/edits/b0be03763050/spandet-kirke_Luna%20V3_iso_diff.png) | spandet kirke Luna V3 iso diff<br><code>outputs/reports/m13-generalization/tiles/spandet-kirke_Luna V3_iso_diff.png</code><br>uploaded |

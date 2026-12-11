@@ -68,3 +68,9 @@ The resolution gate and Boxes output-token ceiling are in `configs/m21_resolutio
 3. Use the existing sealed M-21 Luna Boxes run. To repeat paid grounding deliberately, use `scripts.run_experiment` with `--scene demo-building --method llm --agent-version v5 --resolution 128 --backend cpu --model gpt_a --budget-phase m21_resolution_boxes --max-iterations 5 --live` and an output directory outside historical results. The CLI requires the quality gate and an existing cumulative ledger.
 4. Run `python -m scripts.run_m21_v62 --boxes <sealed-run-directory>` followed by `python -m scripts.study_m21_results`.
 5. Run `python -m scripts.deploy_m21` for a plan, or pass `--live --saves <Prism-saves-directory>` while the approved world is open. Run `--verify-saved` after Minecraft saves. Use `scripts.capture_m20 --output outputs/reports/m21-resolution-study/minecraft --only <camera-names>` for native captures, then rerun the results script for the combined figures.
+
+## GitHub image archive
+
+![minecraft agent resolution](results/media/m21-resolution-study/demo-building/unrecorded/unrecorded/multiple-or-unrecorded/minecraft/dbfdafa1e0a3/minecraft_agent_resolution.png)
+
+[All archived images for this experiment](results/galleries/m21-resolution-study/README.md) · [Source credits](results/CREDITS.md)

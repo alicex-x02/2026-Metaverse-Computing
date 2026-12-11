@@ -1,0 +1,10 @@
+# agent-v2 · demo-building / v2 / unrecorded / multiple-or-unrecorded / grounding
+
+[Experiment image index](README.md) · [Agent V2 Experiment](../../../AGENT_V2_EXPERIMENT.md) · [Gpt V2 Comparison](../../../GPT_V2_COMPARISON.md) · [Agent V2 Failure Analysis](../../../AGENT_V2_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![sam auto grounding comparison](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/310415fc3632/sam_auto_grounding_comparison.png)](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/310415fc3632/sam_auto_grounding_comparison.png) | sam auto grounding comparison<br><code>outputs/reports/agent-v2/final-render/sam_auto_grounding_comparison.png</code><br>exact duplicate |
+| [![sam auto grounding comparison](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/f4498b433704/sam_auto_grounding_comparison.png)](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/f4498b433704/sam_auto_grounding_comparison.png) | sam auto grounding comparison<br><code>outputs/reports/agent-v2/review-render/sam_auto_grounding_comparison.png</code><br>uploaded |
+| [![sam auto grounding comparison](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/310415fc3632/sam_auto_grounding_comparison.png)](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/310415fc3632/sam_auto_grounding_comparison.png) | sam auto grounding comparison<br><code>outputs/reports/agent-v2/sam_auto_grounding_comparison.png</code><br>uploaded |
+| [![check sam auto grounding comparison](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/fe042869f977/check_sam_auto_grounding_comparison.png)](../../media/agent-v2/demo-building/v2/unrecorded/multiple-or-unrecorded/grounding/fe042869f977/check_sam_auto_grounding_comparison.png) | check sam auto grounding comparison<br><code>outputs/reports/agent-v2/tiles/check_sam_auto_grounding_comparison.png</code><br>uploaded |

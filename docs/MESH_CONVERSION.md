@@ -74,3 +74,9 @@ world.set_block(position, "minecraft:oak_log[axis=y]")
 edited = BlockData.from_mock_world(world, blocks.dimensions, blocks.offset)
 edited.save_npz(scene / "block_data_edited.npz")
 ```
+
+## GitHub image archive
+
+![voxel preview 32](results/media/mesh-conversion/detroit-observatory/none/none/multiple-or-unrecorded/views/de4e01a59fc0/voxel_preview_32.png)
+
+[All archived images for this experiment](results/galleries/mesh-conversion/README.md) · [Source credits](results/CREDITS.md)

@@ -46,3 +46,9 @@ Both resolutions had zero verified interior core cells or floor candidates. The 
 The primary `outputs/reports/agent-v4/run_index.json` points to each historical and primary `building.schem`. `outputs/reports/agent-v4/focused/run_index.json` covers the second pair. Both folders hold the eight comparison PNGs. The matched registered renders, prompts and raw MobileSAM masks are indexed from each run's `shared_evidence.json`. `semantic_masks.npz` and `opening_cells.npz` store exact occupancy and air hypotheses. The transaction and completion JSON files distinguish permitted from committed changes. The offline replay is `resolution_128_opening_audit.json`. See the [budget report](API_BUDGET_REPORT.md) for API usage and [reproduction steps](AGENT_V4_ARCHITECTURE.md) for commands.
 
 The offline preflight verified 36 historical artifact hashes and ran real MobileSAM on an archived geometry prompt. The full developer suite passed 103 tests and Ruff passed.
+
+## GitHub image archive
+
+![agent v4 comparison](results/media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/comparison/a3869f9c15be/agent_v4_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-v4/README.md) · [Source credits](results/CREDITS.md)

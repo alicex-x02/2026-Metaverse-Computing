@@ -50,3 +50,9 @@ python -m scripts.run_experiment --scene demo-building --method llm --config con
 python -m scripts.run_experiment --scene demo-building --method llm_sam --config configs/experiments/llm_sam_v5_astra.yml --agent-version v5 --resolution 64 --backend cpu --max-iterations 5 --early-stopping --live --run-name m16-astra-sam
 python -m scripts.render_m16_astra --boxes <boxes-run> --sam <sam-run>
 ```
+
+## GitHub image archive
+
+![model comparison](results/media/m16-astra/demo-building/v5/astra/64/comparison/8bc85fdf777a/model_comparison.png)
+
+[All archived images for this experiment](results/galleries/m16-astra/README.md) · [Source credits](results/CREDITS.md)

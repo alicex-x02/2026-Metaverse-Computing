@@ -1,0 +1,14 @@
+# agent-v4 · demo-building / v4 / unrecorded / multiple-or-unrecorded / views
+
+[Experiment image index](README.md) · [Agent V4 Experiment](../../../AGENT_V4_EXPERIMENT.md) · [Agent V4 Failure Analysis](../../../AGENT_V4_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![open MobileSAM](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/74a340deecea/open_MobileSAM.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/74a340deecea/open_MobileSAM.png) | open MobileSAM<br><code>outputs/reports/agent-v4/tiles/open_MobileSAM.png</code><br>uploaded |
+| [![open boxes](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/9860ff25e81e/open_boxes.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/9860ff25e81e/open_boxes.png) | open boxes<br><code>outputs/reports/agent-v4/tiles/open_boxes.png</code><br>uploaded |
+| [![p001 rejection](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/2398c622b9ec/p001_rejection.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/2398c622b9ec/p001_rejection.png) | p001 rejection<br><code>outputs/reports/agent-v4/tiles/p001_rejection.png</code><br>uploaded |
+| [![p012 rejection](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/3bc0b305c0e4/p012_rejection.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/3bc0b305c0e4/p012_rejection.png) | p012 rejection<br><code>outputs/reports/agent-v4/tiles/p012_rejection.png</code><br>uploaded |
+| [![potential sam only](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/6c4152b2e123/potential_sam_only.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/6c4152b2e123/potential_sam_only.png) | potential sam only<br><code>outputs/reports/agent-v4/tiles/potential_sam_only.png</code><br>uploaded |
+| [![sam edits](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/549fdb60cc6d/sam_edits.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/549fdb60cc6d/sam_edits.png) | sam edits<br><code>outputs/reports/agent-v4/tiles/sam_edits.png</code><br>uploaded |
+| [![sam only](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/f8e82b425591/sam_only.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/f8e82b425591/sam_only.png) | sam only<br><code>outputs/reports/agent-v4/tiles/sam_only.png</code><br>uploaded |
+| [![semantic](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/a18bfc40803c/semantic.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/a18bfc40803c/semantic.png) | semantic<br><code>outputs/reports/agent-v4/tiles/semantic.png</code><br>uploaded |

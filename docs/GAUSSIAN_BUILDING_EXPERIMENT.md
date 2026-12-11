@@ -90,3 +90,9 @@ done
 로컬 `outputs/gaussian_conversion/demo-building/`에 `original_reference.png`, `raw_centers.png`, `gaussian_six_views.png`, `gaussian_crop_preview.png`, `building_resolution_comparison.png`, `resolution_comparison.png`, `train_vs_building.png`, `building_facade_roof_details.png` 및 검증 JSON이 있습니다. 원본 참조 파일은 게시자의 3DGS 렌더입니다. 나머지 실험 이미지는 Gaussian 중심점 또는 Minecraft 블록의 오프라인 투영입니다.
 
 세 해상도 폴더에 `building.schem`, `block_data.npz`, `voxel_data.npz`, 변환 JSON 및 미리보기가 있습니다. 재로드한 schematic과 NPZ의 좌표·재질·offset을 대조했고, DataVersion 3105, Java 1.19의 블록 ID 9종, 유한 RGB, 최근접 블록 선택 및 PNG 디코딩이 모두 확인됐습니다. 관련 pytest 10개와 Ruff를 통과했습니다. Agent를 실행하는 통합 테스트 1개는 제외했습니다. Minecraft 게임에서 불러오는 검증은 하지 않았습니다. [Java 1.19 블록 데이터](https://github.com/PrismarineJS/minecraft-data/blob/9aba670f998f4d7b6f9ddccaff7832376a21ada5/data/pc/1.19/blocks.json)
+
+## GitHub image archive
+
+![building resolution comparison](results/media/gaussian-conversion/demo-building/baseline/none/multiple-or-unrecorded/comparison/a306f7a58a89/resolution_comparison.png)
+
+[All archived images for this experiment](results/galleries/gaussian-conversion/README.md) · [Source credits](results/CREDITS.md)

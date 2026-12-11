@@ -1,0 +1,10 @@
+# m13-generalization · demo-building / v3 / gpt-6-luna / multiple-or-unrecorded / edits
+
+[Experiment image index](README.md) · [M13 Experiment Report](../../../M13_EXPERIMENT_REPORT.md) · [Architectural 3Dgs Dataset](../../../ARCHITECTURAL_3DGS_DATASET.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![demo building Luna V3 + SAM diff](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/046211178d56/demo-building_Luna%20V3_diff.png)](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/046211178d56/demo-building_Luna%20V3_diff.png) | demo building Luna V3 + SAM diff<br><code>outputs/reports/m13-generalization/tiles/demo-building_Luna V3 + SAM_diff.png</code><br>exact duplicate |
+| [![demo building Luna V3 + SAM iso diff](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/8992c8e9052a/demo-building_Luna%20V3_iso_diff.png)](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/8992c8e9052a/demo-building_Luna%20V3_iso_diff.png) | demo building Luna V3 + SAM iso diff<br><code>outputs/reports/m13-generalization/tiles/demo-building_Luna V3 + SAM_iso_diff.png</code><br>exact duplicate |
+| [![demo building Luna V3 diff](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/046211178d56/demo-building_Luna%20V3_diff.png)](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/046211178d56/demo-building_Luna%20V3_diff.png) | demo building Luna V3 diff<br><code>outputs/reports/m13-generalization/tiles/demo-building_Luna V3_diff.png</code><br>uploaded |
+| [![demo building Luna V3 iso diff](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/8992c8e9052a/demo-building_Luna%20V3_iso_diff.png)](../../media/m13-generalization/demo-building/v3/luna/multiple-or-unrecorded/edits/8992c8e9052a/demo-building_Luna%20V3_iso_diff.png) | demo building Luna V3 iso diff<br><code>outputs/reports/m13-generalization/tiles/demo-building_Luna V3_iso_diff.png</code><br>uploaded |

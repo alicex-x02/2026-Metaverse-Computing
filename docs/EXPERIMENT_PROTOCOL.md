@@ -1,5 +1,11 @@
 # Reality2Craft 실험 프로토콜
 
+## 시각 결과 공개
+
+완료한 모든 실험은 결과 이미지, 진단 이미지, 정량 그림, 실패 사례, 그리고 확보한 실제 Minecraft 스크린샷을 [공개 이미지 아카이브](results/README.md)에 색인한다. 코드·지표·보고서와 함께 커밋하고 GitHub로 푸시하며, `main` 브랜치의 파일과 Markdown·직접 이미지 링크를 확인한다. 원본은 보존하고, 중복은 SHA-256으로 연결한다. 공개할 수 없는 자료는 원본 상대 경로와 사유를 기록한다. GitHub에서 시각 결과를 확인할 수 있어야 실험 문서화가 완료된다. [저장소 작업 규칙](../AGENTS.md)
+
+기존 결과를 보관할 때는 `reality2craft` 환경에서 `python -m scripts.archive_experiment_images build`를 실행하고, 생성된 `docs/results/image-index.tsv`와 `excluded-images.tsv`를 검토한다. `python -m scripts.archive_experiment_images verify`로 해시·갤러리 링크를 검사한 뒤 의도한 아카이브와 실험 코드·보고서만 스테이징한다. 기존 `data/`와 `outputs/` 무시 규칙은 그대로 사용한다.
+
 ## A · 모델 선정
 
 모델 선정용 장면은 최종 평가용 장면과 분리합니다. Scene Registry의 `metadata.evaluation_split`은 메타데이터이며 실제 장면 선정은 matrix 설정에서 결정합니다. 선정 실행에서는 하나의 Agent 구현과 같은 초기 NPZ SHA-256, 사진·카메라 입력, 편집 도구, 작업 목표 및 사전에 정한 반복·예산으로 모델 profile만 바꿉니다. 사용할 수 있다고 검증한 모델만 등록합니다.

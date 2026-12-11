@@ -1,0 +1,12 @@
+# agent-v6-1 · demo-building / v6-1 / unrecorded / 64 / views
+
+[Experiment image index](README.md) · [Agent V6 1 Experiment](../../../AGENT_V6_1_EXPERIMENT.md) · [Agent V6 1 Failure Analysis](../../../AGENT_V6_1_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![V6.1 Full front](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/f66a68d12616/V6.1%20Full-front.png)](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/f66a68d12616/V6.1%20Full-front.png) | V6.1 Full front<br><code>outputs/reports/agent-v6-1/tiles/V6.1 Full-front.png</code><br>uploaded |
+| [![V6.1 Geometry Only back](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/dc36bbced50a/V6.1%20Geometry%20Only-back.png)](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/dc36bbced50a/V6.1%20Geometry%20Only-back.png) | V6.1 Geometry Only back<br><code>outputs/reports/agent-v6-1/tiles/V6.1 Geometry Only-back.png</code><br>uploaded |
+| [![V6.1 Geometry Only front](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/2778751c7ce5/V6.1%20Geometry%20Only-front.png)](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/2778751c7ce5/V6.1%20Geometry%20Only-front.png) | V6.1 Geometry Only front<br><code>outputs/reports/agent-v6-1/tiles/V6.1 Geometry Only-front.png</code><br>uploaded |
+| [![right](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/4bccc1240aba/right.png)](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/4bccc1240aba/right.png) | right<br><code>outputs/reports/agent-v6-1/verification_resume/runs/m18-v61-full-261208T004122Z-bcfd9acf/iteration_004/registered_parents/right.png</code><br>exact duplicate |
+| [![top](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/3c3e6c5db3ad/top.png)](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/3c3e6c5db3ad/top.png) | top<br><code>outputs/reports/agent-v6-1/verification_resume/runs/m18-v61-full-261208T004122Z-bcfd9acf/iteration_004/registered_parents/top.png</code><br>exact duplicate |
+| [![top](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/3c3e6c5db3ad/top.png)](../../media/agent-v6-1/demo-building/v6-1/unrecorded/64/views/3c3e6c5db3ad/top.png) | top<br><code>outputs/reports/agent-v6-1/verification_resume/runs/m18-v61-full-261208T004122Z-bcfd9acf/iteration_005/registered_parents/top.png</code><br>exact duplicate |

@@ -1,0 +1,12 @@
+# agent-v6 · demo-building / v6 / unrecorded / 64 / detail
+
+[Experiment image index](README.md) · [Agent V6 Experiment](../../../AGENT_V6_EXPERIMENT.md) · [Agent V6 Failure Analysis](../../../AGENT_V6_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![raised roof](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/63c5957e5d75/raised_roof.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/63c5957e5d75/raised_roof.png) | raised roof<br><code>outputs/reports/agent-v6/runs/m17-v6-boxes-261207T062505Z-b7952b5a/iteration_002/registered_parents/raised_roof.png</code><br>uploaded |
+| [![raised roof](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/63c5957e5d75/raised_roof.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/63c5957e5d75/raised_roof.png) | raised roof<br><code>outputs/reports/agent-v6/runs/m17-v6-mobilesam-261207T062525Z-26ba4e13/iteration_002/registered_parents/raised_roof.png</code><br>exact duplicate |
+| [![detail main roof After](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/4cdf89165932/detail-main_roof-After.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/4cdf89165932/detail-main_roof-After.png) | detail main roof After<br><code>outputs/reports/agent-v6/tiles/detail-main_roof-After.png</code><br>uploaded |
+| [![detail main roof Before](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/c9a251694715/detail-main_roof-Before.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/c9a251694715/detail-main_roof-Before.png) | detail main roof Before<br><code>outputs/reports/agent-v6/tiles/detail-main_roof-Before.png</code><br>uploaded |
+| [![detail raised roof After](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/f0d5a47e3214/detail-raised_roof-After.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/f0d5a47e3214/detail-raised_roof-After.png) | detail raised roof After<br><code>outputs/reports/agent-v6/tiles/detail-raised_roof-After.png</code><br>uploaded |
+| [![detail raised roof Before](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/851dd55fb2c5/detail-raised_roof-Before.png)](../../media/agent-v6/demo-building/v6/unrecorded/64/detail/851dd55fb2c5/detail-raised_roof-Before.png) | detail raised roof Before<br><code>outputs/reports/agent-v6/tiles/detail-raised_roof-Before.png</code><br>uploaded |

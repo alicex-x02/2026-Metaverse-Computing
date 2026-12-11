@@ -33,3 +33,9 @@ Ten PNGs, the ablation data, run index and deployment index are under `outputs/r
 - `m18-v61-full-261208T003935Z-7a793545/building.schem`
 
 The checkpoint chains and selected schematics were reloaded and compared against recorded edits and protection masks. All three artifacts passed the existing Minecraft deployment catalog. All ten PNGs could be decoded. The full pytest suite passed 121 tests and Ruff passed. The historical audit verified 36 artifact hashes alongside the selected V6 checkpoint and frozen masks. Gameplay remains untested. The publisher image in the comparison has an unknown camera pose.
+
+## GitHub image archive
+
+![final comparison](results/media/agent-v6-1/demo-building/v6-1/unrecorded/64/comparison/a8d1e39af3a9/final_comparison.png)
+
+[All archived images for this experiment](results/galleries/agent-v6-1/README.md) · [Source credits](results/CREDITS.md)

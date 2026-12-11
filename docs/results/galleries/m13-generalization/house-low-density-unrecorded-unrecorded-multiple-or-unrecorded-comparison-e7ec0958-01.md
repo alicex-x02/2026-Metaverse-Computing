@@ -1,0 +1,9 @@
+# m13-generalization · house-low-density / unrecorded / unrecorded / multiple-or-unrecorded / comparison
+
+[Experiment image index](README.md) · [M13 Experiment Report](../../../M13_EXPERIMENT_REPORT.md) · [Architectural 3Dgs Dataset](../../../ARCHITECTURAL_3DGS_DATASET.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![house low density component material comparison](../../media/m13-generalization/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/comparison/88cc4141cbfa/house-low-density_component_material_comparison.png)](../../media/m13-generalization/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/comparison/88cc4141cbfa/house-low-density_component_material_comparison.png) | house low density component material comparison<br><code>outputs/reports/m13-generalization/house-low-density_component_material_comparison.png</code><br>uploaded |
+| [![house low density functional comparison](../../media/m13-generalization/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/comparison/865049ef0376/house-low-density_functional_comparison.png)](../../media/m13-generalization/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/comparison/865049ef0376/house-low-density_functional_comparison.png) | house low density functional comparison<br><code>outputs/reports/m13-generalization/house-low-density_functional_comparison.png</code><br>uploaded |
+| [![house low density method comparison](../../media/m13-generalization/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/comparison/fec016fc99d7/house-low-density_method_comparison.png)](../../media/m13-generalization/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/comparison/fec016fc99d7/house-low-density_method_comparison.png) | house low density method comparison<br><code>outputs/reports/m13-generalization/house-low-density_method_comparison.png</code><br>uploaded |

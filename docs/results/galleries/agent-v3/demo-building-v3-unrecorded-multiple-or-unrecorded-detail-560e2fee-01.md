@@ -1,0 +1,12 @@
+# agent-v3 · demo-building / v3 / unrecorded / multiple-or-unrecorded / detail
+
+[Experiment image index](README.md) · [Agent V3 Experiment](../../../AGENT_V3_EXPERIMENT.md) · [Agent V3 Generalization](../../../AGENT_V3_GENERALIZATION.md) · [Agent V3 Failure Analysis](../../../AGENT_V3_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![main roof After](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/291abcb2ea02/main_roof_After.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/291abcb2ea02/main_roof_After.png) | main roof After<br><code>outputs/reports/agent-v3/tiles/main_roof_After.png</code><br>uploaded |
+| [![main roof Before](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/38a63fa8d59a/main_roof_Before.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/38a63fa8d59a/main_roof_Before.png) | main roof Before<br><code>outputs/reports/agent-v3/tiles/main_roof_Before.png</code><br>uploaded |
+| [![main roof histogram](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/0a75ae5300c8/main_roof_histogram.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/0a75ae5300c8/main_roof_histogram.png) | main roof histogram<br><code>outputs/reports/agent-v3/tiles/main_roof_histogram.png</code><br>uploaded |
+| [![raised roof After](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/abd311f3db4c/raised_roof_After.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/abd311f3db4c/raised_roof_After.png) | raised roof After<br><code>outputs/reports/agent-v3/tiles/raised_roof_After.png</code><br>uploaded |
+| [![raised roof Before](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/5e7326825578/raised_roof_Before.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/5e7326825578/raised_roof_Before.png) | raised roof Before<br><code>outputs/reports/agent-v3/tiles/raised_roof_Before.png</code><br>uploaded |
+| [![raised roof histogram](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/7b402734a8f7/raised_roof_histogram.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/detail/7b402734a8f7/raised_roof_histogram.png) | raised roof histogram<br><code>outputs/reports/agent-v3/tiles/raised_roof_histogram.png</code><br>uploaded |
