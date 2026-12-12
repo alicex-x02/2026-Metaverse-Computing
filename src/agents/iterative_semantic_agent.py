@@ -36,7 +36,7 @@ from src.agents.refinement_v5 import (
 )
 from src.agents.semantic_v4 import Intent, Localization, material_candidates
 from src.experiments.artifacts import load_json, object_hash, sha256_file, write_json
-from src.experiments.budget import M21_PHASE
+from src.experiments.budget import M21_PHASE, M22_PHASE
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult, StrictConfig
 from src.geometry.editing_preview import render_view
@@ -113,6 +113,7 @@ class IterativeAgent(FunctionalAgent):
         self.limits = read_yaml(context.root / self.opts["component_policy"])
         self.references = self.references[:1]
         self.fixed_geometry = context.budget_phase == M21_PHASE
+        self.restrict_functional = self.fixed_geometry or context.budget_phase == M22_PHASE
         if self.fixed_geometry:
             for key in ("max_per_component", "max_material_total"):
                 self.limits[key] = SpatialScale(2).area(self.limits[key])
@@ -131,6 +132,17 @@ class IterativeAgent(FunctionalAgent):
                 "policy": cfg["policy_sha256"], "component_policy": sha256_file(self.context.root / self.opts["component_policy"])}
 
     def source(self):
+        if self.context.budget_phase == M22_PHASE:
+            index = self.context.root/'outputs/reports/m22-generalization/experiment_matrix.json'
+            rows = load_json(index)
+            prior = next(row for row in rows if row['scene'] == self.context.scene.scene_id and row['method'] == 'v4')
+            archive = Path(prior['run'])
+            identity = load_json(archive/'shared_evidence.json')
+            actual = (sha256_file(self.context.working_input/'block_data.npz'),
+                      [sha256_file(path) for path in self.references], self.context.model.model_id)
+            if (identity['initial_sha256'], identity['reference_sha256'], identity['model']) != actual:
+                raise ValueError('M-22 V5 requires scene-specific V4 perception on the exact Baseline.')
+            return archive/'component_registry.json'
         if shared := self.context.config.shared_perception:
             folder = self.context.root / shared
             identity = load_json(folder / "perception_manifest.json")
@@ -374,7 +386,7 @@ class IterativeAgent(FunctionalAgent):
         self.reference = image_input(self.references[0])
         ceiling = self.context.config.max_iterations or self.opts["max_iterations"]
         policy = EditPolicy.model_validate({**read_yaml(self.context.root / self.opts["policy"]),
-                                            "max_output_tokens": (self.context.model.max_output_tokens if self.fixed_geometry
+                                            "max_output_tokens": (self.context.model.max_output_tokens if self.restrict_functional
                                                                   else self.opts["output_token_ceiling"]),
                                             "max_requests": 8 * ceiling})
         self.decision = LiveDecision(self.context, policy, self.output)
@@ -481,7 +493,7 @@ class IterativeAgent(FunctionalAgent):
                          "verified_opening": bool((region["opening"] or {}).get("verified"))}
                    for key, region in grounded.items()}
         ready = {key: row for key, row in options.items() if (row["editable_cells"] or row["verified_opening"])
-                 and (not self.fixed_geometry or memory["semantic"][key]["semantic_type"] not in OPENINGS)}
+                 and (not self.restrict_functional or memory["semantic"][key]["semantic_type"] not in OPENINGS)}
         proposed = self.ask(number, "component_planning", EditPlan, {
             "grounded": ready, "memory": retrieve(memory, list(ready)),
             "previous_critic": memory["evaluation"][-1].get("critic") if memory["evaluation"] else None,
@@ -490,7 +502,7 @@ class IterativeAgent(FunctionalAgent):
         self.editor.blocks = tx.blocks
         navigation = self._navigate()
         envelope = self.editor.inside
-        interior_cells = set() if self.fixed_geometry else set(map(tuple, np.argwhere(envelope.removal).tolist()))
+        interior_cells = set() if self.restrict_functional else set(map(tuple, np.argwhere(envelope.removal).tolist()))
         interior = tx.hollow(interior_cells,
                              protected | set(map(tuple, np.argwhere(envelope.protected).tolist())),
                              navigation["entrances"], data.dimensions, policy.max_interior_removed)

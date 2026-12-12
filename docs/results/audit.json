@@ -1,16 +1,17 @@
 {
-  "discovered": 6265,
-  "published_unique": 3742,
-  "published_bytes": 660942920,
+  "discovered": 7705,
+  "published_unique": 4274,
+  "published_bytes": 697677516,
   "largest_published_bytes": 4848846,
   "statuses": {
-    "uploaded": 3742,
-    "exact duplicate": 2272,
-    "excluded": 251
+    "already published": 1000,
+    "uploaded": 3996,
+    "exact duplicate": 2360,
+    "excluded": 349
   },
   "excluded_by_reason": {
+    "Contains extracted Minecraft game textures or directly composited copies of those assets.": 143,
     "Encoded 3DGS/SOG model attribute data. Outside the visual experiment archive.": 98,
-    "Contains extracted Minecraft game textures or directly composited copies of those assets.": 45,
     "Vendored dependency, package sample, or cache image. Outside Reality2Craft experimental results.": 108
   }
 }

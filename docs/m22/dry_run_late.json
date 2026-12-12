@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "method": "v6",
+      "ceiling_input_tokens": 14000,
+      "ceiling_output_tokens": 2600,
+      "max_http_requests_per_scene": 2,
+      "upper_usd_per_scene": 0.00528
+    },
+    {
+      "method": "v6.1",
+      "ceiling_input_tokens": 14000,
+      "ceiling_output_tokens": 2000,
+      "max_http_requests_per_scene": 2,
+      "upper_usd_per_scene": 0.00495
+    },
+    {
+      "method": "v6.2",
+      "ceiling_input_tokens": 14000,
+      "ceiling_output_tokens": 4000,
+      "max_http_requests_per_scene": 2,
+      "upper_usd_per_scene": 0.006050000000000001
+    }
+  ],
+  "late_ceiling_usd": 0.06512,
+  "all_new_conditions_ceiling_usd": 0.9671200000000001
+}

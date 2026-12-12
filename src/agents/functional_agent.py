@@ -36,7 +36,7 @@ from src.agents.semantic_editing import (
     validate_observation_evidence,
 )
 from src.experiments.artifacts import write_json
-from src.experiments.budget import M16_PHASES, MODELS, BudgetLedger
+from src.experiments.budget import M16_PHASES, M22_PHASE, MODELS, BudgetLedger
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult, MethodContext
 from src.geometry.block_observation import BlockGeometry, bounding_box
@@ -178,10 +178,14 @@ class LiveDecision:
             rows = self._rows()[offset:]
             observed = next((r["estimated_cost_usd"] for r in rows if r["endpoint"] == "responses"), None)
             counted = next((r["input_tokens"] for r in rows if r["endpoint"] == "responses.input_tokens.count"), None)
+            count_only = (measured_reservation and all(row["endpoint"] != "responses" for row in rows)
+                          or self.phase == M22_PHASE and len(rows) == 1
+                          and rows[0]["endpoint"] == "responses.input_tokens.count"
+                          and rows[0]["status"] == "budget_exceeded")
             actual = None
             if observed is not None and counted is not None:
                 actual = 1.1 * (observed + counted * count_rate / 1_000_000)
-            elif measured_reservation and counted is not None and all(row["endpoint"] != "responses" for row in rows):
+            elif counted is not None and count_only:
                 actual = 1.1 * counted * count_rate / 1_000_000
             if actual is not None:
                 self.reserved += actual - reserve
@@ -295,6 +299,12 @@ class FunctionalAgent:
     def _steps(self, stage: str, steps: list[Step]) -> None:
         for step in steps:
             if step.stage != stage:
+                continue
+            if self.context.budget_phase == M22_PHASE and step.command.tool in {
+                    'place_door', 'remove_door', 'place_window', 'replace_window_with_panes', 'place_stairs',
+                    'refine_staircase', 'place_slab', 'place_railing', 'hollow_interior', 'ensure_walkable_floor', 'carve_region'}:
+                self.attempts.append({'state': 'rejected', 'reason_code': 'm22_functional_exclusion',
+                                      'command': step.command.model_dump(mode='json')})
                 continue
             if len(self.editor.trace) >= self.editor.policy.max_tool_calls:
                 self.halt = "tool_call_limit"

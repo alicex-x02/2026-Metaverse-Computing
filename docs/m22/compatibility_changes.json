@@ -1,0 +1,11 @@
+{
+  "scope": "M-22 only. Prior checkpoints, images, model profiles and method defaults remain in place.",
+  "input": "Read signed scene/cache descriptors and require the original CPU R64 Baseline, reference SHA-256, PLY SHA-256 and Luna profile.",
+  "v1_v2": "Use the actual live routes and historical risk policy. Existing tool dispatch rejects new functional reconstruction in M-22.",
+  "v4": "Load scene-specific shared evidence. Use visible registered 2D boxes and the existing V3 surface-support intersection. Omit the legacy diagnostic SAM admission gate. Keep the original first Spandet attempt as supplementary.",
+  "v5": "Verify V4 perception matches baseline, Luna and the exact reference. Reuse the original iterative checkpoints and rollback. Unsupported opening edits are disabled for M-22. The historical Spandet V5 input registry matches the strict V4 pass byte for byte.",
+  "v6": "Require scene-specific first V5 grounded checkpoint. Retain the same reference prompt, six-block candidate palette, validation and original Boxes mask completion. Missing roles are deferred.",
+  "v6_1": "Use a scene's verified V6 mask seal, preserve original material transaction, and treat optional elevated/steep roles as deferred when unobserved. Visible publisher photo crops use the original luminance trimming. Generalization names do not assume a tower or spire.",
+  "v6_2": "Reuse signed Java 1.19.2 palette and texture statistics. Allow separate component groups with existing CIEDE2000, face texture, suitability and shortlist validators. Assign only roles with both reviewed photo surfaces and editable frozen masks. The photo annotations do not generate voxel masks.",
+  "deployment": "Reuse guarded GDMC tiled deployment and the offline Anvil readback. Keep M-20/M-21 separated from M-22 pads and deduplicate verified state payloads."
+}

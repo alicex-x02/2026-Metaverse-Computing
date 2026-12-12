@@ -1,0 +1,897 @@
+{
+  "m20": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "baseline": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 1335,
+          "minecraft:bricks": 860,
+          "minecraft:smooth_stone": 1786,
+          "minecraft:stone_bricks": 511,
+          "minecraft:white_concrete": 1674,
+          "minecraft:light_gray_concrete": 111,
+          "minecraft:polished_andesite": 422,
+          "minecraft:glass": 1182,
+          "minecraft:oak_planks": 91
+        },
+        "expected": 7972
+      },
+      "v3-geometry": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 736,
+          "minecraft:smooth_stone": 820,
+          "minecraft:white_concrete": 678,
+          "minecraft:polished_andesite": 1190,
+          "minecraft:glass": 746,
+          "minecraft:light_gray_concrete": 45,
+          "minecraft:bricks": 3155,
+          "minecraft:oak_planks": 91,
+          "minecraft:stone_bricks": 511
+        },
+        "expected": 7972
+      },
+      "v5-luna": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 736,
+          "minecraft:bricks": 3155,
+          "minecraft:smooth_stone": 820,
+          "minecraft:white_concrete": 678,
+          "minecraft:polished_andesite": 361,
+          "minecraft:oak_planks": 91,
+          "minecraft:stone_bricks": 511,
+          "minecraft:light_gray_concrete": 874,
+          "minecraft:glass": 746
+        },
+        "expected": 7972
+      },
+      "v6-boxes": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 542,
+          "minecraft:white_concrete": 1699,
+          "minecraft:smooth_stone": 732,
+          "minecraft:polished_andesite": 362,
+          "minecraft:glass": 275,
+          "minecraft:light_gray_concrete": 24,
+          "minecraft:bricks": 4158,
+          "minecraft:stone_bricks": 169,
+          "minecraft:oak_planks": 11
+        },
+        "expected": 7972
+      },
+      "v61-full": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 536,
+          "minecraft:bricks": 4028,
+          "minecraft:smooth_stone": 686,
+          "minecraft:white_concrete": 2174,
+          "minecraft:polished_andesite": 123,
+          "minecraft:glass": 228,
+          "minecraft:light_gray_concrete": 24,
+          "minecraft:stone_bricks": 162,
+          "minecraft:oak_planks": 11
+        },
+        "expected": 7972
+      },
+      "v62-full": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 536,
+          "minecraft:smooth_stone": 686,
+          "minecraft:white_concrete": 385,
+          "minecraft:polished_andesite": 123,
+          "minecraft:glass": 228,
+          "minecraft:light_gray_concrete": 24,
+          "minecraft:bricks": 4028,
+          "minecraft:clay": 1789,
+          "minecraft:stone_bricks": 162,
+          "minecraft:oak_planks": 11
+        },
+        "expected": 7972
+      },
+      "v5-astra": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 736,
+          "minecraft:bricks": 3155,
+          "minecraft:smooth_stone": 820,
+          "minecraft:white_concrete": 678,
+          "minecraft:polished_andesite": 361,
+          "minecraft:oak_planks": 91,
+          "minecraft:light_gray_concrete": 874,
+          "minecraft:stone_bricks": 511,
+          "minecraft:glass": 746
+        },
+        "expected": 7972
+      },
+      "v6-sam": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 542,
+          "minecraft:white_concrete": 1699,
+          "minecraft:smooth_stone": 732,
+          "minecraft:polished_andesite": 362,
+          "minecraft:glass": 275,
+          "minecraft:light_gray_concrete": 24,
+          "minecraft:bricks": 4158,
+          "minecraft:stone_bricks": 169,
+          "minecraft:oak_planks": 11
+        },
+        "expected": 7972
+      },
+      "v62-color": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 536,
+          "minecraft:bricks": 197,
+          "minecraft:smooth_stone": 366,
+          "minecraft:white_terracotta": 320,
+          "minecraft:white_concrete": 385,
+          "minecraft:polished_andesite": 123,
+          "minecraft:glass": 228,
+          "minecraft:waxed_exposed_copper": 3831,
+          "minecraft:clay": 1789,
+          "minecraft:stone_bricks": 162,
+          "minecraft:light_gray_concrete": 24,
+          "minecraft:oak_planks": 11
+        },
+        "expected": 7972
+      },
+      "v62-semantic": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 536,
+          "minecraft:smooth_stone": 686,
+          "minecraft:white_concrete": 385,
+          "minecraft:glass": 228,
+          "minecraft:bricks": 4028,
+          "minecraft:polished_andesite": 123,
+          "minecraft:light_gray_concrete": 24,
+          "minecraft:clay": 1789,
+          "minecraft:stone_bricks": 162,
+          "minecraft:oak_planks": 11
+        },
+        "expected": 7972
+      }
+    }
+  },
+  "m21": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "baseline-r64": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 1335,
+          "minecraft:smooth_stone": 1786,
+          "minecraft:stone_bricks": 511,
+          "minecraft:white_concrete": 1674,
+          "minecraft:bricks": 860,
+          "minecraft:polished_andesite": 422,
+          "minecraft:light_gray_concrete": 111,
+          "minecraft:glass": 1182,
+          "minecraft:oak_planks": 91
+        },
+        "expected": 7972
+      },
+      "baseline-r128": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 29979,
+        "materials": {
+          "minecraft:iron_block": 7124,
+          "minecraft:smooth_stone": 5908,
+          "minecraft:polished_andesite": 1458,
+          "minecraft:white_concrete": 5613,
+          "minecraft:glass": 4041,
+          "minecraft:bricks": 3022,
+          "minecraft:stone_bricks": 1923,
+          "minecraft:light_gray_concrete": 403,
+          "minecraft:oak_planks": 487
+        },
+        "expected": 29979
+      },
+      "v62-r64": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 536,
+          "minecraft:smooth_stone": 686,
+          "minecraft:white_concrete": 385,
+          "minecraft:polished_andesite": 123,
+          "minecraft:glass": 228,
+          "minecraft:bricks": 4028,
+          "minecraft:stone_bricks": 162,
+          "minecraft:light_gray_concrete": 24,
+          "minecraft:clay": 1789,
+          "minecraft:oak_planks": 11
+        },
+        "expected": 7972
+      },
+      "v62-r128": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 29979,
+        "materials": {
+          "minecraft:iron_block": 2412,
+          "minecraft:smooth_stone": 2742,
+          "minecraft:white_concrete": 1323,
+          "minecraft:polished_andesite": 652,
+          "minecraft:glass": 1600,
+          "minecraft:bricks": 14016,
+          "minecraft:light_gray_concrete": 89,
+          "minecraft:stone_bricks": 846,
+          "minecraft:oak_planks": 61,
+          "minecraft:clay": 6238
+        },
+        "expected": 29979
+      }
+    }
+  },
+  "demo-building-gallery-1": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v2": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 1331,
+          "minecraft:smooth_stone": 1780,
+          "minecraft:stone_bricks": 488,
+          "minecraft:white_concrete": 1670,
+          "minecraft:bricks": 907,
+          "minecraft:polished_andesite": 412,
+          "minecraft:light_gray_concrete": 111,
+          "minecraft:glass": 1182,
+          "minecraft:oak_planks": 91
+        },
+        "expected": 7972
+      },
+      "v4": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 7972,
+        "materials": {
+          "minecraft:iron_block": 875,
+          "minecraft:smooth_stone": 1257,
+          "minecraft:white_concrete": 1093,
+          "minecraft:polished_andesite": 1251,
+          "minecraft:glass": 750,
+          "minecraft:light_gray_concrete": 78,
+          "minecraft:bricks": 2066,
+          "minecraft:oak_planks": 91,
+          "minecraft:stone_bricks": 511
+        },
+        "expected": 7972
+      }
+    }
+  },
+  "spandet-kirke-gallery-0": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "baseline": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 8627,
+        "materials": {
+          "minecraft:polished_andesite": 932,
+          "minecraft:white_concrete": 1332,
+          "minecraft:smooth_stone": 1758,
+          "minecraft:iron_block": 1267,
+          "minecraft:oak_planks": 95,
+          "minecraft:light_gray_concrete": 309,
+          "minecraft:bricks": 822,
+          "minecraft:stone_bricks": 1805,
+          "minecraft:glass": 307
+        },
+        "expected": 8627
+      },
+      "v3": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 8627,
+        "materials": {
+          "minecraft:polished_andesite": 1235,
+          "minecraft:white_concrete": 1297,
+          "minecraft:smooth_stone": 1562,
+          "minecraft:iron_block": 1247,
+          "minecraft:oak_planks": 95,
+          "minecraft:light_gray_concrete": 307,
+          "minecraft:bricks": 822,
+          "minecraft:stone_bricks": 1805,
+          "minecraft:glass": 257
+        },
+        "expected": 8627
+      }
+    }
+  },
+  "spandet-kirke-gallery-1": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v4": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 8627,
+        "materials": {
+          "minecraft:polished_andesite": 1113,
+          "minecraft:white_concrete": 1921,
+          "minecraft:smooth_stone": 1363,
+          "minecraft:light_gray_concrete": 284,
+          "minecraft:bricks": 822,
+          "minecraft:iron_block": 963,
+          "minecraft:stone_bricks": 1805,
+          "minecraft:glass": 261,
+          "minecraft:oak_planks": 95
+        },
+        "expected": 8627
+      }
+    }
+  },
+  "spandet-kirke-gallery-2": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v6.1": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 8627,
+        "materials": {
+          "minecraft:polished_andesite": 813,
+          "minecraft:white_concrete": 4132,
+          "minecraft:smooth_stone": 1436,
+          "minecraft:iron_block": 219,
+          "minecraft:bricks": 534,
+          "minecraft:light_gray_concrete": 219,
+          "minecraft:stone_bricks": 1059,
+          "minecraft:glass": 127,
+          "minecraft:oak_planks": 88
+        },
+        "expected": 8627
+      }
+    }
+  },
+  "spandet-kirke-gallery-3": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v6": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 8627,
+        "materials": {
+          "minecraft:polished_andesite": 624,
+          "minecraft:white_concrete": 4132,
+          "minecraft:smooth_stone": 1436,
+          "minecraft:bricks": 534,
+          "minecraft:iron_block": 219,
+          "minecraft:light_gray_concrete": 219,
+          "minecraft:oak_planks": 88,
+          "minecraft:stone_bricks": 1248,
+          "minecraft:glass": 127
+        },
+        "expected": 8627
+      }
+    }
+  },
+  "museum-school-house-gallery-0": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "baseline": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 22938,
+        "materials": {
+          "minecraft:bricks": 6344,
+          "minecraft:stone_bricks": 4014,
+          "minecraft:polished_andesite": 1674,
+          "minecraft:smooth_stone": 4546,
+          "minecraft:glass": 771,
+          "minecraft:light_gray_concrete": 1291,
+          "minecraft:iron_block": 2316,
+          "minecraft:white_concrete": 1692,
+          "minecraft:oak_planks": 290
+        },
+        "expected": 22938
+      },
+      "v3": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 22938,
+        "materials": {
+          "minecraft:bricks": 6344,
+          "minecraft:stone_bricks": 4014,
+          "minecraft:polished_andesite": 1518,
+          "minecraft:smooth_stone": 4265,
+          "minecraft:white_concrete": 1596,
+          "minecraft:light_gray_concrete": 2107,
+          "minecraft:glass": 660,
+          "minecraft:oak_planks": 290,
+          "minecraft:iron_block": 2144
+        },
+        "expected": 22938
+      }
+    }
+  },
+  "museum-school-house-gallery-1": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v2": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 22938,
+        "materials": {
+          "minecraft:bricks": 6280,
+          "minecraft:stone_bricks": 3843,
+          "minecraft:polished_andesite": 1988,
+          "minecraft:smooth_stone": 4511,
+          "minecraft:white_concrete": 1692,
+          "minecraft:light_gray_concrete": 1290,
+          "minecraft:glass": 742,
+          "minecraft:oak_planks": 289,
+          "minecraft:iron_block": 2303
+        },
+        "expected": 22938
+      },
+      "v4": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 22938,
+        "materials": {
+          "minecraft:bricks": 6344,
+          "minecraft:stone_bricks": 4014,
+          "minecraft:polished_andesite": 2404,
+          "minecraft:smooth_stone": 4265,
+          "minecraft:light_gray_concrete": 1221,
+          "minecraft:glass": 660,
+          "minecraft:iron_block": 2144,
+          "minecraft:white_concrete": 1596,
+          "minecraft:oak_planks": 290
+        },
+        "expected": 22938
+      }
+    }
+  },
+  "museum-school-house-gallery-2": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v6": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 22938,
+        "materials": {
+          "minecraft:bricks": 3180,
+          "minecraft:stone_bricks": 1809,
+          "minecraft:polished_andesite": 4700,
+          "minecraft:smooth_stone": 1587,
+          "minecraft:light_gray_concrete": 548,
+          "minecraft:glass": 321,
+          "minecraft:white_concrete": 9774,
+          "minecraft:iron_block": 878,
+          "minecraft:oak_planks": 141
+        },
+        "expected": 22938
+      },
+      "v6.2": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 22938,
+        "materials": {
+          "minecraft:bricks": 3180,
+          "minecraft:stone_bricks": 1809,
+          "minecraft:polished_andesite": 645,
+          "minecraft:smooth_stone": 1587,
+          "minecraft:glass": 321,
+          "minecraft:light_gray_concrete": 548,
+          "minecraft:white_concrete": 9774,
+          "minecraft:iron_block": 878,
+          "minecraft:andesite": 4055,
+          "minecraft:oak_planks": 141
+        },
+        "expected": 22938
+      }
+    }
+  },
+  "house-low-density-gallery-0": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "baseline": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 23880,
+        "materials": {
+          "minecraft:iron_block": 2754,
+          "minecraft:oak_planks": 1397,
+          "minecraft:bricks": 9333,
+          "minecraft:polished_andesite": 1102,
+          "minecraft:light_gray_concrete": 1837,
+          "minecraft:smooth_stone": 3324,
+          "minecraft:white_concrete": 2068,
+          "minecraft:stone_bricks": 2026,
+          "minecraft:glass": 39
+        },
+        "expected": 23880
+      },
+      "v3": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 23880,
+        "materials": {
+          "minecraft:iron_block": 2670,
+          "minecraft:oak_planks": 1397,
+          "minecraft:bricks": 9333,
+          "minecraft:light_gray_concrete": 1803,
+          "minecraft:smooth_stone": 3273,
+          "minecraft:white_concrete": 2257,
+          "minecraft:polished_andesite": 1082,
+          "minecraft:stone_bricks": 2026,
+          "minecraft:glass": 39
+        },
+        "expected": 23880
+      }
+    }
+  },
+  "house-low-density-gallery-1": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v5": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 23880,
+        "materials": {
+          "minecraft:iron_block": 2616,
+          "minecraft:oak_planks": 1397,
+          "minecraft:bricks": 9554,
+          "minecraft:light_gray_concrete": 1744,
+          "minecraft:smooth_stone": 3223,
+          "minecraft:white_concrete": 2213,
+          "minecraft:polished_andesite": 1070,
+          "minecraft:stone_bricks": 2026,
+          "minecraft:glass": 37
+        },
+        "expected": 23880
+      },
+      "v6": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 23880,
+        "materials": {
+          "minecraft:iron_block": 2119,
+          "minecraft:oak_planks": 1259,
+          "minecraft:bricks": 8685,
+          "minecraft:light_gray_concrete": 1579,
+          "minecraft:smooth_stone": 2956,
+          "minecraft:white_concrete": 4490,
+          "minecraft:polished_andesite": 945,
+          "minecraft:stone_bricks": 1812,
+          "minecraft:glass": 35
+        },
+        "expected": 23880
+      }
+    }
+  },
+  "house-low-density-gallery-2": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v6.1": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 23880,
+        "materials": {
+          "minecraft:iron_block": 2119,
+          "minecraft:oak_planks": 1259,
+          "minecraft:bricks": 7954,
+          "minecraft:light_gray_concrete": 1579,
+          "minecraft:smooth_stone": 3687,
+          "minecraft:white_concrete": 4490,
+          "minecraft:polished_andesite": 945,
+          "minecraft:stone_bricks": 1812,
+          "minecraft:glass": 35
+        },
+        "expected": 23880
+      },
+      "v6.2": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 23880,
+        "materials": {
+          "minecraft:iron_block": 2119,
+          "minecraft:oak_planks": 1259,
+          "minecraft:light_gray_concrete": 1579,
+          "minecraft:smooth_stone": 2956,
+          "minecraft:bricks": 7954,
+          "minecraft:polished_andesite": 945,
+          "minecraft:white_concrete": 4490,
+          "minecraft:white_terracotta": 731,
+          "minecraft:stone_bricks": 1812,
+          "minecraft:glass": 35
+        },
+        "expected": 23880
+      }
+    }
+  },
+  "exterior-capture-house-gallery-0": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "baseline": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 56354,
+        "materials": {
+          "minecraft:bricks": 51739,
+          "minecraft:light_gray_concrete": 602,
+          "minecraft:smooth_stone": 763,
+          "minecraft:white_concrete": 680,
+          "minecraft:iron_block": 227,
+          "minecraft:stone_bricks": 1458,
+          "minecraft:oak_planks": 37,
+          "minecraft:polished_andesite": 210,
+          "minecraft:glass": 638
+        },
+        "expected": 56354
+      },
+      "v3": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 56354,
+        "materials": {
+          "minecraft:bricks": 51739,
+          "minecraft:light_gray_concrete": 339,
+          "minecraft:oak_planks": 37,
+          "minecraft:polished_andesite": 352,
+          "minecraft:white_concrete": 1301,
+          "minecraft:smooth_stone": 394,
+          "minecraft:iron_block": 96,
+          "minecraft:stone_bricks": 1458,
+          "minecraft:glass": 638
+        },
+        "expected": 56354
+      }
+    }
+  },
+  "exterior-capture-house-gallery-1": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v4": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 56354,
+        "materials": {
+          "minecraft:bricks": 51739,
+          "minecraft:light_gray_concrete": 588,
+          "minecraft:white_concrete": 722,
+          "minecraft:stone_bricks": 1458,
+          "minecraft:glass": 638,
+          "minecraft:polished_andesite": 208,
+          "minecraft:smooth_stone": 747,
+          "minecraft:oak_planks": 37,
+          "minecraft:iron_block": 217
+        },
+        "expected": 56354
+      },
+      "v5": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 56354,
+        "materials": {
+          "minecraft:bricks": 51739,
+          "minecraft:white_concrete": 1305,
+          "minecraft:light_gray_concrete": 530,
+          "minecraft:smooth_stone": 408,
+          "minecraft:polished_andesite": 140,
+          "minecraft:iron_block": 99,
+          "minecraft:stone_bricks": 1458,
+          "minecraft:oak_planks": 37,
+          "minecraft:glass": 638
+        },
+        "expected": 56354
+      }
+    }
+  },
+  "exterior-capture-house-gallery-2": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v6": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 56354,
+        "materials": {
+          "minecraft:bricks": 32997,
+          "minecraft:white_concrete": 18947,
+          "minecraft:light_gray_concrete": 244,
+          "minecraft:oak_planks": 7,
+          "minecraft:smooth_stone": 163,
+          "minecraft:iron_block": 7,
+          "minecraft:polished_andesite": 59,
+          "minecraft:glass": 57,
+          "minecraft:stone_bricks": 3873
+        },
+        "expected": 56354
+      },
+      "v6.1": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 56354,
+        "materials": {
+          "minecraft:bricks": 32997,
+          "minecraft:light_gray_concrete": 244,
+          "minecraft:white_concrete": 18947,
+          "minecraft:oak_planks": 7,
+          "minecraft:smooth_stone": 163,
+          "minecraft:glass": 57,
+          "minecraft:polished_andesite": 3443,
+          "minecraft:iron_block": 7,
+          "minecraft:stone_bricks": 489
+        },
+        "expected": 56354
+      }
+    }
+  },
+  "exterior-capture-house-gallery-3": {
+    "source": "local-minecraft-save/Reality2Craft Experimen",
+    "conditions": {
+      "v6.2": {
+        "missing": 0,
+        "extra": 0,
+        "wrong_id": 0,
+        "wrong_state": 0,
+        "verified": true,
+        "occupied": 56354,
+        "materials": {
+          "minecraft:bricks": 32997,
+          "minecraft:white_concrete": 18947,
+          "minecraft:light_gray_concrete": 244,
+          "minecraft:oak_planks": 7,
+          "minecraft:smooth_stone": 163,
+          "minecraft:iron_block": 7,
+          "minecraft:polished_andesite": 59,
+          "minecraft:glass": 57,
+          "minecraft:stone_bricks": 489,
+          "minecraft:deepslate_tiles": 3384
+        },
+        "expected": 56354
+      }
+    }
+  }
+}

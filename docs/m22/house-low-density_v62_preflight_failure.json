@@ -1,0 +1,9 @@
+{
+  "scene": "house-low-density",
+  "method": "v6.2",
+  "resolution": 64,
+  "baseline_sha256": "5d466abcd016f7a9ddd412d5118e39c051dfac25084dd1720b453cb26bf53167",
+  "status": "failed",
+  "shared": "outputs/reports/m22-generalization/shared_late/house-low-density/v6.2-preflight-polygon-failure",
+  "reason": "TypeError: cannot unpack non-iterable int object"
+}

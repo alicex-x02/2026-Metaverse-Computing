@@ -1,0 +1,1297 @@
+{
+  "demo-building-gallery-0": {
+    "baseline": {
+      "center": [
+        688.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          656,
+          -60,
+          0
+        ],
+        [
+          719,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        688.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        737.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "baseline",
+        "v1"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v3": {
+      "center": [
+        804.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          772,
+          -60,
+          0
+        ],
+        [
+          835,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        804.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        853.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "v3"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "demo-building-gallery-1": {
+    "v2": {
+      "center": [
+        938.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          906,
+          -60,
+          0
+        ],
+        [
+          969,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        938.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        987.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "v2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v4": {
+      "center": [
+        1054.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          1022,
+          -60,
+          0
+        ],
+        [
+          1085,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        1054.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        1103.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "v4"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "demo-building-gallery-2": {
+    "v5": {
+      "center": [
+        1188.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          1156,
+          -60,
+          0
+        ],
+        [
+          1219,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        1188.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        1237.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "v5"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v6": {
+      "center": [
+        1304.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          1272,
+          -60,
+          0
+        ],
+        [
+          1335,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        1304.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        1353.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "v6"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "demo-building-gallery-3": {
+    "v6.1": {
+      "center": [
+        1438.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          1406,
+          -60,
+          0
+        ],
+        [
+          1469,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        1438.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        1487.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "v6.1"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v6.2": {
+      "center": [
+        1554.0,
+        -31.0,
+        13.0
+      ],
+      "bounds": [
+        [
+          1522,
+          -60,
+          0
+        ],
+        [
+          1585,
+          -3,
+          25
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 20,
+      "target": [
+        1554.0,
+        -33.32,
+        13.0
+      ],
+      "pose": [
+        1603.88,
+        20,
+        -56.66000000000001,
+        35.6,
+        31.9
+      ],
+      "yaw": 35.6,
+      "pitch": 31.9,
+      "condition_aliases": [
+        "v6.2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "spandet-kirke-gallery-0": {
+    "baseline": {
+      "center": [
+        688.0,
+        -34.0,
+        264.5
+      ],
+      "bounds": [
+        [
+          656,
+          -60,
+          250
+        ],
+        [
+          719,
+          -9,
+          278
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 14,
+      "target": [
+        688.0,
+        -36.08,
+        264.5
+      ],
+      "pose": [
+        737.88,
+        14,
+        194.83999999999997,
+        35.6,
+        30.31
+      ],
+      "yaw": 35.6,
+      "pitch": 30.31,
+      "condition_aliases": [
+        "baseline",
+        "v1",
+        "v2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v3": {
+      "center": [
+        804.0,
+        -34.0,
+        264.5
+      ],
+      "bounds": [
+        [
+          772,
+          -60,
+          250
+        ],
+        [
+          835,
+          -9,
+          278
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 14,
+      "target": [
+        804.0,
+        -36.08,
+        264.5
+      ],
+      "pose": [
+        853.88,
+        14,
+        194.83999999999997,
+        35.6,
+        30.31
+      ],
+      "yaw": 35.6,
+      "pitch": 30.31,
+      "condition_aliases": [
+        "v3",
+        "v5"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "spandet-kirke-gallery-1": {
+    "v4": {
+      "center": [
+        938.0,
+        -34.0,
+        264.5
+      ],
+      "bounds": [
+        [
+          906,
+          -60,
+          250
+        ],
+        [
+          969,
+          -9,
+          278
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 14,
+      "target": [
+        938.0,
+        -36.08,
+        264.5
+      ],
+      "pose": [
+        987.88,
+        14,
+        194.83999999999997,
+        35.6,
+        30.31
+      ],
+      "yaw": 35.6,
+      "pitch": 30.31,
+      "condition_aliases": [
+        "v4"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "spandet-kirke-gallery-2": {
+    "v6.1": {
+      "center": [
+        1188.0,
+        -34.0,
+        264.5
+      ],
+      "bounds": [
+        [
+          1156,
+          -60,
+          250
+        ],
+        [
+          1219,
+          -9,
+          278
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 14,
+      "target": [
+        1188.0,
+        -36.08,
+        264.5
+      ],
+      "pose": [
+        1237.88,
+        14,
+        194.83999999999997,
+        35.6,
+        30.31
+      ],
+      "yaw": 35.6,
+      "pitch": 30.31,
+      "condition_aliases": [
+        "v6.1"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "spandet-kirke-gallery-3": {
+    "v6": {
+      "center": [
+        1438.0,
+        -34.0,
+        264.5
+      ],
+      "bounds": [
+        [
+          1406,
+          -60,
+          250
+        ],
+        [
+          1469,
+          -9,
+          278
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 14,
+      "target": [
+        1438.0,
+        -36.08,
+        264.5
+      ],
+      "pose": [
+        1487.88,
+        14,
+        194.83999999999997,
+        35.6,
+        30.31
+      ],
+      "yaw": 35.6,
+      "pitch": 30.31,
+      "condition_aliases": [
+        "v6"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "museum-school-house-gallery-0": {
+    "baseline": {
+      "center": [
+        683.0,
+        -37.0,
+        532.0
+      ],
+      "bounds": [
+        [
+          656,
+          -60,
+          500
+        ],
+        [
+          709,
+          -15,
+          563
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        683.0,
+        -38.84,
+        532.0
+      ],
+      "pose": [
+        732.88,
+        8,
+        462.34,
+        35.6,
+        28.67
+      ],
+      "yaw": 35.6,
+      "pitch": 28.67,
+      "condition_aliases": [
+        "baseline",
+        "v1"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v3": {
+      "center": [
+        789.0,
+        -37.0,
+        532.0
+      ],
+      "bounds": [
+        [
+          762,
+          -60,
+          500
+        ],
+        [
+          815,
+          -15,
+          563
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        789.0,
+        -38.84,
+        532.0
+      ],
+      "pose": [
+        838.88,
+        8,
+        462.34,
+        35.6,
+        28.67
+      ],
+      "yaw": 35.6,
+      "pitch": 28.67,
+      "condition_aliases": [
+        "v3"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "museum-school-house-gallery-1": {
+    "v2": {
+      "center": [
+        933.0,
+        -37.0,
+        532.0
+      ],
+      "bounds": [
+        [
+          906,
+          -60,
+          500
+        ],
+        [
+          959,
+          -15,
+          563
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        933.0,
+        -38.84,
+        532.0
+      ],
+      "pose": [
+        982.88,
+        8,
+        462.34,
+        35.6,
+        28.67
+      ],
+      "yaw": 35.6,
+      "pitch": 28.67,
+      "condition_aliases": [
+        "v2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v4": {
+      "center": [
+        1039.0,
+        -37.0,
+        532.0
+      ],
+      "bounds": [
+        [
+          1012,
+          -60,
+          500
+        ],
+        [
+          1065,
+          -15,
+          563
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        1039.0,
+        -38.84,
+        532.0
+      ],
+      "pose": [
+        1088.88,
+        8,
+        462.34,
+        35.6,
+        28.67
+      ],
+      "yaw": 35.6,
+      "pitch": 28.67,
+      "condition_aliases": [
+        "v4",
+        "v5"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "museum-school-house-gallery-2": {
+    "v6": {
+      "center": [
+        1183.0,
+        -37.0,
+        532.0
+      ],
+      "bounds": [
+        [
+          1156,
+          -60,
+          500
+        ],
+        [
+          1209,
+          -15,
+          563
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        1183.0,
+        -38.84,
+        532.0
+      ],
+      "pose": [
+        1232.88,
+        8,
+        462.34,
+        35.6,
+        28.67
+      ],
+      "yaw": 35.6,
+      "pitch": 28.67,
+      "condition_aliases": [
+        "v6",
+        "v6.1"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v6.2": {
+      "center": [
+        1289.0,
+        -37.0,
+        532.0
+      ],
+      "bounds": [
+        [
+          1262,
+          -60,
+          500
+        ],
+        [
+          1315,
+          -15,
+          563
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        1289.0,
+        -38.84,
+        532.0
+      ],
+      "pose": [
+        1338.88,
+        8,
+        462.34,
+        35.6,
+        28.67
+      ],
+      "yaw": 35.6,
+      "pitch": 28.67,
+      "condition_aliases": [
+        "v6.2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "house-low-density-gallery-0": {
+    "baseline": {
+      "center": [
+        683.5,
+        -41.5,
+        782.0
+      ],
+      "bounds": [
+        [
+          656,
+          -60,
+          750
+        ],
+        [
+          710,
+          -24,
+          813
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        683.5,
+        -42.980000000000004,
+        782.0
+      ],
+      "pose": [
+        733.38,
+        8,
+        712.34,
+        35.6,
+        30.75
+      ],
+      "yaw": 35.6,
+      "pitch": 30.75,
+      "condition_aliases": [
+        "baseline",
+        "v1",
+        "v4"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v3": {
+      "center": [
+        790.5,
+        -41.5,
+        782.0
+      ],
+      "bounds": [
+        [
+          763,
+          -60,
+          750
+        ],
+        [
+          817,
+          -24,
+          813
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        790.5,
+        -42.980000000000004,
+        782.0
+      ],
+      "pose": [
+        840.38,
+        8,
+        712.34,
+        35.6,
+        30.75
+      ],
+      "yaw": 35.6,
+      "pitch": 30.75,
+      "condition_aliases": [
+        "v3"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "house-low-density-gallery-1": {
+    "v5": {
+      "center": [
+        933.5,
+        -41.5,
+        782.0
+      ],
+      "bounds": [
+        [
+          906,
+          -60,
+          750
+        ],
+        [
+          960,
+          -24,
+          813
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        933.5,
+        -42.980000000000004,
+        782.0
+      ],
+      "pose": [
+        983.38,
+        8,
+        712.34,
+        35.6,
+        30.75
+      ],
+      "yaw": 35.6,
+      "pitch": 30.75,
+      "condition_aliases": [
+        "v5"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v6": {
+      "center": [
+        1040.5,
+        -41.5,
+        782.0
+      ],
+      "bounds": [
+        [
+          1013,
+          -60,
+          750
+        ],
+        [
+          1067,
+          -24,
+          813
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        1040.5,
+        -42.980000000000004,
+        782.0
+      ],
+      "pose": [
+        1090.38,
+        8,
+        712.34,
+        35.6,
+        30.75
+      ],
+      "yaw": 35.6,
+      "pitch": 30.75,
+      "condition_aliases": [
+        "v6"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "house-low-density-gallery-2": {
+    "v6.1": {
+      "center": [
+        1183.5,
+        -41.5,
+        782.0
+      ],
+      "bounds": [
+        [
+          1156,
+          -60,
+          750
+        ],
+        [
+          1210,
+          -24,
+          813
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        1183.5,
+        -42.980000000000004,
+        782.0
+      ],
+      "pose": [
+        1233.38,
+        8,
+        712.34,
+        35.6,
+        30.75
+      ],
+      "yaw": 35.6,
+      "pitch": 30.75,
+      "condition_aliases": [
+        "v6.1"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v6.2": {
+      "center": [
+        1290.5,
+        -41.5,
+        782.0
+      ],
+      "bounds": [
+        [
+          1263,
+          -60,
+          750
+        ],
+        [
+          1317,
+          -24,
+          813
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 8,
+      "target": [
+        1290.5,
+        -42.980000000000004,
+        782.0
+      ],
+      "pose": [
+        1340.38,
+        8,
+        712.34,
+        35.6,
+        30.75
+      ],
+      "yaw": 35.6,
+      "pitch": 30.75,
+      "condition_aliases": [
+        "v6.2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "exterior-capture-house-gallery-0": {
+    "baseline": {
+      "center": [
+        688.0,
+        -29.0,
+        1029.5
+      ],
+      "bounds": [
+        [
+          656,
+          -60,
+          1000
+        ],
+        [
+          719,
+          1,
+          1058
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 24,
+      "target": [
+        688.0,
+        -31.48,
+        1029.5
+      ],
+      "pose": [
+        737.88,
+        24,
+        959.84,
+        35.6,
+        32.93
+      ],
+      "yaw": 35.6,
+      "pitch": 32.93,
+      "condition_aliases": [
+        "baseline",
+        "v1",
+        "v2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v3": {
+      "center": [
+        804.0,
+        -29.0,
+        1029.5
+      ],
+      "bounds": [
+        [
+          772,
+          -60,
+          1000
+        ],
+        [
+          835,
+          1,
+          1058
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 24,
+      "target": [
+        804.0,
+        -31.48,
+        1029.5
+      ],
+      "pose": [
+        853.88,
+        24,
+        959.84,
+        35.6,
+        32.93
+      ],
+      "yaw": 35.6,
+      "pitch": 32.93,
+      "condition_aliases": [
+        "v3"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "exterior-capture-house-gallery-1": {
+    "v4": {
+      "center": [
+        938.0,
+        -29.0,
+        1029.5
+      ],
+      "bounds": [
+        [
+          906,
+          -60,
+          1000
+        ],
+        [
+          969,
+          1,
+          1058
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 24,
+      "target": [
+        938.0,
+        -31.48,
+        1029.5
+      ],
+      "pose": [
+        987.88,
+        24,
+        959.84,
+        35.6,
+        32.93
+      ],
+      "yaw": 35.6,
+      "pitch": 32.93,
+      "condition_aliases": [
+        "v4"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v5": {
+      "center": [
+        1054.0,
+        -29.0,
+        1029.5
+      ],
+      "bounds": [
+        [
+          1022,
+          -60,
+          1000
+        ],
+        [
+          1085,
+          1,
+          1058
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 24,
+      "target": [
+        1054.0,
+        -31.48,
+        1029.5
+      ],
+      "pose": [
+        1103.88,
+        24,
+        959.84,
+        35.6,
+        32.93
+      ],
+      "yaw": 35.6,
+      "pitch": 32.93,
+      "condition_aliases": [
+        "v5"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "exterior-capture-house-gallery-2": {
+    "v6": {
+      "center": [
+        1188.0,
+        -29.0,
+        1029.5
+      ],
+      "bounds": [
+        [
+          1156,
+          -60,
+          1000
+        ],
+        [
+          1219,
+          1,
+          1058
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 24,
+      "target": [
+        1188.0,
+        -31.48,
+        1029.5
+      ],
+      "pose": [
+        1237.88,
+        24,
+        959.84,
+        35.6,
+        32.93
+      ],
+      "yaw": 35.6,
+      "pitch": 32.93,
+      "condition_aliases": [
+        "v6"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    },
+    "v6.1": {
+      "center": [
+        1304.0,
+        -29.0,
+        1029.5
+      ],
+      "bounds": [
+        [
+          1272,
+          -60,
+          1000
+        ],
+        [
+          1335,
+          1,
+          1058
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 24,
+      "target": [
+        1304.0,
+        -31.48,
+        1029.5
+      ],
+      "pose": [
+        1353.88,
+        24,
+        959.84,
+        35.6,
+        32.93
+      ],
+      "yaw": 35.6,
+      "pitch": 32.93,
+      "condition_aliases": [
+        "v6.1"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  },
+  "exterior-capture-house-gallery-3": {
+    "v6.2": {
+      "center": [
+        1438.0,
+        -29.0,
+        1029.5
+      ],
+      "bounds": [
+        [
+          1406,
+          -60,
+          1000
+        ],
+        [
+          1469,
+          1,
+          1058
+        ]
+      ],
+      "orbit_radius": 86,
+      "orbit_y": 24,
+      "target": [
+        1438.0,
+        -31.48,
+        1029.5
+      ],
+      "pose": [
+        1487.88,
+        24,
+        959.84,
+        35.6,
+        32.93
+      ],
+      "yaw": 35.6,
+      "pitch": 32.93,
+      "condition_aliases": [
+        "v6.2"
+      ],
+      "obstructions": "Use the high orbit above the R64 footprint. Other gallery structures may occlude low views."
+    }
+  }
+}

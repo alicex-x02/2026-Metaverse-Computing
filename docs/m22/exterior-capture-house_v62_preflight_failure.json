@@ -1,0 +1,9 @@
+{
+  "scene": "exterior-capture-house",
+  "method": "v6.2",
+  "resolution": 64,
+  "baseline_sha256": "7c6df7f47a4794d3b6685e0a0ffb8e1a0f7a7397e651f61234222ef0db748edb",
+  "status": "failed",
+  "shared": "outputs/reports/m22-generalization/shared_late/exterior-capture-house/v6.2-preflight-polygon-failure",
+  "reason": "TypeError: cannot unpack non-iterable int object"
+}

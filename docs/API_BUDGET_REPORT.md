@@ -128,3 +128,9 @@ Generation cost was estimated at $0.00110855 and the conservative phase incremen
 The original cumulative ledger started M-21 at $1.9325557295 accounted with no outstanding reservations. A Luna-only phase cap of $0.20 bounded new R128 Boxes requests. The first localization hit its 2,600-output-token limit. The ledger settled that attempt, including the incomplete generation. One bounded restart at 5,600 output tokens completed the Boxes trajectory. The original 14,000 input-token limit was retained. V6, V6.1, V6.2 material selection and deployment added no requests.
 
 The phase recorded 28 HTTP calls, comprising 14 token counts and 14 Luna generations. Of the generations, 13 completed and one was incomplete. They consumed 24,362 input and 13,250 output tokens, of which 11,259 were reasoning tokens. Estimated generation cost was $0.0096692 and conservative phase cost was **$0.0139858950**. The cumulative ledger is now at **$1.9465416245**. Authorized headroom is $4.0534583755, working headroom is $3.8534583755, and zero reservations remain outstanding. The $6.00 cumulative authorization and $5.80 working ceiling remain in effect. [M-21 study](M21_HIGH_RESOLUTION_EVALUATION.md)
+
+## M-22 Luna generalization benchmark
+
+M-22 accounted $0.1629049400 across 211 HTTP requests with 317,792 generation input and 134,173 output tokens. Estimated generation cost was $0.1064615250. Cumulative accounting is $2.1094465645, leaving $3.6905534355 under the working cap and $3.8905534355 under the authorized cap. Outstanding reservations: 0.
+
+[Budget snapshot and count-only reconciliation](m22/budget_after.json) · [Experiment](M22_GENERALIZATION_EXPERIMENT.md)

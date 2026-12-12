@@ -1,0 +1,9 @@
+# m22-generalization · spandet-kirke / v2 / gpt-6-luna / 64 / detail
+
+[Experiment image index](README.md) · [M22 Generalization Experiment](../../../M22_GENERALIZATION_EXPERIMENT.md) · [M22 Agent Evolution Benchmark](../../../M22_AGENT_EVOLUTION_BENCHMARK.md) · [M22 Generalization Failure Analysis](../../../M22_GENERALIZATION_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![roof close up](../../media/m22-generalization/spandet-kirke/v1/gpt-6-luna/64/detail/c28dec8cec62/roof_close_up.png)](../../media/m22-generalization/spandet-kirke/v1/gpt-6-luna/64/detail/c28dec8cec62/roof_close_up.png) | roof close up<br><code>outputs/reports/m22-generalization/figures/spandet-kirke/v2/roof_close_up.png</code><br>already published |
+| [![interior comparison](../../media/m22-generalization/spandet-kirke/v1/gpt-6-luna/64/detail/c853fc59ebd0/interior_comparison.png)](../../media/m22-generalization/spandet-kirke/v1/gpt-6-luna/64/detail/c853fc59ebd0/interior_comparison.png) | interior comparison<br><code>outputs/reports/m22-generalization/runs/spandet-kirke/fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d/resolution_64/llm/gpt_a/m22-v2-261212T001530Z-529425519d1f/interior_comparison.png</code><br>already published |
+| [![protected interior navigation](../../media/m22-generalization/spandet-kirke/v1/gpt-6-luna/64/detail/ed36182edb43/protected_interior_navigation.png)](../../media/m22-generalization/spandet-kirke/v1/gpt-6-luna/64/detail/ed36182edb43/protected_interior_navigation.png) | protected interior navigation<br><code>outputs/reports/m22-generalization/runs/spandet-kirke/fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d/resolution_64/llm/gpt_a/m22-v2-261212T001530Z-529425519d1f/protected_interior_navigation.png</code><br>already published |

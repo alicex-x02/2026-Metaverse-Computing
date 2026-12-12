@@ -1,0 +1,9 @@
+{
+  "scene": "spandet-kirke",
+  "method": "v6",
+  "resolution": 64,
+  "baseline_sha256": "6af341abc357f4462d35d5c019fe7e26f00ec8aa142935f25de16712657bcd2c",
+  "status": "failed",
+  "shared": "outputs/reports/m22-generalization/shared_late/spandet-kirke/v6",
+  "reason": "FileNotFoundError: [Errno 2] No such file or directory: 'outputs/experiments/spandet-kirke/fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d/resolution_64/baseline/no_model/m13-baseline-261204T025603Z-a07fbd6408d7/conversion_report.json'"
+}

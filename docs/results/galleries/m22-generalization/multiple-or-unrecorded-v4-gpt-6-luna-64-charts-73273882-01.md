@@ -1,0 +1,10 @@
+# m22-generalization · multiple-or-unrecorded / v4 / gpt-6-luna / 64 / charts
+
+[Experiment image index](README.md) · [M22 Generalization Experiment](../../../M22_GENERALIZATION_EXPERIMENT.md) · [M22 Agent Evolution Benchmark](../../../M22_AGENT_EVOLUTION_BENCHMARK.md) · [M22 Generalization Failure Analysis](../../../M22_GENERALIZATION_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![isometric](../../media/grounding/exterior-capture-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/a8dee539e293/isometric.png)](../../media/grounding/exterior-capture-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/a8dee539e293/isometric.png) | isometric<br><code>outputs/reports/m22-generalization/shared_v4/0c8443a1335b7aee13c02c07/registered/renders/isometric.png</code><br>already published |
+| [![isometric](../../media/grounding/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/grounding/2491d9b69e77/isometric.png)](../../media/grounding/house-low-density/unrecorded/unrecorded/multiple-or-unrecorded/grounding/2491d9b69e77/isometric.png) | isometric<br><code>outputs/reports/m22-generalization/shared_v4/2fdef8635bfe5c84406449a7/registered/renders/isometric.png</code><br>already published |
+| [![isometric](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/415aa405d0b7/isometric.png)](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/415aa405d0b7/isometric.png) | isometric<br><code>outputs/reports/m22-generalization/shared_v4/7901623edf2ae4ffe5cf14d5/registered/renders/isometric.png</code><br>already published |
+| [![isometric](../../media/grounding/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/grounding/57922abdd708/isometric.png)](../../media/grounding/spandet-kirke/unrecorded/unrecorded/multiple-or-unrecorded/grounding/57922abdd708/isometric.png) | isometric<br><code>outputs/reports/m22-generalization/shared_v4/a65cb54f06ce11cf076c0aa3/registered/renders/isometric.png</code><br>already published |

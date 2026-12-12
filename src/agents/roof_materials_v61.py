@@ -45,11 +45,11 @@ def lab(rgb):
     return np.array([116*f[1]-16, 500*(f[0]-f[1]), 200*(f[1]-f[2])])
 
 
-def reference_patches(reference, folder):
+def reference_patches(reference, folder, regions=None):
     patches = {}
     with Image.open(reference) as source:
         image = source.convert("RGB")
-    for role, corners in PHOTO_REGIONS.items():
+    for role, corners in (PHOTO_REGIONS if regions is None else regions).items():
         coords = [(round(x * image.width/750), round(y * image.height/750)) for x, y in corners]
         mask = Image.new("1", image.size)
         ImageDraw.Draw(mask).polygon(coords, fill=1)
@@ -66,9 +66,9 @@ def reference_patches(reference, folder):
     return patches
 
 
-def prepare_evidence(source, opts, shared):
+def prepare_evidence(source, opts, shared, regions=None):
     shared.mkdir(parents=True, exist_ok=True)
-    patches = reference_patches(source.reference, shared)
+    patches = reference_patches(source.reference, shared, regions)
     atlas_path = Path(opts["atlas"])
     atlas = load_json(atlas_path)
     entries = {row["name"]: row for row in atlas["blocks"]}

@@ -191,7 +191,8 @@ def open_exhibition(world, plan, manifest):
         write_json(manifest, plan)
     px, pz = plan["anchor"]
     anchor = px, plan["ground_y"], pz
-    marker_lines = [plan["world_marker"], "Reality2Craft", "Seem Kirke" if plan["scene"] != "custom" else "Custom Build", "Exhibition"]
+    display = plan.get("display_name", "Seem Kirke" if plan["scene"] != "custom" else "Custom Build")
+    marker_lines = [plan["world_marker"], "Reality2Craft", display, "Exhibition"]
     marker = world.sign_text(anchor)
     if marker != marker_lines:
         if (any(s["started_tiles"] for s in plan["slots"]) or marker not in (None, [""] * 4)):

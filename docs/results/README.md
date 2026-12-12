@@ -30,6 +30,7 @@ The historical `demo-building` scene is Seem Kirke. `Unrecorded` labels indicate
 | m13-generalization | 558 | [Gallery](galleries/m13-generalization/README.md) · [M13 Experiment Report](../M13_EXPERIMENT_REPORT.md) · [Architectural 3Dgs Dataset](../ARCHITECTURAL_3DGS_DATASET.md) |
 | m16-astra | 152 | [Gallery](galleries/m16-astra/README.md) · [M16 Astra V5 Experiment](../M16_ASTRA_V5_EXPERIMENT.md) · [Astra Luna Failure Comparison](../ASTRA_LUNA_FAILURE_COMPARISON.md) |
 | m21-resolution-study | 244 | [Gallery](galleries/m21-resolution-study/README.md) · [M21 High Resolution Evaluation](../M21_HIGH_RESOLUTION_EVALUATION.md) |
+| m22-generalization | 1,342 | [Gallery](galleries/m22-generalization/README.md) · [M22 Generalization Experiment](../M22_GENERALIZATION_EXPERIMENT.md) · [M22 Agent Evolution Benchmark](../M22_AGENT_EVOLUTION_BENCHMARK.md) · [M22 Generalization Failure Analysis](../M22_GENERALIZATION_FAILURE_ANALYSIS.md) |
 | mesh_conversion | 4 | [Gallery](galleries/mesh-conversion/README.md) · [Mesh Conversion](../MESH_CONVERSION.md) |
 | minecraft-live-deployment | 13 | [Gallery](galleries/minecraft-live-deployment/README.md) · [M20 Minecraft Live Deployment](../M20_MINECRAFT_LIVE_DEPLOYMENT.md) |
 | minecraft_deployment | 10 | [Gallery](galleries/minecraft-deployment/README.md) · [Minecraft Exhibition](../MINECRAFT_EXHIBITION.md) |

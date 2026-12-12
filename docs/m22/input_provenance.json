@@ -1,0 +1,1068 @@
+{
+  "scenes": {
+    "demo-building": {
+      "scene": "demo-building",
+      "name": "Seem Kirke",
+      "publisher": "https://superspl.at/scene/e832997f",
+      "license": "CC BY 4.0",
+      "reference": "data/reconstruction/incoming/demo-building/reference_images/seem_reference.webp",
+      "reference_sha256": "a9aeb83982a98fa2e5a288e2ea8e9b59f95cc38e4b873a216f9d385df0030f98",
+      "ply": "data/reconstruction/incoming/demo-building/point_cloud.ply",
+      "ply_sha256": "050caca30819e84ecb7ffb3eaf61a96ce514512ace34c25dff1e703080ae1132",
+      "input_fingerprint": "064c55bf02d00de9cbda46496ea549f4b0672f1e6f25afa48aca5ecb754f40af",
+      "baseline": "outputs/experiments/demo-building/064c55bf02d00de9cbda46496ea549f4b0672f1e6f25afa48aca5ecb754f40af/resolution_64/baseline/no_model/kbase-261203T064102Z-673cabf089bf",
+      "bundle": "outputs/experiments/_initial/064c55bf02d00de9cbda46496ea549f4b0672f1e6f25afa48aca5ecb754f40af",
+      "baseline_sha256": "88a8c2d0fdb11c84ce46e0b9dab29a600d490945e2b98be58ba5732253c22373",
+      "baseline_schematic_sha256": "214bbe8f23cf6c30a5d23e785bc780ce1fb62111d62efcdd6982ab50ac44d075",
+      "dimensions": [
+        64,
+        58,
+        26
+      ],
+      "occupied": 7972,
+      "geometry_gate": {
+        "status": "unavailable"
+      },
+      "transform": {
+        "up_axis": "-Y",
+        "minecraft_up_axis": "+Y",
+        "units": "relative scene units",
+        "voxel_pitch": 0.4952760487794876,
+        "oriented_origin": [
+          -13.199868202209473,
+          -0.38712337613105774,
+          -6.1996049880981445
+        ],
+        "raw_origin": [
+          -13.199868202209473,
+          0.38712337613105774,
+          6.1996049880981445
+        ],
+        "minecraft_offset": [
+          0,
+          0,
+          0
+        ],
+        "raw_to_grid": [
+          [
+            2.0190760333844273,
+            0.0,
+            0.0,
+            26.651537530914336
+          ],
+          [
+            0.0,
+            -2.0190760333844273,
+            0.0,
+            0.7816315307090838
+          ],
+          [
+            0.0,
+            0.0,
+            -2.0190760333844273,
+            12.517473847919511
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "grid_to_raw": [
+          [
+            0.4952760487794876,
+            0.0,
+            0.0,
+            -13.199868202209473
+          ],
+          [
+            -0.0,
+            -0.4952760487794876,
+            -0.0,
+            0.38712337613105774
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.4952760487794876,
+            6.1996049880981445
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "convention": "Column-vector matrices map to continuous XYZ voxel-edge coordinates. Voxel centers are integer indices plus 0.5; add offset for Minecraft world coordinates.",
+        "axis_source": "coordinate_system.json",
+        "raw_roi": [
+          [
+            -13.2,
+            -28.1,
+            -6.2
+          ],
+          [
+            18.5,
+            0.4,
+            6.2
+          ]
+        ],
+        "dimensions": [
+          64,
+          58,
+          26
+        ]
+      },
+      "settings": {
+        "schema_version": 1,
+        "ply_sha256": "050caca30819e84ecb7ffb3eaf61a96ce514512ace34c25dff1e703080ae1132",
+        "resolution": 64,
+        "backend": "numpy-center-cpu-development",
+        "up_axis": "-Y",
+        "units": "relative scene units",
+        "roi": [
+          [
+            -13.2,
+            -28.1,
+            -6.2
+          ],
+          [
+            18.5,
+            0.4,
+            6.2
+          ]
+        ],
+        "voxelization": {
+          "min_alpha": 0.05,
+          "max_scale": null,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "max_voxels": 300000,
+          "fallback_block": "minecraft:smooth_stone"
+        },
+        "palette": {
+          "source": "ObjToSchematic atlas with project entries for missing IDs",
+          "atlas_entries": [
+            "minecraft:bricks",
+            "minecraft:glass",
+            "minecraft:iron_block",
+            "minecraft:light_gray_concrete",
+            "minecraft:oak_planks",
+            "minecraft:polished_andesite",
+            "minecraft:smooth_stone",
+            "minecraft:stone_bricks",
+            "minecraft:white_concrete"
+          ],
+          "atlas_sha256": "e38b57a990b8256a2096d4b7214725656855fc380cf5f18285a01149d295ee6d",
+          "rgb": {
+            "minecraft:bricks": [
+              151,
+              98,
+              83
+            ],
+            "minecraft:glass": [
+              176,
+              214,
+              219
+            ],
+            "minecraft:iron_block": [
+              220,
+              220,
+              220
+            ],
+            "minecraft:light_gray_concrete": [
+              125,
+              125,
+              115
+            ],
+            "minecraft:oak_planks": [
+              162,
+              131,
+              79
+            ],
+            "minecraft:polished_andesite": [
+              132,
+              135,
+              134
+            ],
+            "minecraft:smooth_stone": [
+              159,
+              159,
+              159
+            ],
+            "minecraft:stone_bricks": [
+              122,
+              122,
+              122
+            ],
+            "minecraft:white_concrete": [
+              207,
+              213,
+              214
+            ]
+          },
+          "sha256": "01289e2fdf197f0637bf5fac263f52e33e5df6901e4d176090c139e0994e98af"
+        },
+        "converter_version": "047b2e6f3afa2bf7867ae13cb8ec8c8070a7498c21f9f984824154cb70315e83"
+      }
+    },
+    "spandet-kirke": {
+      "scene": "spandet-kirke",
+      "name": "Spandet Kirke, Danmark.",
+      "publisher": "https://superspl.at/scene/0b889e24",
+      "license": "CC BY 4.0",
+      "reference": "data/reconstruction/incoming/spandet-kirke/reference_images/publisher.webp",
+      "reference_sha256": "8e71d2dc873b5f6636dda0d29908f3e74e37aadc4992c9127953ea117f544704",
+      "ply": "data/reconstruction/incoming/spandet-kirke/point_cloud.ply",
+      "ply_sha256": "9afa09819f6ea0c9c72906c976e3d82ffececc193172190fde9172c4c6e58f5f",
+      "input_fingerprint": "fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d",
+      "baseline": "outputs/experiments/spandet-kirke/fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d/resolution_64/baseline/no_model/m13-baseline-261204T025603Z-a07fbd6408d7",
+      "bundle": "outputs/experiments/_initial/fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d",
+      "baseline_sha256": "6af341abc357f4462d35d5c019fe7e26f00ec8aa142935f25de16712657bcd2c",
+      "baseline_schematic_sha256": "80c0189c4c27e8d08dd6979c38dd90e17609d15d24c494c0ac403ced75a14c71",
+      "dimensions": [
+        64,
+        52,
+        29
+      ],
+      "occupied": 8627,
+      "geometry_gate": {
+        "status": "ready_with_limitations",
+        "input_fingerprint": "fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d",
+        "notes": "Whitewashed church, intact spire after ROI correction, clear separate roofs and tower. Coarse windows and some preserved foreground remain. Existing reference is unregistered."
+      },
+      "transform": {
+        "up_axis": "-Y",
+        "minecraft_up_axis": "+Y",
+        "units": "relative scene units",
+        "voxel_pitch": 0.5281073749065399,
+        "oriented_origin": [
+          2.2001285552978516,
+          -0.7999866008758545,
+          6.700812339782715
+        ],
+        "raw_origin": [
+          2.2001285552978516,
+          0.7999866008758545,
+          -6.700812339782715
+        ],
+        "minecraft_offset": [
+          0,
+          0,
+          0
+        ],
+        "raw_to_grid": [
+          [
+            1.8935543177691312,
+            0.0,
+            0.0,
+            -4.166062925531407
+          ],
+          [
+            0.0,
+            -1.8935543177691312,
+            0.0,
+            1.514818082245925
+          ],
+          [
+            0.0,
+            0.0,
+            -1.8935543177691312,
+            -12.688352138556235
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "grid_to_raw": [
+          [
+            0.5281073749065399,
+            0.0,
+            0.0,
+            2.2001285552978516
+          ],
+          [
+            -0.0,
+            -0.5281073749065399,
+            -0.0,
+            0.7999866008758545
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.5281073749065399,
+            -6.700812339782715
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "convention": "Column-vector matrices map to continuous XYZ voxel-edge coordinates. Voxel centers are integer indices plus 0.5; add offset for Minecraft world coordinates.",
+        "axis_source": "CLI",
+        "raw_roi": [
+          [
+            2.2,
+            -26.9,
+            -22.0
+          ],
+          [
+            36.0,
+            0.8,
+            -6.7
+          ]
+        ],
+        "dimensions": [
+          64,
+          52,
+          29
+        ]
+      },
+      "settings": {
+        "schema_version": 1,
+        "ply_sha256": "9afa09819f6ea0c9c72906c976e3d82ffececc193172190fde9172c4c6e58f5f",
+        "resolution": 64,
+        "backend": "numpy-center-cpu-development",
+        "up_axis": "-Y",
+        "units": "relative scene units",
+        "roi": [
+          [
+            2.2,
+            -26.9,
+            -22.0
+          ],
+          [
+            36.0,
+            0.8,
+            -6.7
+          ]
+        ],
+        "voxelization": {
+          "min_alpha": 0.05,
+          "max_scale": null,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "max_voxels": 300000,
+          "fallback_block": "minecraft:smooth_stone"
+        },
+        "palette": {
+          "source": "ObjToSchematic atlas with project entries for missing IDs",
+          "atlas_entries": [
+            "minecraft:bricks",
+            "minecraft:glass",
+            "minecraft:iron_block",
+            "minecraft:light_gray_concrete",
+            "minecraft:oak_planks",
+            "minecraft:polished_andesite",
+            "minecraft:smooth_stone",
+            "minecraft:stone_bricks",
+            "minecraft:white_concrete"
+          ],
+          "atlas_sha256": "e38b57a990b8256a2096d4b7214725656855fc380cf5f18285a01149d295ee6d",
+          "rgb": {
+            "minecraft:bricks": [
+              151,
+              98,
+              83
+            ],
+            "minecraft:glass": [
+              176,
+              214,
+              219
+            ],
+            "minecraft:iron_block": [
+              220,
+              220,
+              220
+            ],
+            "minecraft:light_gray_concrete": [
+              125,
+              125,
+              115
+            ],
+            "minecraft:oak_planks": [
+              162,
+              131,
+              79
+            ],
+            "minecraft:polished_andesite": [
+              132,
+              135,
+              134
+            ],
+            "minecraft:smooth_stone": [
+              159,
+              159,
+              159
+            ],
+            "minecraft:stone_bricks": [
+              122,
+              122,
+              122
+            ],
+            "minecraft:white_concrete": [
+              207,
+              213,
+              214
+            ]
+          },
+          "sha256": "01289e2fdf197f0637bf5fac263f52e33e5df6901e4d176090c139e0994e98af"
+        },
+        "converter_version": "047b2e6f3afa2bf7867ae13cb8ec8c8070a7498c21f9f984824154cb70315e83"
+      }
+    },
+    "museum-school-house": {
+      "scene": "museum-school-house",
+      "name": "Museum school house",
+      "publisher": "https://superspl.at/scene/86b6032e",
+      "license": "CC BY 4.0",
+      "reference": "data/reconstruction/incoming/museum-school-house/reference_images/publisher.webp",
+      "reference_sha256": "1c1167f4a93e018a5ae25849c226467b4ea045f13137041ca40ea740637bf60c",
+      "ply": "data/reconstruction/incoming/museum-school-house/point_cloud.ply",
+      "ply_sha256": "2f45433e17b59109dc7265082b45b9a0a7d86d14daee157843edda2c0be83889",
+      "input_fingerprint": "3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def",
+      "baseline": "outputs/experiments/museum-school-house/3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def/resolution_64/baseline/no_model/m13-baseline-261204T030056Z-4dc051f882b9",
+      "bundle": "outputs/experiments/_initial/3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def",
+      "baseline_sha256": "68b757e9a098406b20427185a74183e17c176d52406fe3465ae5b6e380c1a396",
+      "baseline_schematic_sha256": "d2ddb0a699ae1e75d87b925d21045d618fe9729464d3a3423c5536da04b62a62",
+      "dimensions": [
+        54,
+        46,
+        64
+      ],
+      "occupied": 22938,
+      "geometry_gate": {
+        "status": "ready_with_limitations",
+        "input_fingerprint": "3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def",
+        "notes": "Single schoolhouse and pitched roof recognizable, with foreground windows and entrance outlines. Some floating vegetation and mottled roof remain, and functional depth and access are unverified."
+      },
+      "transform": {
+        "up_axis": "-Y",
+        "minecraft_up_axis": "+Y",
+        "units": "relative scene units",
+        "voxel_pitch": 0.9217225611209869,
+        "oriented_origin": [
+          -30.999635696411133,
+          -2.0999794006347656,
+          -34.497161865234375
+        ],
+        "raw_origin": [
+          -30.999635696411133,
+          2.0999794006347656,
+          34.497161865234375
+        ],
+        "minecraft_offset": [
+          0,
+          0,
+          0
+        ],
+        "raw_to_grid": [
+          [
+            1.0849251631465038,
+            0.0,
+            0.0,
+            33.632284815411026
+          ],
+          [
+            0.0,
+            -1.0849251631465038,
+            0.0,
+            2.27832049383797
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0849251631465038,
+            37.42683896473075
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "grid_to_raw": [
+          [
+            0.9217225611209869,
+            0.0,
+            0.0,
+            -30.99963569641113
+          ],
+          [
+            -0.0,
+            -0.9217225611209869,
+            -0.0,
+            2.0999794006347656
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.9217225611209869,
+            34.497161865234375
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "convention": "Column-vector matrices map to continuous XYZ voxel-edge coordinates. Voxel centers are integer indices plus 0.5; add offset for Minecraft world coordinates.",
+        "axis_source": "CLI",
+        "raw_roi": [
+          [
+            -31.0,
+            -40.0,
+            -24.5
+          ],
+          [
+            18.0,
+            2.1,
+            34.5
+          ]
+        ],
+        "dimensions": [
+          54,
+          46,
+          64
+        ]
+      },
+      "settings": {
+        "schema_version": 1,
+        "ply_sha256": "2f45433e17b59109dc7265082b45b9a0a7d86d14daee157843edda2c0be83889",
+        "resolution": 64,
+        "backend": "numpy-center-cpu-development",
+        "up_axis": "-Y",
+        "units": "relative scene units",
+        "roi": [
+          [
+            -31.0,
+            -40.0,
+            -24.5
+          ],
+          [
+            18.0,
+            2.1,
+            34.5
+          ]
+        ],
+        "voxelization": {
+          "min_alpha": 0.05,
+          "max_scale": null,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "max_voxels": 300000,
+          "fallback_block": "minecraft:smooth_stone"
+        },
+        "palette": {
+          "source": "ObjToSchematic atlas with project entries for missing IDs",
+          "atlas_entries": [
+            "minecraft:bricks",
+            "minecraft:glass",
+            "minecraft:iron_block",
+            "minecraft:light_gray_concrete",
+            "minecraft:oak_planks",
+            "minecraft:polished_andesite",
+            "minecraft:smooth_stone",
+            "minecraft:stone_bricks",
+            "minecraft:white_concrete"
+          ],
+          "atlas_sha256": "e38b57a990b8256a2096d4b7214725656855fc380cf5f18285a01149d295ee6d",
+          "rgb": {
+            "minecraft:bricks": [
+              151,
+              98,
+              83
+            ],
+            "minecraft:glass": [
+              176,
+              214,
+              219
+            ],
+            "minecraft:iron_block": [
+              220,
+              220,
+              220
+            ],
+            "minecraft:light_gray_concrete": [
+              125,
+              125,
+              115
+            ],
+            "minecraft:oak_planks": [
+              162,
+              131,
+              79
+            ],
+            "minecraft:polished_andesite": [
+              132,
+              135,
+              134
+            ],
+            "minecraft:smooth_stone": [
+              159,
+              159,
+              159
+            ],
+            "minecraft:stone_bricks": [
+              122,
+              122,
+              122
+            ],
+            "minecraft:white_concrete": [
+              207,
+              213,
+              214
+            ]
+          },
+          "sha256": "01289e2fdf197f0637bf5fac263f52e33e5df6901e4d176090c139e0994e98af"
+        },
+        "converter_version": "047b2e6f3afa2bf7867ae13cb8ec8c8070a7498c21f9f984824154cb70315e83"
+      }
+    },
+    "house-low-density": {
+      "scene": "house-low-density",
+      "name": "House (low density)",
+      "publisher": "https://superspl.at/scene/db2c9baa",
+      "license": "CC BY 4.0",
+      "reference": "data/reconstruction/incoming/house-low-density/reference_images/publisher.webp",
+      "reference_sha256": "e48f76f58229982964de0627adb84985e93e61275c9725f4e2d6c50afbf68c34",
+      "ply": "data/reconstruction/incoming/house-low-density/point_cloud.ply",
+      "ply_sha256": "5022d74ebe2b5c3d835bc965f819af096c958fd523276a65e32e7a4c9df35e66",
+      "input_fingerprint": "82d06e14e71a2f8caf3a812cbd492babc8051ee3cf74a9a80ea4a70679c56a37",
+      "baseline": "outputs/experiments/house-low-density/82d06e14e71a2f8caf3a812cbd492babc8051ee3cf74a9a80ea4a70679c56a37/resolution_64/baseline/no_model/m13-baseline-261204T025754Z-58e739bd7f19",
+      "bundle": "outputs/experiments/_initial/82d06e14e71a2f8caf3a812cbd492babc8051ee3cf74a9a80ea4a70679c56a37",
+      "baseline_sha256": "5d466abcd016f7a9ddd412d5118e39c051dfac25084dd1720b453cb26bf53167",
+      "baseline_schematic_sha256": "367df53b161a5ec84a2aeeddc44f923aa5f3269592cca2b186f79a4b0bfffdb1",
+      "dimensions": [
+        55,
+        37,
+        64
+      ],
+      "occupied": 23880,
+      "geometry_gate": {
+        "status": "ready_with_limitations",
+        "input_fingerprint": "82d06e14e71a2f8caf3a812cbd492babc8051ee3cf74a9a80ea4a70679c56a37",
+        "notes": "Main pitched-roof house can be distinguished and orientation is correct. Rough vegetation remains around the footprint; photographed roof is terracotta and the frozen roof palette has no precise match."
+      },
+      "transform": {
+        "up_axis": "-Y",
+        "minecraft_up_axis": "+Y",
+        "units": "relative scene units",
+        "voxel_pitch": 0.14374610781669617,
+        "oriented_origin": [
+          -3.9996516704559326,
+          -0.29941874742507935,
+          -4.6997599601745605
+        ],
+        "raw_origin": [
+          -3.9996516704559326,
+          0.29941874742507935,
+          4.6997599601745605
+        ],
+        "minecraft_offset": [
+          0,
+          0,
+          0
+        ],
+        "raw_to_grid": [
+          [
+            6.956710099414947,
+            0.0,
+            0.0,
+            27.824417170002647
+          ],
+          [
+            0.0,
+            -6.956710099414947,
+            0.0,
+            2.0829694241662224
+          ],
+          [
+            0.0,
+            0.0,
+            -6.956710099414947,
+            32.69486757977235
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "grid_to_raw": [
+          [
+            0.14374610781669617,
+            0.0,
+            0.0,
+            -3.9996516704559326
+          ],
+          [
+            -0.0,
+            -0.14374610781669617,
+            -0.0,
+            0.29941874742507935
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.14374610781669617,
+            4.6997599601745605
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "convention": "Column-vector matrices map to continuous XYZ voxel-edge coordinates. Voxel centers are integer indices plus 0.5; add offset for Minecraft world coordinates.",
+        "axis_source": "CLI",
+        "raw_roi": [
+          [
+            -4.0,
+            -4.9,
+            -4.5
+          ],
+          [
+            3.85,
+            0.3,
+            4.7
+          ]
+        ],
+        "dimensions": [
+          55,
+          37,
+          64
+        ]
+      },
+      "settings": {
+        "schema_version": 1,
+        "ply_sha256": "5022d74ebe2b5c3d835bc965f819af096c958fd523276a65e32e7a4c9df35e66",
+        "resolution": 64,
+        "backend": "numpy-center-cpu-development",
+        "up_axis": "-Y",
+        "units": "relative scene units",
+        "roi": [
+          [
+            -4.0,
+            -4.9,
+            -4.5
+          ],
+          [
+            3.85,
+            0.3,
+            4.7
+          ]
+        ],
+        "voxelization": {
+          "min_alpha": 0.05,
+          "max_scale": null,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "max_voxels": 300000,
+          "fallback_block": "minecraft:smooth_stone"
+        },
+        "palette": {
+          "source": "ObjToSchematic atlas with project entries for missing IDs",
+          "atlas_entries": [
+            "minecraft:bricks",
+            "minecraft:glass",
+            "minecraft:iron_block",
+            "minecraft:light_gray_concrete",
+            "minecraft:oak_planks",
+            "minecraft:polished_andesite",
+            "minecraft:smooth_stone",
+            "minecraft:stone_bricks",
+            "minecraft:white_concrete"
+          ],
+          "atlas_sha256": "e38b57a990b8256a2096d4b7214725656855fc380cf5f18285a01149d295ee6d",
+          "rgb": {
+            "minecraft:bricks": [
+              151,
+              98,
+              83
+            ],
+            "minecraft:glass": [
+              176,
+              214,
+              219
+            ],
+            "minecraft:iron_block": [
+              220,
+              220,
+              220
+            ],
+            "minecraft:light_gray_concrete": [
+              125,
+              125,
+              115
+            ],
+            "minecraft:oak_planks": [
+              162,
+              131,
+              79
+            ],
+            "minecraft:polished_andesite": [
+              132,
+              135,
+              134
+            ],
+            "minecraft:smooth_stone": [
+              159,
+              159,
+              159
+            ],
+            "minecraft:stone_bricks": [
+              122,
+              122,
+              122
+            ],
+            "minecraft:white_concrete": [
+              207,
+              213,
+              214
+            ]
+          },
+          "sha256": "01289e2fdf197f0637bf5fac263f52e33e5df6901e4d176090c139e0994e98af"
+        },
+        "converter_version": "047b2e6f3afa2bf7867ae13cb8ec8c8070a7498c21f9f984824154cb70315e83"
+      }
+    },
+    "exterior-capture-house": {
+      "scene": "exterior-capture-house",
+      "name": "Exterior Capture 001 House",
+      "publisher": "https://superspl.at/scene/40e6e2ba",
+      "license": "CC BY 4.0",
+      "reference": "data/reconstruction/incoming/exterior-capture-house/reference_images/publisher.webp",
+      "reference_sha256": "e9d8ced21972c4f50bb89834e7f87271d23809a3d845375a4e847da69e6e7f72",
+      "ply": "data/reconstruction/incoming/exterior-capture-house/point_cloud.ply",
+      "ply_sha256": "beb2e029ca0b6a1e677c1181ff75c19bd89b2cbf6b203c78f3da0880cd28bc4a",
+      "input_fingerprint": "8ec685570eb60a7c2ddab80b3ebd19ab067c78b95fd09e49bbae774d75f5e5ca",
+      "baseline": "outputs/experiments/exterior-capture-house/8ec685570eb60a7c2ddab80b3ebd19ab067c78b95fd09e49bbae774d75f5e5ca/resolution_64/baseline/no_model/m13-baseline-261204T030442Z-9810f9b6285f",
+      "bundle": "outputs/experiments/_initial/8ec685570eb60a7c2ddab80b3ebd19ab067c78b95fd09e49bbae774d75f5e5ca",
+      "baseline_sha256": "7c6df7f47a4794d3b6685e0a0ffb8e1a0f7a7397e651f61234222ef0db748edb",
+      "baseline_schematic_sha256": "50be96512aeac688fd8bb227090d0f730703bea4e1adaa70574d55148d3ba215",
+      "dimensions": [
+        64,
+        62,
+        59
+      ],
+      "occupied": 56354,
+      "geometry_gate": {
+        "status": "ready_with_limitations",
+        "input_fingerprint": "8ec685570eb60a7c2ddab80b3ebd19ab067c78b95fd09e49bbae774d75f5e5ca",
+        "notes": "Distinct half-timbered structure, roof and gables are visible in reference and voxels. Small floating fragments, timber and open depth are unresolved. Physical capture details are not documented by the publisher."
+      },
+      "transform": {
+        "up_axis": "-Y",
+        "minecraft_up_axis": "+Y",
+        "units": "relative scene units",
+        "voxel_pitch": 0.11469069495797157,
+        "oriented_origin": [
+          -3.5902249813079834,
+          -0.27997955679893494,
+          -3.5503571033477783
+        ],
+        "raw_origin": [
+          -3.5902249813079834,
+          0.27997955679893494,
+          3.5503571033477783
+        ],
+        "minecraft_offset": [
+          0,
+          0,
+          0
+        ],
+        "raw_to_grid": [
+          [
+            8.719103152757512,
+            0.0,
+            0.0,
+            31.303541953631218
+          ],
+          [
+            0.0,
+            -8.719103152757512,
+            0.0,
+            2.4411706363932444
+          ],
+          [
+            0.0,
+            0.0,
+            -8.719103152757512,
+            30.95592981321464
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "grid_to_raw": [
+          [
+            0.11469069495797157,
+            0.0,
+            0.0,
+            -3.5902249813079834
+          ],
+          [
+            -0.0,
+            -0.11469069495797157,
+            -0.0,
+            0.27997955679893494
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.11469069495797157,
+            3.5503571033477783
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "convention": "Column-vector matrices map to continuous XYZ voxel-edge coordinates. Voxel centers are integer indices plus 0.5; add offset for Minecraft world coordinates.",
+        "axis_source": "CLI",
+        "raw_roi": [
+          [
+            -3.7,
+            -7.3,
+            -3.15
+          ],
+          [
+            3.75,
+            0.28,
+            3.65
+          ]
+        ],
+        "dimensions": [
+          64,
+          62,
+          59
+        ]
+      },
+      "settings": {
+        "schema_version": 1,
+        "ply_sha256": "beb2e029ca0b6a1e677c1181ff75c19bd89b2cbf6b203c78f3da0880cd28bc4a",
+        "resolution": 64,
+        "backend": "numpy-center-cpu-development",
+        "up_axis": "-Y",
+        "units": "relative scene units",
+        "roi": [
+          [
+            -3.7,
+            -7.3,
+            -3.15
+          ],
+          [
+            3.75,
+            0.28,
+            3.65
+          ]
+        ],
+        "voxelization": {
+          "min_alpha": 0.05,
+          "max_scale": null,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "max_voxels": 300000,
+          "fallback_block": "minecraft:smooth_stone"
+        },
+        "palette": {
+          "source": "ObjToSchematic atlas with project entries for missing IDs",
+          "atlas_entries": [
+            "minecraft:bricks",
+            "minecraft:glass",
+            "minecraft:iron_block",
+            "minecraft:light_gray_concrete",
+            "minecraft:oak_planks",
+            "minecraft:polished_andesite",
+            "minecraft:smooth_stone",
+            "minecraft:stone_bricks",
+            "minecraft:white_concrete"
+          ],
+          "atlas_sha256": "e38b57a990b8256a2096d4b7214725656855fc380cf5f18285a01149d295ee6d",
+          "rgb": {
+            "minecraft:bricks": [
+              151,
+              98,
+              83
+            ],
+            "minecraft:glass": [
+              176,
+              214,
+              219
+            ],
+            "minecraft:iron_block": [
+              220,
+              220,
+              220
+            ],
+            "minecraft:light_gray_concrete": [
+              125,
+              125,
+              115
+            ],
+            "minecraft:oak_planks": [
+              162,
+              131,
+              79
+            ],
+            "minecraft:polished_andesite": [
+              132,
+              135,
+              134
+            ],
+            "minecraft:smooth_stone": [
+              159,
+              159,
+              159
+            ],
+            "minecraft:stone_bricks": [
+              122,
+              122,
+              122
+            ],
+            "minecraft:white_concrete": [
+              207,
+              213,
+              214
+            ]
+          },
+          "sha256": "01289e2fdf197f0637bf5fac263f52e33e5df6901e4d176090c139e0994e98af"
+        },
+        "converter_version": "047b2e6f3afa2bf7867ae13cb8ec8c8070a7498c21f9f984824154cb70315e83"
+      }
+    }
+  },
+  "historical_hashes_checked": 36
+}

@@ -1,0 +1,829 @@
+{
+  "demo-building": {
+    "baseline": {
+      "gallery": "demo-building-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "v1"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          -4
+        ],
+        [
+          835,
+          25
+        ]
+      ],
+      "status": "offline plan",
+      "payload_sha256": "fbab63b233ec8b5ae6a89602aa0decc5bf27cf98c7e60df67bd4f1c9dcdba5d0",
+      "previous_saved_exhibits": {
+        "m20": [
+          "baseline"
+        ],
+        "m21": [
+          "baseline-r64"
+        ]
+      }
+    },
+    "v1": {
+      "gallery": "demo-building-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          -4
+        ],
+        [
+          835,
+          25
+        ]
+      ],
+      "status": "offline plan",
+      "payload_sha256": "fbab63b233ec8b5ae6a89602aa0decc5bf27cf98c7e60df67bd4f1c9dcdba5d0"
+    },
+    "v3": {
+      "gallery": "demo-building-gallery-0",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          651,
+          -4
+        ],
+        [
+          835,
+          25
+        ]
+      ],
+      "status": "offline plan",
+      "payload_sha256": "34d5f7841b5b5bd4787e2b611f7ede3bb8ebb1119cbeadea84c48ae6edae2e60",
+      "previous_saved_exhibits": {
+        "m20": [
+          "v3-geometry"
+        ]
+      }
+    },
+    "v2": {
+      "gallery": "demo-building-gallery-1",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          -4
+        ],
+        [
+          1085,
+          25
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "21041979c01bf53791dc8806a6a8241c55081f995e542d5d12659192393442bd"
+    },
+    "v4": {
+      "gallery": "demo-building-gallery-1",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          -4
+        ],
+        [
+          1085,
+          25
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "3f021da3a04c2143cffd4a278ebf3c58ed88a21ed906876ae719d53351cd830d"
+    },
+    "v5": {
+      "gallery": "demo-building-gallery-2",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          -4
+        ],
+        [
+          1335,
+          25
+        ]
+      ],
+      "status": "offline plan",
+      "payload_sha256": "568864e999ced221d5a3d93d7b1013d6c3072fcc0bd158c7190c6c1182304c1a",
+      "previous_saved_exhibits": {
+        "m20": [
+          "v5-luna",
+          "v5-astra"
+        ]
+      }
+    },
+    "v6": {
+      "gallery": "demo-building-gallery-2",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          -4
+        ],
+        [
+          1335,
+          25
+        ]
+      ],
+      "status": "offline plan",
+      "payload_sha256": "07e3d477a190af254dc4348b55fecd07d9be681327579e5f1dcec97356359525",
+      "previous_saved_exhibits": {
+        "m20": [
+          "v6-boxes",
+          "v6-sam"
+        ]
+      }
+    },
+    "v6.1": {
+      "gallery": "demo-building-gallery-3",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1401,
+          -4
+        ],
+        [
+          1585,
+          25
+        ]
+      ],
+      "status": "offline plan",
+      "payload_sha256": "00e0da862fa4e4d649f5c4008e3e021cf8f930760c9c38589f73c0fd7600a253",
+      "previous_saved_exhibits": {
+        "m20": [
+          "v61-full"
+        ]
+      }
+    },
+    "v6.2": {
+      "gallery": "demo-building-gallery-3",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1401,
+          -4
+        ],
+        [
+          1585,
+          25
+        ]
+      ],
+      "status": "offline plan",
+      "payload_sha256": "d44d22dcf41e8d3ff43206467b67d5112ab9e8abf52bf484dbd2289d66e7460f",
+      "previous_saved_exhibits": {
+        "m20": [
+          "v62-full",
+          "v62-semantic"
+        ],
+        "m21": [
+          "v62-r64"
+        ]
+      }
+    }
+  },
+  "spandet-kirke": {
+    "baseline": {
+      "gallery": "spandet-kirke-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "v1",
+        "v2"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          246
+        ],
+        [
+          835,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "11258698ab4e9a1563b44ed34762f59c94e34df9e4613c638973cd8da4df5a3f"
+    },
+    "v1": {
+      "gallery": "spandet-kirke-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline",
+        "v2"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          246
+        ],
+        [
+          835,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "11258698ab4e9a1563b44ed34762f59c94e34df9e4613c638973cd8da4df5a3f"
+    },
+    "v2": {
+      "gallery": "spandet-kirke-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline",
+        "v1"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          246
+        ],
+        [
+          835,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "11258698ab4e9a1563b44ed34762f59c94e34df9e4613c638973cd8da4df5a3f"
+    },
+    "v3": {
+      "gallery": "spandet-kirke-gallery-0",
+      "slot": "r1c2",
+      "shared_with": [
+        "v5"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          246
+        ],
+        [
+          835,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "a11297d4b177e00535b74e2e137974ef8cc3cf793c8095770281e57cd6032356"
+    },
+    "v5": {
+      "gallery": "spandet-kirke-gallery-0",
+      "slot": "r1c2",
+      "shared_with": [
+        "v3"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          246
+        ],
+        [
+          835,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "a11297d4b177e00535b74e2e137974ef8cc3cf793c8095770281e57cd6032356"
+    },
+    "v4": {
+      "gallery": "spandet-kirke-gallery-1",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          246
+        ],
+        [
+          969,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "f22030c2bde633d3a7bce93b4e87c86dadc9cf5d4ff73f6d0679843794f33e44"
+    },
+    "v6.1": {
+      "gallery": "spandet-kirke-gallery-2",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          246
+        ],
+        [
+          1219,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "17e984f679ea051d39ecc76de63e718bcf91c0d336100102e2b86c5d50c23a75"
+    },
+    "v6": {
+      "gallery": "spandet-kirke-gallery-3",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1401,
+          246
+        ],
+        [
+          1469,
+          278
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "a965b9d63510e429b1761af7388e1446b9c7b10aa1ddbce4dea4184297d06d04"
+    }
+  },
+  "museum-school-house": {
+    "baseline": {
+      "gallery": "museum-school-house-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "v1"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          496
+        ],
+        [
+          815,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "b10c1cf2bda687a21e4eaacaa5e1a357a7f809822c20fb1e3c5cfe9980799f83"
+    },
+    "v1": {
+      "gallery": "museum-school-house-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          496
+        ],
+        [
+          815,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "b10c1cf2bda687a21e4eaacaa5e1a357a7f809822c20fb1e3c5cfe9980799f83"
+    },
+    "v3": {
+      "gallery": "museum-school-house-gallery-0",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          651,
+          496
+        ],
+        [
+          815,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "8f55c6ee3dd2a5a05cf9a17bba19ffabb27722eea0c0125329647fcd0c3e389e"
+    },
+    "v2": {
+      "gallery": "museum-school-house-gallery-1",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          496
+        ],
+        [
+          1065,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "f8c5ced4328bda07aacd3505dedf183e67238b00f61bfa68a02a60c548738745"
+    },
+    "v4": {
+      "gallery": "museum-school-house-gallery-1",
+      "slot": "r1c2",
+      "shared_with": [
+        "v5"
+      ],
+      "bounds_xz": [
+        [
+          901,
+          496
+        ],
+        [
+          1065,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "f6e98756ef4a546c829b1ac1ce7de6198d241d3e97faf53fab7488e5ea85150e"
+    },
+    "v5": {
+      "gallery": "museum-school-house-gallery-1",
+      "slot": "r1c2",
+      "shared_with": [
+        "v4"
+      ],
+      "bounds_xz": [
+        [
+          901,
+          496
+        ],
+        [
+          1065,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "f6e98756ef4a546c829b1ac1ce7de6198d241d3e97faf53fab7488e5ea85150e"
+    },
+    "v6": {
+      "gallery": "museum-school-house-gallery-2",
+      "slot": "r1c1",
+      "shared_with": [
+        "v6.1"
+      ],
+      "bounds_xz": [
+        [
+          1151,
+          496
+        ],
+        [
+          1315,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "f57505ae33a8f44c5b110d59e41b269fd7924ecb05fe123dfe77159a36206d47"
+    },
+    "v6.1": {
+      "gallery": "museum-school-house-gallery-2",
+      "slot": "r1c1",
+      "shared_with": [
+        "v6"
+      ],
+      "bounds_xz": [
+        [
+          1151,
+          496
+        ],
+        [
+          1315,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "f57505ae33a8f44c5b110d59e41b269fd7924ecb05fe123dfe77159a36206d47"
+    },
+    "v6.2": {
+      "gallery": "museum-school-house-gallery-2",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          496
+        ],
+        [
+          1315,
+          563
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "05a7cb133e4d6c3e5e14c9595b5ba6d6628a0993003dc9b12702658b731ce586"
+    }
+  },
+  "house-low-density": {
+    "baseline": {
+      "gallery": "house-low-density-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "v1",
+        "v4"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          746
+        ],
+        [
+          817,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "4932f0e394ddcf7ba4a23555c1d2317ad4a3b557b41b7d83cae850ad9f3cf51e"
+    },
+    "v1": {
+      "gallery": "house-low-density-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline",
+        "v4"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          746
+        ],
+        [
+          817,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "4932f0e394ddcf7ba4a23555c1d2317ad4a3b557b41b7d83cae850ad9f3cf51e"
+    },
+    "v4": {
+      "gallery": "house-low-density-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline",
+        "v1"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          746
+        ],
+        [
+          817,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "4932f0e394ddcf7ba4a23555c1d2317ad4a3b557b41b7d83cae850ad9f3cf51e"
+    },
+    "v3": {
+      "gallery": "house-low-density-gallery-0",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          651,
+          746
+        ],
+        [
+          817,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "b3e5847f69fc326f140fc2394bf83294816bf3e72b8509c1bf7b5dbdc1142fa0"
+    },
+    "v5": {
+      "gallery": "house-low-density-gallery-1",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          746
+        ],
+        [
+          1067,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "5b7d8bb7f7dec4dc5748721a1d26b0ff758893a155915b3c40d9369bcfab09ea"
+    },
+    "v6": {
+      "gallery": "house-low-density-gallery-1",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          746
+        ],
+        [
+          1067,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "bf99633b96c68cd1a51cdb332a9231a5eb5c795230d1d60d13db1e33a5aac7a0"
+    },
+    "v6.1": {
+      "gallery": "house-low-density-gallery-2",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          746
+        ],
+        [
+          1317,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "000dfbfbe1ef65f5f7d72f65bd0c51429bc909a516241454b17f435a2420db37"
+    },
+    "v6.2": {
+      "gallery": "house-low-density-gallery-2",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          746
+        ],
+        [
+          1317,
+          813
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "edf825fb6a8eef3c2bdf17de6cef2e031c0335c7cd4af13bf5457666735f8e26"
+    }
+  },
+  "exterior-capture-house": {
+    "baseline": {
+      "gallery": "exterior-capture-house-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "v1",
+        "v2"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          996
+        ],
+        [
+          835,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "09c6d8461bda1b496199c7810e8a6a6faa34806dbc3e9daf81dbc1d1a5bcee45"
+    },
+    "v1": {
+      "gallery": "exterior-capture-house-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline",
+        "v2"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          996
+        ],
+        [
+          835,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "09c6d8461bda1b496199c7810e8a6a6faa34806dbc3e9daf81dbc1d1a5bcee45"
+    },
+    "v2": {
+      "gallery": "exterior-capture-house-gallery-0",
+      "slot": "r1c1",
+      "shared_with": [
+        "baseline",
+        "v1"
+      ],
+      "bounds_xz": [
+        [
+          651,
+          996
+        ],
+        [
+          835,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "09c6d8461bda1b496199c7810e8a6a6faa34806dbc3e9daf81dbc1d1a5bcee45"
+    },
+    "v3": {
+      "gallery": "exterior-capture-house-gallery-0",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          651,
+          996
+        ],
+        [
+          835,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "c3b00fca2d0f4c91a3bad00972b42d0890ba5ac3e231fae51cb74e8db08c7134"
+    },
+    "v4": {
+      "gallery": "exterior-capture-house-gallery-1",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          996
+        ],
+        [
+          1085,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "922229eea79e3c6f0848f9777c253ea86835bc432c926266325228c9429f872f"
+    },
+    "v5": {
+      "gallery": "exterior-capture-house-gallery-1",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          901,
+          996
+        ],
+        [
+          1085,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "b41f4385d5ca872318bd4a0c8bd80c39dce5e740abb5923c57e1704366c41c35"
+    },
+    "v6": {
+      "gallery": "exterior-capture-house-gallery-2",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          996
+        ],
+        [
+          1335,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "bef6f3bf46bbea47ae0847aa2303e6278938e765bab062df0bc339644fd5e251"
+    },
+    "v6.1": {
+      "gallery": "exterior-capture-house-gallery-2",
+      "slot": "r1c2",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1151,
+          996
+        ],
+        [
+          1335,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "6c24b686cc99966a4cb94b8ddd6241b481dd3042c3e5360a6964930ece2f2081"
+    },
+    "v6.2": {
+      "gallery": "exterior-capture-house-gallery-3",
+      "slot": "r1c1",
+      "shared_with": [],
+      "bounds_xz": [
+        [
+          1401,
+          996
+        ],
+        [
+          1469,
+          1058
+        ]
+      ],
+      "status": "verified",
+      "payload_sha256": "3b56e25b91f9632c9b9fe76b6add08939f222ed4daa8ed765a0675532d23a026"
+    }
+  }
+}

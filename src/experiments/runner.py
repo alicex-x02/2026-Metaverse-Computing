@@ -28,6 +28,7 @@ from src.experiments.budget import (
     M13_PHASES,
     M16_PHASES,
     M21_PHASE,
+    M22_PHASE,
     MODELS,
     PILOT_CAMPAIGN,
     TOTAL,
@@ -195,7 +196,7 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     if config.agent_version == "v2" and config.mode == "live":
         if budget_phase == "comparison":
             budget_phase = "v2_sam" if method == "llm_sam" else "v2_comparison"
-        if (budget_phase not in V2_LIMITS or campaign_id != PILOT_CAMPAIGN
+        if (budget_phase not in V2_LIMITS.keys() | {M22_PHASE} or campaign_id != PILOT_CAMPAIGN
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V2 live runs must use a V2 phase in the original persistent campaign.")
     elif config.agent_version == "v3" and config.mode == "live":
@@ -205,18 +206,18 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V3 live runs require a V3 phase in the original cumulative campaign.")
     elif config.agent_version == "v5":
-        if scene_id != "demo-building" or resolution not in {64, 128} or input_dir is not None:
+        if (scene_id != "demo-building" and budget_phase != M22_PHASE) or resolution not in {64, 128} or input_dir is not None:
             raise ValueError("V5 is scoped to the archived Seem Kirke inputs.")
-        if config.mode == "live" and (budget_phase not in V5_PHASES.keys() | M16_PHASES.keys() | {M21_PHASE} or campaign_id != PILOT_CAMPAIGN
+        if config.mode == "live" and (budget_phase not in V5_PHASES.keys() | M16_PHASES.keys() | {M21_PHASE, M22_PHASE} or campaign_id != PILOT_CAMPAIGN
                                     or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file()):
             raise ValueError("V5 paid runs require the existing cumulative ledger and a V5 phase.")
         if config.mode == "live" and config.max_iterations == 10 and (not config.resume_checkpoint or
                 budget_phase not in {"v5_extension", "v5_terra"}):
             raise ValueError("Paid extension to ten requires the original trajectory checkpoint and authorized extension phase.")
     elif config.agent_version == "v4":
-        if scene_id != "demo-building" or resolution not in {64, 128} or input_dir is not None:
+        if (scene_id != "demo-building" and budget_phase != M22_PHASE) or resolution not in {64, 128} or input_dir is not None:
             raise ValueError("The V4 experiment is scoped to the archived Seem Kirke 64/128 inputs.")
-        if (config.mode == "live" and (budget_phase not in V4_PHASES or campaign_id != PILOT_CAMPAIGN
+        if (config.mode == "live" and (budget_phase not in V4_PHASES.keys() | {M22_PHASE} or campaign_id != PILOT_CAMPAIGN
                 or not (root / "outputs/budget" / campaign_id / "budget_ledger.json").is_file())):
             raise ValueError("V4 paid execution requires the original cumulative ledger and a V4 phase.")
     elif budget_phase in (V2_LIMITS | V3_LIMITS | M13_PHASES | V4_PHASES | V5_PHASES | M16_PHASES):
@@ -253,6 +254,8 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
     if config.agent_version in {"v4", "v5"} and profile and config.semantic_agent and (root / config.semantic_agent).is_file():
         ceiling = (study["grounding"]["output_token_ceiling"] if budget_phase == M21_PHASE
                    else read_yaml(root / config.semantic_agent)["output_token_ceiling"])
+        if budget_phase == M22_PHASE and config.agent_version == 'v5':
+            ceiling = 5600
         profile = profile.model_copy(update={"max_output_tokens": ceiling})
     missing = [issue] if issue else []
     initial = None
@@ -278,6 +281,17 @@ def plan_run(scene_id: str, method: str, resolution: int, backend: str, *,
                 or gate.get("input_fingerprint") != initial.fingerprint
                 or not any((root / ref).is_file() for ref in scene.reference_images)):
             missing.append("M-13 requires a passed offline quality gate for this exact input and a local reference.")
+    if budget_phase == M22_PHASE:
+        report = root / "outputs/reports/m22-generalization"
+        verified = load_json(report / "scene_manifest.json").get(scene_id, {})
+        matrix = load_json(report / "experiment_matrix.json")
+        if (not initial or verified.get("input_fingerprint") != initial.fingerprint or campaign_id != PILOT_CAMPAIGN
+                or verified.get("geometry_gate", {}).get("status") not in {"ready", "ready_with_limitations"}
+                or resolution != 64 or backend != "cpu" or method != "llm" or config.mode != "live"
+                or not profile or profile.model_id != "gpt-6-luna" or input_dir is not None or config.focus_run
+                or not any(r["scene"] == scene_id and r["method"] == config.agent_version and r["status"] == "pending"
+                           for r in matrix)):
+            raise ValueError("M-22 requires a pending Luna Boxes condition and an audited immutable R64 input.")
     sam_path = root / config.sam_manifest if config.sam_manifest else None
     sam_ready = method == "llm_sam" and (config.agent_version in {"v4", "v5"} or sam_path is not None and sam_path.is_file())
     if (method == "llm" or sam_ready) and config.mode == "live":
@@ -344,7 +358,10 @@ def run_once(plan: RunPlan, output: Path, *, run_name: str | None = None, reques
     manifest = None
     try:
         start = perf_counter()
-        cache_dir, manifest, reuse = ensure_initial(plan.root, output, plan.initial, plan.legacy)
+        cache_output = plan.root / "outputs/experiments" if plan.budget_phase == M22_PHASE else output
+        if plan.budget_phase == M22_PHASE and not (cache_output/"_initial"/plan.fingerprint).is_dir():
+            raise ValueError("M-22 requires the original cached Baseline.")
+        cache_dir, manifest, reuse = ensure_initial(plan.root, cache_output, plan.initial, plan.legacy)
         initial_seconds = round(perf_counter() - start, 6)
         # Source location and scene metadata belong to this run, even if another scene warmed the cache.
         manifest = {**manifest, "input_ply": str(plan.scene.input_ply), "cache_usage": reuse,

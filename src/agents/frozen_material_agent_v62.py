@@ -90,6 +90,8 @@ def loaded():
 def validate_plan(plan, tables, historical, opts):
     result = {}
     for row in plan.selections:
+        if row.group not in tables:
+            raise ValueError("Luna returned an unknown material group.")
         allowed = {item["block"] for item in tables[row.group]["shortlist"] if item["eligible"]}
         if (row.group in result or row.block not in allowed or not 1 <= len(row.ranking) <= 3
                 or row.ranking[0] != row.block or len(set(row.ranking)) != len(row.ranking)
@@ -191,11 +193,14 @@ def evaluate(data, source, choices, tables, opts):
                  "protected_exceptions": len(protected), "protected_materials": dict(Counter(states[p] for p in protected)),
                  "canonical_ratio": 1-len(residual)/len(selected) if selected else None, "residual_coordinates": residual}
     values = [row["delta_e_00"] for row in by_component.values()]
+    groups = opts.get("group_families", dict(zip(opts["groups"], opts["groups"], strict=True)))
+    roofs = [role for group, family in groups.items() if family == "roof" for role in opts["groups"][group]]
+    walls = [role for group, family in groups.items() if family == "wall" for role in opts["groups"][group]]
     return {"components": by_component, "mean_equal": float(np.mean(values)), "worst": max(values),
             "weighted_by_editable_voxels": float(np.average(values, weights=[row["editable"] for row in by_component.values()])),
-            "shared_roof_score": float(np.mean([by_component[role]["delta_e_00"] for role in opts["groups"]["roof"]])),
-            "shared_roof": len({choices[role] for role in opts["groups"]["roof"]}) == 1,
-            "shared_wall": len({choices[role] for role in opts["groups"]["wall"]}) == 1}
+            "shared_roof_score": float(np.mean([by_component[role]["delta_e_00"] for role in roofs])) if roofs else None,
+            "shared_roof": len({choices[role] for role in roofs}) == 1 if roofs else None,
+            "shared_wall": len({choices[role] for role in walls}) == 1 if walls else None}
 
 
 def run(source, variant, grouped, plan, opts, tables, shared, report, seconds):

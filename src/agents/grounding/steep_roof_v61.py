@@ -103,7 +103,7 @@ def side_taper(tower, onset, scale=NATIVE_SCALE):
     return result, upright, sides
 
 
-def infer(data, old_domain, opts, *, protect_apex=True):
+def infer(data, old_domain, opts, *, protect_apex=True, steep=True):
     scale = SpatialScale(opts.get("pitch_ratio", 1.0))
     d = scale.distance
     geometry = BlockGeometry(data)
@@ -112,7 +112,7 @@ def infer(data, old_domain, opts, *, protect_apex=True):
     footprint = ndimage.binary_dilation((seed | wall_seed).any(axis=1), iterations=d(1))
     tower = old_domain.scope & footprint[:, None, :]
     area = tower.sum(axis=(0, 2))
-    onset = estimate_onset(area, np.argwhere(seed)[:, 1], opts["onset_area_ratio"], scale)
+    onset = estimate_onset(area, np.argwhere(seed)[:, 1], opts["onset_area_ratio"], scale) if steep else None
     sections = section_profile(tower)
     empty = np.zeros_like(tower)
     if onset is None:

@@ -1,0 +1,9 @@
+{
+  "scene": "museum-school-house",
+  "method": "v6",
+  "resolution": 64,
+  "baseline_sha256": "68b757e9a098406b20427185a74183e17c176d52406fe3465ae5b6e380c1a396",
+  "status": "failed",
+  "shared": "outputs/reports/m22-generalization/shared_late/museum-school-house/v6",
+  "reason": "FileNotFoundError: [Errno 2] No such file or directory: 'outputs/experiments/museum-school-house/3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def/resolution_64/baseline/no_model/m13-baseline-261204T030056Z-4dc051f882b9/conversion_report.json'"
+}

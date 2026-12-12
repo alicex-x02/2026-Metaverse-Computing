@@ -40,6 +40,8 @@ REPORTS = {
     'funes-m13': ('ARCHITECTURAL_3DGS_DATASET', 'M13_EXPERIMENT_REPORT'),
     'm16-astra': ('M16_ASTRA_V5_EXPERIMENT', 'ASTRA_LUNA_FAILURE_COMPARISON'),
     'm21-resolution-study': ('M21_HIGH_RESOLUTION_EVALUATION',),
+    'm22-generalization': ('M22_GENERALIZATION_EXPERIMENT', 'M22_AGENT_EVOLUTION_BENCHMARK',
+                           'M22_GENERALIZATION_FAILURE_ANALYSIS'),
     'minecraft-live-deployment': ('M20_MINECRAFT_LIVE_DEPLOYMENT',),
     'minecraft_deployment': ('MINECRAFT_EXHIBITION',),
     'semantic-functional': ('LLM_AGENT_METHOD', 'LLM_AGENT_TEST_REPORT'),
@@ -60,10 +62,11 @@ def slug(value):
     return re.sub(r'[^a-z0-9-]+', '-', str(value).lower()).strip('-') or 'unrecorded'
 
 
-def inventory():
-    for root, dirs, files in os.walk('.'):
+def inventory(start=Path('.')):
+    for root, dirs, files in os.walk(start):
         folder = Path(root)
-        dirs[:] = [d for d in dirs if d != '.git' and folder/d != ARCHIVE and not (folder/d).is_symlink()]
+        dirs[:] = [d for d in dirs if d not in {'.git', '_work'} and not d.startswith('.iteration_')
+                   and folder/d != ARCHIVE and not (folder/d).is_symlink()]
         for name in files:
             path = folder/name
             if path.suffix.lower() in EXTENSIONS:
@@ -181,7 +184,7 @@ def identify(path):
         resolution = resolution or resolution_match[1]
     if not resolution and group in {'m16-astra', 'minecraft-live-deployment', 'minecraft_deployment', 'agent-v6', 'agent-v6-1', 'agent-v6-2'}:
         resolution = 64
-    if group in {'minecraft-live-deployment', 'm21-resolution-study'} and 'screenshots' in p:
+    if group in {'minecraft-live-deployment', 'm21-resolution-study', 'm22-generalization'} and 'screenshots' in p:
         launch = read_metadata(path.parent.parent/'deployment_manifest.json')
         shot = path.stem.replace('-facade', '')
         if group == 'm21-resolution-study' and shot in {'roof', 'spire-unresolved'}:
@@ -204,6 +207,10 @@ def identify(path):
     if not agent and agent_match:
         version = re.sub(r'[._-]', '', agent_match[1])
         agent = f'v{version[0]}-{version[1]}' if len(version) == 2 else f'v{version}'
+    if group == 'm22-generalization' and (scene or agent):
+        resolution = resolution or 64
+        if agent and agent.startswith('v'):
+            model = model or 'gpt-6-luna'
     if not agent and group == 'm16-astra':
         agent = 'v5'
     if not agent and group in {'funes-capture-photos', 'source-references', 'dataset_preview', 'mesh_conversion'}:
@@ -341,10 +348,10 @@ def git_images(ref):
     return [Path(name) for name in result.split('\0') if Path(name).suffix.lower() in EXTENSIONS]
 
 
-def build(previous):
+def build(previous, source_prefix=None):
     ARCHIVE.mkdir(parents=True, exist_ok=True)
     rows = []
-    for path in sorted(inventory()):
+    for path in sorted(inventory(source_prefix or Path('.'))):
         reason = exclusion(path)
         metadata = {} if reason else identify(path)[0]
         rows.append({'source': path.as_posix(), 'status': 'excluded' if reason else 'candidate', 'reason': reason, **metadata})
@@ -357,13 +364,20 @@ def build(previous):
     history = read_index()
     historical_paths = set()
     for row in history:
+        source = Path(row['source'])
+        if (source_prefix and source.is_relative_to(source_prefix)
+                and any(part == '_work' or part.startswith('.iteration_') for part in source.parts)):
+            continue
+        keep = source_prefix and row['source'] not in current
+        if keep:
+            rows.append(row)
         if not row['published']:
             continue
         path = Path(row['published'])
-        if path.is_file() and file_digest(path) == row['published_sha256']:
+        if path.is_file() and (source_prefix or file_digest(path) == row['published_sha256']):
             historical_paths.add(path)
             known[row['source_sha256']] = {key: row[key] for key in ('published', 'published_bytes', 'published_sha256', 'encoding')}
-            if row['source'] not in current:
+            if not source_prefix and row['source'] not in current:
                 rows.append(row)
     for path in tracked - historical_paths:
         if path.is_file():
@@ -374,6 +388,8 @@ def build(previous):
                               'published_sha256': sha, 'encoding': 'already tracked'}
     by_sha = defaultdict(list)
     for row in rows:
+        if source_prefix and row['source'] not in current:
+            continue
         if row['reason']:
             row['status'] = 'excluded'
         elif row['source'] not in current:
@@ -432,15 +448,24 @@ def refresh_views():
     views(rows)
 
 
-def verify():
+def verify(source_prefix=None):
     rows = read_index()
-    items = {r['published']: r for r in rows if r['published']}
+    selected = [r for r in rows if not source_prefix or Path(r['source']).is_relative_to(source_prefix)]
+    items = {r['published']: r for r in selected if r['published']}
     for name, row in items.items():
         path = Path(name)
         if path.stat().st_size != int(row['published_bytes']) or file_digest(path) != row['published_sha256']:
             raise ValueError(f'Archive digest mismatch: {path}')
     counts = Counter()
-    for page in ARCHIVE.rglob('*.md'):
+    if source_prefix:
+        groups = {row['experiment'] for row in selected if row['published']}
+        galleries = (ARCHIVE/'galleries'/group for group in groups)
+        pages = [ARCHIVE/'README.md', ARCHIVE/'EXCLUSIONS.md', *(page for group in galleries for page in group.rglob('*.md'))]
+        counted = [row for row in rows if row['experiment'] in groups]
+    else:
+        pages = sorted(ARCHIVE.rglob('*.md'))
+        counted = rows
+    for page in pages:
         content = page.read_text(encoding='utf-8')
         links = re.findall(r'(?:\]\(([^\s)]+)\)|(?:href|src)="([^"]+)")', content)
         for markdown, html in links:
@@ -453,7 +478,7 @@ def verify():
                 raise ValueError(f'Broken relative link {link} in {page}')
             counts['relative_links'] += 1
         counts['embeds'] += content.count('![')
-    if counts['embeds'] != sum(bool(row['published']) for row in rows):
+    if counts['embeds'] != sum(bool(row['published']) for row in counted):
         raise ValueError('The embedded gallery count differs from the published source-row count.')
     print(json.dumps({'verified_image_hashes': len(items), **counts}))
 
@@ -462,10 +487,11 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('action', choices=('build', 'index', 'verify'))
     cli.add_argument('--previous', default='origin/main')
+    cli.add_argument('--source-prefix', type=Path, help='Publish one source subtree while preserving all prior entries.')
     args = cli.parse_args()
     if args.action == 'build':
-        build(args.previous)
+        build(args.previous, args.source_prefix)
     elif args.action == 'index':
         refresh_views()
     else:
-        verify()
+        verify(args.source_prefix)

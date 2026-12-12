@@ -1,5 +1,7 @@
 # Reality2Craft
 
+M-22 compares nine R64 conditions across five buildings. [Study and metrics](docs/M22_GENERALIZATION_EXPERIMENT.md) · [Image gallery](docs/results/galleries/m22-generalization/README.md)
+
 [공개 실험 이미지 아카이브](docs/results/README.md)에서 Baseline, Agent 비교, 진단·실패 사례, 실제 Minecraft 스크린샷을 볼 수 있습니다. [실험 결과 공개 기준](AGENTS.md)
 
 Method 02는 참조 이미지와 초기 블록을 관찰하고, 검증된 영역에서 재질·기능 블록·내부 공간을 편집합니다. [Semantic and Functional Agent](docs/LLM_AGENT_METHOD.md) · [Seem Kirke 및 합성 건물 검증](docs/LLM_AGENT_TEST_REPORT.md)

@@ -1,0 +1,8 @@
+{
+  "run": "m22-v2-261212T002239Z-478406d317b7",
+  "operation": "critic",
+  "input_tokens": 15279,
+  "conservative_usd": 0.0021008625000000004,
+  "prior_reserved_usd": 0.00539,
+  "evidence": "The sole HTTP row confirmed budget_exceeded after input token count; the generation was never sent."
+}

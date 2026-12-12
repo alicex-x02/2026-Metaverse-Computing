@@ -34,6 +34,7 @@ from src.agents.semantic_v4 import (
     registry,
 )
 from src.experiments.artifacts import load_json, object_hash, sha256_file, write_json
+from src.experiments.budget import M22_PHASE
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult
 from src.geometry.editing_preview import render_view
@@ -79,12 +80,14 @@ class SharedEvidence:
             if not self.focus_keys:
                 raise ValueError("The prior run has no unresolved material surface to ground.")
             self.identity["targeted_from"] = {"run": prior.name, "instances": sorted(self.focus_keys)}
-        self.folder = ctx.root / "outputs/reports/agent-v4/shared" / object_hash(self.identity)[:24]
+        parent = 'm22-generalization/shared_v4' if ctx.budget_phase == M22_PHASE else 'agent-v4/shared'
+        self.folder = ctx.root / 'outputs/reports' / parent / object_hash(self.identity)[:24]
         self.initial_folder = cache
 
     def call(self, stage, payload, schema, images, budget):
         decision = self.agent.decision
-        decision.phase = "v4_terra" if self.ctx.model.profile_id == "gpt_b" else budget
+        if self.ctx.budget_phase != M22_PHASE:
+            decision.phase = "v4_terra" if self.ctx.model.profile_id == "gpt_b" else budget
         return decision.request(stage, self.agent._prompt(stage.split("_", 1)[0], payload), schema, images)
 
     def load(self):
@@ -178,6 +181,8 @@ class SharedEvidence:
         write_json(folder / "localization_results.json", {"observations": [x.model_dump(mode="json") for x in observations],
                                                          "unresolved": sorted(unresolved), "rejected": rejected})
         write_json(folder / "sam_prompt_manifest.json", boxes)
+        if self.ctx.budget_phase == M22_PHASE:
+            return perception, entries, tasks, boxes, {"masks": [], "reason": "M-22 Boxes-only condition"}
         sam_file = views / "segmentation.json"
         if not sam_file.is_file() and (views / "masks").exists():
             (views / "masks").rename(views / f"failed_masks_{len(list(views.glob('failed_masks_*')))}")
@@ -210,22 +215,25 @@ class SemanticFirstAgent(FunctionalAgent):
             loose = bmask(view.pixels.shape, prompt["box"])
             box_cells = surface(view, loose, occupied, ent["structural_role"])
             box_seeds[key].update(box_cells)
-            row = segmentation[label]
-            ctx = shared / "registered"
-            for field, relative in (("image", f"renders/{name}.png"), ("visibility", f"renders/{name}.pixels.npz"),
-                                    ("camera", f"cameras/{name}.projection.json"), ("mask", row["mask"])):
-                if sha256_file(ctx / relative) != row[f"{field}_sha256"]:
-                    raise ValueError(f"Stale registered segmentation {label}: {field}")
+            row = segmentation.get(label)
             accepted, reason, artifact = None, None, None
-            variants = [{"path": row["mask"], "sha256": row["mask_sha256"]}, *row.get("alternatives", [])]
-            for variant in variants:
-                if sha256_file(ctx / variant["path"]) != variant["sha256"]:
-                    raise ValueError("Raw SAM variant checksum mismatch.")
-                raw = read_binary(ctx / variant["path"])
-                accepted, reason = filter_mask(raw, view, prompt, is_opening)
-                if accepted is not None:
-                    artifact = variant["path"]
-                    break
+            if row is not None:
+                ctx = shared / "registered"
+                for field, relative in (("image", f"renders/{name}.png"), ("visibility", f"renders/{name}.pixels.npz"),
+                                        ("camera", f"cameras/{name}.projection.json"), ("mask", row["mask"])):
+                    if sha256_file(ctx / relative) != row[f"{field}_sha256"]:
+                        raise ValueError(f"Stale registered segmentation {label}: {field}")
+                variants = [{"path": row["mask"], "sha256": row["mask_sha256"]}, *row.get("alternatives", [])]
+                for variant in variants:
+                    if sha256_file(ctx / variant["path"]) != variant["sha256"]:
+                        raise ValueError("Raw SAM variant checksum mismatch.")
+                    raw = read_binary(ctx / variant["path"])
+                    accepted, reason = filter_mask(raw, view, prompt, is_opening)
+                    if accepted is not None:
+                        artifact = variant["path"]
+                        break
+            elif self.context.budget_phase != M22_PHASE:
+                raise ValueError(f"Missing registered segmentation {label}.")
             support = surface(view, accepted, occupied, ent["structural_role"]) if accepted is not None else set()
             if accepted is not None:
                 save_binary(self.output / f"{label}_accepted.png", accepted)
@@ -239,11 +247,15 @@ class SemanticFirstAgent(FunctionalAgent):
                 old = openings.get(key, {})
                 if not old or (not old.get("verified") and candidate.get("verified")):
                     openings[key] = candidate
-            runs[label] = {"instance_id": key, "view": name, "raw_mask": row["mask"], "raw_overlay": row["overlay"],
+            runs[label] = {"instance_id": key, "view": name, "raw_mask": (row or {}).get("mask"),
+                           "raw_overlay": (row or {}).get("overlay"),
                            "accepted": accepted is not None, "rejection": reason, "accepted_raw_variant": artifact,
                            "accepted_mask": f"{label}_accepted.png" if accepted is not None else None,
                            "visible_voxels": len(support), "box_voxels": len(box_cells)}
-        if not any(row["accepted"] and row["visible_voxels"] for row in runs.values()):
+        if self.context.budget_phase == M22_PHASE:
+            if not any(item["box_voxels"] for item in runs.values()):
+                raise ValueError("Grounding gate failed: no registered boxes with visible semantic coordinates.")
+        elif not any(item["accepted"] and item["visible_voxels"] for item in runs.values()):
             raise ValueError("Grounding gate failed: no validated visible semantic SAM masks.")
         protected = self.assembly.protected_openings | set().union(*(o["frame"] for o in openings.values()))
         occupied_masks, provenance, grounding = {}, {}, {}
@@ -304,7 +316,7 @@ class SemanticFirstAgent(FunctionalAgent):
             elif op == "material_replacement" and target in material_candidates(item, self.context.palette):
                 role = "roof" if item["structural_role"].endswith("roof") else "wall"
                 editor.material(key, target, masks[key], role)
-            elif op == "functional_block_replacement":
+            elif op == "functional_block_replacement" and self.context.budget_phase != M22_PHASE:
                 editor.functional(key, item["semantic_type"], target, openings.get(key))
             elif op == "structural_shape_refinement" and item["structural_role"].endswith("roof"):
                 editor.structural(key, target, masks[key])
@@ -335,7 +347,8 @@ class SemanticFirstAgent(FunctionalAgent):
             if item["opening"]:
                 item["opening"] = {k: v for k, v in item["opening"].items() if k not in
                                    {"cells", "frame", "supports", "occupied_on_plane"}}
-        self.decision.phase = "v4_terra" if self.context.model.profile_id == "gpt_b" else "v4_editing"
+        if self.context.budget_phase != M22_PHASE:
+            self.decision.phase = "v4_terra" if self.context.model.profile_id == "gpt_b" else "v4_editing"
         self.decision.max_tokens = min(self.decision.max_tokens, 3500)
         initial = shared.folder / "registered/renders"
         images = tuple(image_input(path) for path in self.references[:1])
@@ -350,7 +363,8 @@ class SemanticFirstAgent(FunctionalAgent):
         self.apply(plan.intents, entries, masks, openings, transactions)
         self.editor.blocks = transactions.blocks
         final = self._snapshot(self.output / "after_initial_edit", all_views=True)
-        self.decision.phase = "v4_terra" if self.context.model.profile_id == "gpt_b" else "v4_verification"
+        if self.context.budget_phase != M22_PHASE:
+            self.decision.phase = "v4_terra" if self.context.model.profile_id == "gpt_b" else "v4_verification"
         review = self.decision.request("critic", self._prompt("critic", {
             "reference_evidence_id": "reference_01",
             "instances": compact, "actual_commits": [{k: v for k, v in row.items() if k != "delta"}
@@ -361,7 +375,8 @@ class SemanticFirstAgent(FunctionalAgent):
         self.editor.blocks = transactions.blocks
         navigation = self._navigate()
         envelope = self.editor.inside
-        removed = transactions.hollow(set(map(tuple, np.argwhere(envelope.removal).tolist())),
+        candidates = set() if self.context.budget_phase == M22_PHASE else set(map(tuple, np.argwhere(envelope.removal).tolist()))
+        removed = transactions.hollow(candidates,
                                       set(map(tuple, np.argwhere(envelope.protected).tolist())),
                                       navigation["entrances"], self.context.initial.dimensions,
                                       policy.max_interior_removed)

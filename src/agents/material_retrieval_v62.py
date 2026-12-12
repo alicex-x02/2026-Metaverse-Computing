@@ -61,11 +61,11 @@ def sample(image, polygons):
     return result, mask, keep
 
 
-def reference(reference_path, folder):
+def reference(reference_path, folder, regions=None, descriptions=None):
     rows, masks = {}, {}
     with Image.open(reference_path) as original:
         image = original.convert("RGB")
-    for role, polygons in REGIONS.items():
+    for role, polygons in (REGIONS if regions is None else regions).items():
         stats, mask, keep = sample(image, polygons)
         canvas = Image.new("RGB", image.size, "#e2e8f0")
         canvas.paste(image, mask=mask)
@@ -73,7 +73,8 @@ def reference(reference_path, folder):
         canvas.crop(mask.getbbox()).save(target)
         masks[role] = np.asarray(mask)
         masks[f"{role}_trimmed"] = keep
-        rows[role] = {**stats, "crop": str(target), "polygon_750px": polygons, "texture_description": DESCRIPTIONS[role],
+        rows[role] = {**stats, "crop": str(target), "polygon_750px": polygons,
+                      "texture_description": (DESCRIPTIONS if descriptions is None else descriptions)[role],
                       "crop_confidence": "limited" if role == "foundation" else "reviewed_visible_surface",
                       "provenance": "publisher image, reviewed 2D sample, unregistered camera"}
     write_json(folder/"reference_appearance.json", {"reference_sha256": sha256_file(reference_path), "components": rows})
@@ -123,9 +124,9 @@ def retrieve(palette, refs, group, roles, opts, historical):
     for item in semantic:
         diversity.setdefault(item["family"], item)
     # Keep the optima as well as the best representatives of plausible families and the historical control.
-    previous = next(row for row in eligible if row["block"] == historical)
+    previous = [row for row in eligible if row["block"] == historical]
     merged = {}
-    ordered = [*color[:3], *semantic[:3], previous, *diversity.values(), *semantic]
+    ordered = [*color[:3], *semantic[:3], *previous, *diversity.values(), *semantic]
     for item in ordered:
         merged.setdefault(item["block"], item)
         if len(merged) >= opts["top_k"]:
@@ -138,7 +139,7 @@ def retrieve(palette, refs, group, roles, opts, historical):
 
 
 def rankings(palette, refs, opts, historical, folder):
-    result = {group: retrieve(palette, refs, group, roles, opts, historical[roles[0]])
+    result = {group: retrieve(palette, refs, opts.get("group_families", {}).get(group, group), roles, opts, historical[roles[0]])
               for group, roles in opts["groups"].items()}
     write_json(folder/"candidate_rankings.json", result)
     with (folder/"color_distance_matrix.csv").open("w", newline="", encoding="utf-8") as stream:

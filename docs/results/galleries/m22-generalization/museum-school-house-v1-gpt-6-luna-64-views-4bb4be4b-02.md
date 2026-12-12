@@ -1,0 +1,9 @@
+# m22-generalization · museum-school-house / v1 / gpt-6-luna / 64 / views
+
+[Experiment image index](README.md) · [M22 Generalization Experiment](../../../M22_GENERALIZATION_EXPERIMENT.md) · [M22 Agent Evolution Benchmark](../../../M22_AGENT_EVOLUTION_BENCHMARK.md) · [M22 Generalization Failure Analysis](../../../M22_GENERALIZATION_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![front](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/a9aea6628586/front.png)](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/a9aea6628586/front.png) | front<br><code>outputs/reports/m22-generalization/runs/museum-school-house/3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def/resolution_64/llm/gpt_a/m22-v1-261212T002105Z-2cccc4687974/stages/04_hollowing/front.png</code><br>already published |
+| [![right](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/dc3088452295/right.png)](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/dc3088452295/right.png) | right<br><code>outputs/reports/m22-generalization/runs/museum-school-house/3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def/resolution_64/llm/gpt_a/m22-v1-261212T002105Z-2cccc4687974/stages/04_hollowing/right.png</code><br>already published |
+| [![top](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/b68e9865c2df/top.png)](../../media/grounding/museum-school-house/unrecorded/unrecorded/multiple-or-unrecorded/grounding/b68e9865c2df/top.png) | top<br><code>outputs/reports/m22-generalization/runs/museum-school-house/3180e3b2f3b58da75910dd34f7e50e86af01e0460fd187b76bb2556ad2d83def/resolution_64/llm/gpt_a/m22-v1-261212T002105Z-2cccc4687974/stages/04_hollowing/top.png</code><br>already published |

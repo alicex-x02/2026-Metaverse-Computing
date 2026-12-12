@@ -1,0 +1,9 @@
+# m22-generalization · exterior-capture-house / v2 / gpt-6-luna / 64 / detail
+
+[Experiment image index](README.md) · [M22 Generalization Experiment](../../../M22_GENERALIZATION_EXPERIMENT.md) · [M22 Agent Evolution Benchmark](../../../M22_AGENT_EVOLUTION_BENCHMARK.md) · [M22 Generalization Failure Analysis](../../../M22_GENERALIZATION_FAILURE_ANALYSIS.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![roof close up](../../media/m22-generalization/exterior-capture-house/baseline/none/64/detail/aa20193ac0e6/roof_close_up.png)](../../media/m22-generalization/exterior-capture-house/baseline/none/64/detail/aa20193ac0e6/roof_close_up.png) | roof close up<br><code>outputs/reports/m22-generalization/figures/exterior-capture-house/v2/roof_close_up.png</code><br>already published |
+| [![interior comparison](../../media/m22-generalization/exterior-capture-house/v1/gpt-6-luna/64/detail/933e71abd81e/interior_comparison.png)](../../media/m22-generalization/exterior-capture-house/v1/gpt-6-luna/64/detail/933e71abd81e/interior_comparison.png) | interior comparison<br><code>outputs/reports/m22-generalization/runs/exterior-capture-house/8ec685570eb60a7c2ddab80b3ebd19ab067c78b95fd09e49bbae774d75f5e5ca/resolution_64/llm/gpt_a/m22-v2-261212T003625Z-9c5bf36af48d/interior_comparison.png</code><br>exact duplicate |
+| [![protected interior navigation](../../media/m22-generalization/exterior-capture-house/v1/gpt-6-luna/64/detail/4a302c42e12b/protected_interior_navigation.png)](../../media/m22-generalization/exterior-capture-house/v1/gpt-6-luna/64/detail/4a302c42e12b/protected_interior_navigation.png) | protected interior navigation<br><code>outputs/reports/m22-generalization/runs/exterior-capture-house/8ec685570eb60a7c2ddab80b3ebd19ab067c78b95fd09e49bbae774d75f5e5ca/resolution_64/llm/gpt_a/m22-v2-261212T003625Z-9c5bf36af48d/protected_interior_navigation.png</code><br>exact duplicate |

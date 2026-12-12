@@ -23,7 +23,13 @@ def inherited_materials(original, parent=None, overrides=None):
 def registry(source, choices, seeds, completed, unresolved, variant, provenance):
     records = {}
     for role, (path, policy) in ROLES.items():
-        entry = source.entries[role]
+        entry = source.entries.get(role)
+        if entry is None:
+            continue
+        if getattr(source, "generic_hierarchy", False) and role in ("raised_roof", "raised_wall"):
+            path = "building.roof.raised_roof" if role == "raised_roof" else "building.wall.raised_wall"
+            if role == "raised_roof" and not getattr(source, "steep_roof", False):
+                policy = "conventional"
         parent, subtype = path.rsplit(".", 1)
         records[path] = {"stable_component_id": path, "parent": parent, "subtype": subtype,
                          "architectural_instance_id": entry["id"], "reference_appearance": entry["appearance"],

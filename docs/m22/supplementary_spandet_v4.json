@@ -1,0 +1,15 @@
+{
+  "scene": "spandet-kirke",
+  "method": "v4",
+  "resolution": 64,
+  "baseline_sha256": "6af341abc357f4462d35d5c019fe7e26f00ec8aa142935f25de16712657bcd2c",
+  "status": "new",
+  "run": "outputs/reports/m22-generalization/runs/spandet-kirke/fe9cf69d9a521ed4e5e04f4a4e56e2b2fc550e41fb3005ac1f75b994a0add60d/resolution_64/llm/gpt_a/m22-v4-261212T001639Z-81273b28ae7e",
+  "sha256": "64f999a33a0b26e11b557fc0d1ff13e3ffc8ba280b140c20b40e1513e61382ee",
+  "schematic_sha256": "b5091ecd289ce54b5461e375d713ca1d52b4e0a49f806f8c088af8c76077699a",
+  "model": "gpt-6-luna",
+  "blocks": 8627,
+  "code_revision": "1a1cd12ee6052fb431aa2c75fce1a553bbeea020",
+  "config_sha256": "e39f5a06dbe05897eaba2d9cc280b38e9388d3ec7267a3abd153c21daaef25ac",
+  "reason": "Historical Boxes code ran SAM as diagnostic admission gate. Preserve outside the strict M-22 matrix. The replacement reuses identical publisher perception and registered-box localizations."
+}
