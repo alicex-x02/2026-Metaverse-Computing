@@ -42,6 +42,7 @@ REPORTS = {
     'm21-resolution-study': ('M21_HIGH_RESOLUTION_EVALUATION',),
     'm22-generalization': ('M22_GENERALIZATION_EXPERIMENT', 'M22_AGENT_EVOLUTION_BENCHMARK',
                            'M22_GENERALIZATION_FAILURE_ANALYSIS'),
+    'm22-1-recovery': ('M22_1_FAILED_CONDITION_RECOVERY', 'M22_AGENT_EVOLUTION_BENCHMARK'),
     'minecraft-live-deployment': ('M20_MINECRAFT_LIVE_DEPLOYMENT',),
     'minecraft_deployment': ('MINECRAFT_EXHIBITION',),
     'semantic-functional': ('LLM_AGENT_METHOD', 'LLM_AGENT_TEST_REPORT'),
@@ -207,7 +208,7 @@ def identify(path):
     if not agent and agent_match:
         version = re.sub(r'[._-]', '', agent_match[1])
         agent = f'v{version[0]}-{version[1]}' if len(version) == 2 else f'v{version}'
-    if group == 'm22-generalization' and (scene or agent):
+    if group in {'m22-generalization', 'm22-1-recovery'} and (scene or agent):
         resolution = resolution or 64
         if agent and agent.startswith('v'):
             model = model or 'gpt-6-luna'

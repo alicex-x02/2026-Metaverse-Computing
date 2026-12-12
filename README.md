@@ -1,5 +1,7 @@
 # Reality2Craft
 
+[M-22.1 recovery snapshot](docs/M22_1_FAILED_CONDITION_RECOVERY.md) records the final 45/45 validation after the original 43/45 first pass.
+
 M-22 compares nine R64 conditions across five buildings. [Study and metrics](docs/M22_GENERALIZATION_EXPERIMENT.md) · [Image gallery](docs/results/galleries/m22-generalization/README.md)
 
 [공개 실험 이미지 아카이브](docs/results/README.md)에서 Baseline, Agent 비교, 진단·실패 사례, 실제 Minecraft 스크린샷을 볼 수 있습니다. [실험 결과 공개 기준](AGENTS.md)

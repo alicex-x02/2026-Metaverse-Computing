@@ -1,0 +1,7 @@
+agent_version: v2
+gaussian_config: configs/gaussian_architecture_m13.yml
+live_budget_phase: m22_1_recovery
+method: llm
+mode: live
+model: gpt_a
+semantic_agent: configs/agents/v2/semantic_agent.yml

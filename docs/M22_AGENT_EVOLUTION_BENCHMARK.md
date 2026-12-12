@@ -1,5 +1,7 @@
 # M-22 Agent evolution benchmark
 
+[M-22.1 recovery snapshot](M22_1_FAILED_CONDITION_RECOVERY.md) records the final 45/45 validation after the original 43/45 first pass.
+
 [Experiment and reproduction](M22_GENERALIZATION_EXPERIMENT.md) · [Failure analysis](M22_GENERALIZATION_FAILURE_ANALYSIS.md)
 
 | Method | Existing policy exercised |

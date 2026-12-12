@@ -134,3 +134,7 @@ The phase recorded 28 HTTP calls, comprising 14 token counts and 14 Luna generat
 M-22 accounted $0.1629049400 across 211 HTTP requests with 317,792 generation input and 134,173 output tokens. Estimated generation cost was $0.1064615250. Cumulative accounting is $2.1094465645, leaving $3.6905534355 under the working cap and $3.8905534355 under the authorized cap. Outstanding reservations: 0.
 
 [Budget snapshot and count-only reconciliation](m22/budget_after.json) · [Experiment](M22_GENERALIZATION_EXPERIMENT.md)
+
+## M-22.1 failed condition recovery
+
+Six Luna generations and six token counts brought estimated generation cost to $0.012402175 and incremental conservative accounting to **$0.02108568**. Cumulative accounted spending is **$2.1305322445**. Working headroom is $3.6694677555, authorized headroom is $3.8694677555, and all reservations are settled. [Recovery ledger entries](m22-1/api_usage.jsonl) · [Recovery report](M22_1_FAILED_CONDITION_RECOVERY.md)

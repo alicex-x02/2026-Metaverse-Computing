@@ -1,4 +1,4 @@
-﻿"""Analyze the verified M-22 conditions with a common frame for each scene."""
+"""Analyze the verified M-22 conditions with a common frame for each scene."""
 
 import argparse
 import json
@@ -23,6 +23,7 @@ from src.experiments.budget import (
     M18_PHASE,
     M19_PHASE,
     M22_PHASE,
+    M22_RECOVERY,
     PILOT_CAMPAIGN,
     BudgetLedger,
 )
@@ -96,10 +97,13 @@ def api_rows(row, requests):
     if row.get('shared'):
         identifiers.add(f"{row['scene']}-{row['method']}")
     shared_phase = {'v6': M17_PHASE, 'v6.1': M18_PHASE, 'v6.2': M19_PHASE}.get(row['method'])
-    historical = [item for item in requests if item['phase'] != M22_PHASE and (
+    paid_phases = {M22_PHASE, M22_RECOVERY} if row.get('original_failure') else {M22_PHASE}
+    if row.get('original_failure', {}).get('run'):
+        identifiers.add(Path(row['original_failure']['run']).name)
+    historical = [item for item in requests if item['phase'] not in {M22_PHASE, M22_RECOVERY} and (
         item['run'] in identifiers or row['status']=='reused' and row['scene']=='demo-building'
         and item['phase']==shared_phase)]
-    matching = [item for item in requests if item['phase'] == M22_PHASE and item['run'] in identifiers]
+    matching = [item for item in requests if item['phase'] in paid_phases and item['run'] in identifiers]
     http = [entry for pair in matching for entry in pair.get('actual_http_rows', [])]
     generations = [entry for entry in http if entry['endpoint'] == 'responses']
     return {'http_requests': len(http), 'generations': len(generations),
@@ -234,8 +238,9 @@ def card(path, label):
     image.save(path)
 
 
-def previews(matrix, scenes):
-    IMAGE.mkdir(exist_ok=True)
+def previews(matrix, scenes, report=REPORT):
+    image_dir = report/'figures'
+    image_dir.mkdir(exist_ok=True)
     covers, comparisons, failures, references = [], [], [], []
     for scene, info in scenes.items():
         group = [item for item in matrix if item['scene'] == scene]
@@ -247,10 +252,10 @@ def previews(matrix, scenes):
         extra = Path('outputs/reports/agent-v6-2/shared/resolved_palette_metadata.json')
         palette = {**palette, **{block: value['face_stats'][next(iter(value['face_stats']))]['rgb']
                    for block,value in load_json(extra).items() if value.get('eligible') and block not in palette}}
-        thumbnails = {}
+        thumbnails, labels = {}, {}
         for item in group:
             method, status = item['method'], item['status']
-            folder = IMAGE/scene/method.replace('.', '-')
+            folder = image_dir/scene/method.replace('.', '-')
             folder.mkdir(parents=True, exist_ok=True)
             preview = folder/'isometric.png'
             if method in ready:
@@ -269,7 +274,7 @@ def previews(matrix, scenes):
                 run = Path(item['run'])
                 masks_path = next((run/name for name in ('revised_component_masks.npz', 'completed_component_masks.npz')
                                    if (run/name).is_file()), None)
-                if masks_path:
+                if masks_path and not (folder/'semantic_regions_preview.png').is_file():
                     with np.load(masks_path, allow_pickle=False) as archive:
                         masks = {role: np.argwhere(mask) for role,mask in archive.items() if mask.any()}
                     if masks:
@@ -279,25 +284,26 @@ def previews(matrix, scenes):
                 preview.with_suffix('.placeholder').touch()
                 failures.append((f"{info['name']} · {method.upper()} · {status}", preview))
             thumbnails[method] = preview
-            covers.append((f"{info['name']} · {method.upper()}", preview))
+            labels[method] = method.upper() + (' (recovered)' if item.get('recovered') else '')
+            covers.append((f"{info['name']} · {labels[method]}", preview))
         name = 'seem_kirke' if scene == 'demo-building' else scene.replace('-', '_')
-        montage([('Publisher reference', reference), *((method.upper(), path) for method,path in thumbnails.items())],
-                IMAGE/f'{name}_evolution.png', 5, 350, 275)
+        montage([('Publisher reference', reference), *((labels[method], path) for method,path in thumbnails.items())],
+                image_dir/f'{name}_evolution.png', 5, 350, 275)
         blind = list(thumbnails.items())
         Random(f'm22-{scene}').shuffle(blind)
         montage([('Publisher reference', reference), *((f'Condition {i+1}', path) for i,(_, path) in enumerate(blind))],
-                IMAGE/scene/'blind_comparison.png', 5, 350, 275)
-        write_json(REPORT/f'{scene}_blind_key.json', {str(i+1): method for i,(method,_) in enumerate(blind)})
+                image_dir/scene/'blind_comparison.png', 5, 350, 275)
+        write_json(report/f'{scene}_blind_key.json', {str(i+1): method for i,(method,_) in enumerate(blind)})
         comparisons.extend(((f"{info['name']} · publisher", reference), (f"{info['name']} · Baseline", thumbnails['baseline']),
-                            (f"{info['name']} · V6.2", thumbnails['v6.2'])))
-    montage(references, IMAGE/'dataset_overview.png', 5, 320, 265)
-    montage(covers, IMAGE/'all_buildings_all_versions.png', 9, 230, 175)
-    montage(comparisons, IMAGE/'baseline_vs_v62_all_buildings.png', 3, 430, 330)
+                            (f"{info['name']} · {labels['v6.2']}", thumbnails['v6.2'])))
+    montage(references, image_dir/'dataset_overview.png', 5, 320, 265)
+    montage(covers, image_dir/'all_buildings_all_versions.png', 9, 230, 175)
+    montage(comparisons, image_dir/'baseline_vs_v62_all_buildings.png', 3, 430, 330)
     if failures:
-        montage(failures, IMAGE/'failure_case_gallery.png', 4, 405, 150)
+        montage(failures, image_dir/'failure_case_gallery.png', 4, 405, 150)
 
 
-def heatmap(rows, scenes, field, filename, title, *, status=False):
+def heatmap(rows, scenes, field, filename, title, *, status=False, image_dir=IMAGE):
     names = {scene: item['name'] for scene,item in scenes.items()}
     grid = {scene: {row['method']: row for row in rows if row['scene'] == scene} for scene in names}
     fig, ax = plt.subplots(figsize=(12.4, 4.6), layout='constrained')
@@ -309,22 +315,22 @@ def heatmap(rows, scenes, field, filename, title, *, status=False):
     for y,scene in enumerate(names):
         for x,method in enumerate(METHODS):
             number = values[y,x]
-            label = grid[scene][method]['status'] if status else (
+            label = ('recovered' if grid[scene][method].get('recovered') else grid[scene][method]['status']) if status else (
                 f'{number:.4g}' if np.isfinite(number) else '—')
             ax.text(x, y, label, ha='center', va='center', fontsize=9)
     ax.set_xticks(range(len(METHODS)), [key.upper() for key in METHODS])
     ax.set_yticks(range(len(names)), list(names.values()))
     ax.set_title(title, loc='left', fontsize=16)
-    fig.savefig(IMAGE/filename, dpi=145)
+    fig.savefig(image_dir/filename, dpi=145)
     plt.close(fig)
 
 
-def export(rows, components, scenes, matrix):
-    table(REPORT/'per_condition_metrics.csv', rows)
+def export(rows, components, scenes, matrix, report=REPORT):
+    table(report/'per_condition_metrics.csv', rows)
     for filename, keys in [('geometry', GEOMETRY), ('grounding', GROUNDING), ('runtime', TIMING), ('api_cost', COST)]:
-        table(REPORT/f'{filename}_metrics.csv', [{key: row.get(key) for key in (*BASE_COLS,*keys)} for row in rows])
-    table(REPORT/'material_metrics.csv', components)
-    table(REPORT/'per_building_summary.csv', [
+        table(report/f'{filename}_metrics.csv', [{key: row.get(key) for key in (*BASE_COLS,*keys)} for row in rows])
+    table(report/'material_metrics.csv', components)
+    table(report/'per_building_summary.csv', [
         {'scene': scene, 'completed': sum(row['status'] in OK for row in rows if row['scene']==scene),
          'baseline_blocks': scenes[scene]['occupied'],
          **{row['method']: row['status'] for row in rows if row['scene']==scene}} for scene in SCENES])
@@ -346,7 +352,7 @@ def export(rows, components, scenes, matrix):
                             'appearance_voxel_weighted': float(np.average([row['reference_surface_delta_e00'] for row in scored],
                                 weights=[row['common_scored_cells'] for row in scored])) if scored else None,
                             'appearance_range': max(scores)-min(scores) if scores else None})
-    table(REPORT/'method_summary.csv', summary)
+    table(report/'method_summary.csv', summary)
     lookup = {(row['scene'], row['method']): row for row in rows}
     pairs = [('baseline', method) for method in METHODS[1:]] + [
         ('v3', 'v5'), ('v5', 'v6'), ('v6', 'v6.1')] + [(method, 'v6.2') for method in METHODS[1:-1]]
@@ -361,12 +367,14 @@ def export(rows, components, scenes, matrix):
                               'appearance_delta_second_minus_first': delta,
                               'result': ('second_closer' if delta < 0 else 'first_closer' if delta > 0 else 'tie')
                               if delta is not None else 'unavailable'})
-    table(REPORT/'paired_comparisons.csv', contrasts)
-    write_json(REPORT/'failed_conditions.json', [row for row in matrix if row['status'] not in OK])
+    table(report/'paired_comparisons.csv', contrasts)
+    write_json(report/'failed_conditions.json', [row for row in matrix if row['status'] not in OK])
+    if report != REPORT:
+        return summary
     budgets = BudgetLedger(Path('outputs/budget')/PILOT_CAMPAIGN)
     data = load_json(budgets.path)
     usage = [pair for pair in data['requests'] if pair['phase'] == M22_PHASE]
-    write_json(REPORT/'budget_after.json', {**budgets.summary(data), 'm22_pairs': len(usage),
+    write_json(report/'budget_after.json', {**budgets.summary(data), 'm22_pairs': len(usage),
                'm22_http': sum(len(pair.get('actual_http_rows', [])) for pair in usage),
                'm22_input_tokens': sum(value.get('input_tokens') or 0 for pair in usage for value in pair.get('actual_http_rows', [])
                                        if value.get('endpoint') == 'responses'),
@@ -376,17 +384,7 @@ def export(rows, components, scenes, matrix):
     return summary
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--figures', action='store_true')
-    args = parser.parse_args()
-    matrix = load_json(REPORT/'experiment_matrix.json')
-    scenes = load_json(REPORT/'scene_manifest.json')
-    rows, components = analyze(matrix, scenes)
-    export(rows, components, scenes, matrix)
-    if not args.figures:
-        return
-    previews(matrix, scenes)
+def charts(rows, scenes, image_dir=IMAGE, prefix=''):
     for row in rows:
         row['status_code'] = {'failed': 0, 'incompatible': 0, 'unavailable': 1, 'pending': 1, 'running': 1,
                               'new': 3, 'reused': 4}[row['status']]
@@ -400,7 +398,21 @@ def main():
             ('runtime_seconds', 'runtime_comparison', 'Archived runtime in seconds'),
             ('new_accounted_usd', 'api_cost_comparison', 'New conservative API accounting in USD'),
             ('changed_states', 'generalization_summary', 'Changed material states on shared occupied coordinates')):
-        heatmap(rows, scenes, key, f'{filename}.png', title, status=key == 'status_code')
+        heatmap(rows, scenes, key, f'{filename}.png', prefix+title, status=key == 'status_code', image_dir=image_dir)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--figures', action='store_true')
+    args = parser.parse_args()
+    matrix = load_json(REPORT/'experiment_matrix.json')
+    scenes = load_json(REPORT/'scene_manifest.json')
+    rows, components = analyze(matrix, scenes)
+    export(rows, components, scenes, matrix)
+    if not args.figures:
+        return
+    previews(matrix, scenes)
+    charts(rows, scenes)
 
 
 if __name__ == '__main__':

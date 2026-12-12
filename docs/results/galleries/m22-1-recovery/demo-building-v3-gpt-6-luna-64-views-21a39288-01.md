@@ -1,0 +1,13 @@
+# m22-1-recovery · demo-building / v3 / gpt-6-luna / 64 / views
+
+[Experiment image index](README.md) · [M22 1 Failed Condition Recovery](../../../M22_1_FAILED_CONDITION_RECOVERY.md) · [M22 Agent Evolution Benchmark](../../../M22_AGENT_EVOLUTION_BENCHMARK.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![architectural detail](../../media/m22-generalization/demo-building/v3/gpt-6-luna/64/views/9b328956ab87/architectural_detail.png)](../../media/m22-generalization/demo-building/v3/gpt-6-luna/64/views/9b328956ab87/architectural_detail.png) | architectural detail<br><code>outputs/reports/m22-1-recovery/figures/demo-building/v3/architectural_detail.png</code><br>already published |
+| [![back](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/views/5bc7c5dcb71f/10_back.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/views/5bc7c5dcb71f/10_back.png) | back<br><code>outputs/reports/m22-1-recovery/figures/demo-building/v3/back.png</code><br>already published |
+| [![front](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/views/7bd15418ef77/9_front.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/views/7bd15418ef77/9_front.png) | front<br><code>outputs/reports/m22-1-recovery/figures/demo-building/v3/front.png</code><br>already published |
+| [![left](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/views/ff43272951d1/11_left.png)](../../media/agent-v3/demo-building/v3/unrecorded/multiple-or-unrecorded/views/ff43272951d1/11_left.png) | left<br><code>outputs/reports/m22-1-recovery/figures/demo-building/v3/left.png</code><br>already published |
+| [![right](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/a77dad964a06/V3%20geometry_right.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/a77dad964a06/V3%20geometry_right.png) | right<br><code>outputs/reports/m22-1-recovery/figures/demo-building/v3/right.png</code><br>already published |
+| [![top](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/3e5061f755d2/V3%20geometry_top.png)](../../media/agent-v4/demo-building/v4/unrecorded/multiple-or-unrecorded/views/3e5061f755d2/V3%20geometry_top.png) | top<br><code>outputs/reports/m22-1-recovery/figures/demo-building/v3/top.png</code><br>already published |
+| [![wall close up](../../media/m22-generalization/demo-building/v3/gpt-6-luna/64/views/1fc788c81da0/wall_close_up.png)](../../media/m22-generalization/demo-building/v3/gpt-6-luna/64/views/1fc788c81da0/wall_close_up.png) | wall close up<br><code>outputs/reports/m22-1-recovery/figures/demo-building/v3/wall_close_up.png</code><br>already published |

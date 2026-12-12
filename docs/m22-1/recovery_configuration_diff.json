@@ -1,0 +1,18 @@
+{
+  "spandet-kirke": {
+    "previous_schema": "open string",
+    "recovery_schema": "scene-scoped group enum",
+    "payload": "eligible groups only",
+    "eligible_ids": "original shortlisted IDs and validator"
+  },
+  "house-low-density": {
+    "perception_max_output_tokens": [
+      2800,
+      5600
+    ],
+    "other_max_output_tokens": 2800,
+    "original_method": "outputs/reports/m22-generalization/configs/v2.yml",
+    "recovery_method": "outputs/reports/m22-1-recovery/house-v2.yml",
+    "editing_policy": "configs/agents/v2/editing_policy.yml"
+  }
+}

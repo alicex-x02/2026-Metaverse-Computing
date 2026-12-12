@@ -1,5 +1,7 @@
 # M-22 generalization failure analysis
 
+[M-22.1 recovery snapshot](M22_1_FAILED_CONDITION_RECOVERY.md) records the final 45/45 validation after the original 43/45 first pass.
+
 The benchmark preserves failed trajectories, deferred roles, no-edit decisions and absent comparisons. The complete matrix records which conditions reached final artifact validation and which dependencies were unavailable. Grounding evidence is tied to the actual occupied voxels in each immutable reconstruction.
 
 | Scene | Input limitation carried forward from M-13 |

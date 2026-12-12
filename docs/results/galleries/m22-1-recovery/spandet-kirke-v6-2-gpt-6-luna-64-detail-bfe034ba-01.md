@@ -1,0 +1,8 @@
+# m22-1-recovery · spandet-kirke / v6-2 / gpt-6-luna / 64 / detail
+
+[Experiment image index](README.md) · [M22 1 Failed Condition Recovery](../../../M22_1_FAILED_CONDITION_RECOVERY.md) · [M22 Agent Evolution Benchmark](../../../M22_AGENT_EVOLUTION_BENCHMARK.md)
+
+| Image (click for full size) | Description and source |
+| --- | --- |
+| [![roof close up](../../media/m22-generalization/spandet-kirke/v6-1/gpt-6-luna/64/detail/5ffa06295a8e/roof_close_up.png)](../../media/m22-generalization/spandet-kirke/v6-1/gpt-6-luna/64/detail/5ffa06295a8e/roof_close_up.png) | roof close up<br><code>outputs/reports/m22-1-recovery/figures/spandet-kirke/v6-2/roof_close_up.png</code><br>already published |
+| [![raised roof photo](../../media/m22-generalization/spandet-kirke/v6-1/gpt-6-luna/64/detail/ee28eaf17acc/raised_roof_photo.png)](../../media/m22-generalization/spandet-kirke/v6-1/gpt-6-luna/64/detail/ee28eaf17acc/raised_roof_photo.png) | raised roof photo<br><code>outputs/reports/m22-1-recovery/spandet-kirke/v6.2/raised_roof_photo.png</code><br>already published |

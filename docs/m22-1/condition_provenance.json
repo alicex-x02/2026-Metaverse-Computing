@@ -1,0 +1,685 @@
+{
+  "spandet": {
+    "archived_response": {
+      "reusable": false,
+      "reason": "Luna returned an unknown material group."
+    },
+    "new_inference": true,
+    "selection": {
+      "groups": {
+        "main_wall": "minecraft:white_concrete",
+        "raised_wall": "minecraft:white_concrete",
+        "raised_roof": "minecraft:polished_andesite"
+      },
+      "components": {
+        "main_wall": "minecraft:white_concrete",
+        "raised_wall": "minecraft:white_concrete",
+        "raised_roof": "minecraft:polished_andesite"
+      }
+    },
+    "reused_appearance_and_rankings": {
+      "outputs/reports/m22-generalization/shared_late/spandet-kirke/v6.2/reference_appearance.json": "3e33adf3f7b73b386ab19ddc23cd987a363d63570cadd63a9010607c09daa4dd",
+      "outputs/reports/m22-generalization/shared_late/spandet-kirke/v6.2/reference_sampling_masks.npz": "cb2429dc75c79249830c80ea5bac104f9f3832312bed7843d9455d26ef748efe",
+      "outputs/reports/m22-generalization/shared_late/spandet-kirke/v6.2/candidate_rankings.json": "d746421e032e4de2cbb6c030b5aafb71dabb7726624ba63d86612407d32b903e",
+      "outputs/reports/m22-generalization/shared_late/spandet-kirke/v6.2/source_palette_manifest.json": "e632cc3aa8a6b885b22db84047cd641ea288e1da1db6ef8b92fe82a5bc1d3f67",
+      "outputs/reports/m22-generalization/shared_late/spandet-kirke/v6.2/eligible_material_registry.json": "b36d9a7cd1fca3e1cddf4adaee2aaabd0a17981025a5b6882c270cd168329982"
+    },
+    "reused_parent_masks": {
+      "outputs/reports/m22-generalization/runs/m18-v61-full-261212T004340Z-7ef858c0/revised_component_masks.npz": "2b62313db66ab12fb7b33c4bc5be6f335c966a1653ce81376e69f6b5e1ece934",
+      "outputs/reports/m22-generalization/runs/m18-v61-full-261212T004340Z-7ef858c0/unresolved_voxels.npz": "6d12fca68743f73c54e21a066b25a6edd482fcbcd7bd3c03c4b15d645bb1114a",
+      "outputs/reports/m22-generalization/runs/m18-v61-full-261212T004340Z-7ef858c0/protected_masks.npz": "3e008c90b585e53cb18cfd791ab2c9def54f47a720c16dc570c0128ea2fda385"
+    },
+    "validation": {
+      "occupied": 8627,
+      "added": 0,
+      "removed": 0,
+      "occupancy_iou": 1.0,
+      "coordinates_equal": true,
+      "semantic_masks_equal": true,
+      "protected_arrays_equal": true,
+      "unresolved_arrays_equal": true,
+      "protected_and_unresolved_states_equal": true,
+      "unauthorized_writes": 0,
+      "schematic_roundtrip": true,
+      "minecraft_live": "not_tested"
+    }
+  },
+  "house": {
+    "original_configuration": {
+      "scene_id": "house-low-density",
+      "scene": {
+        "scene_id": "house-low-density",
+        "display_name": "House (low density)",
+        "input_ply": "data/reconstruction/incoming/house-low-density/point_cloud.ply",
+        "source_type": "sog_decoded_ply",
+        "source_url": "https://superspl.at/scene/db2c9baa",
+        "license": "CC BY 4.0",
+        "reference_images": [
+          "data/reconstruction/incoming/house-low-density/reference_images/publisher.webp"
+        ],
+        "cameras": null,
+        "coordinate_system": null,
+        "roi": null,
+        "up_axis": null,
+        "supported_resolutions": [
+          64,
+          128
+        ],
+        "status": "available",
+        "metadata": {
+          "evaluation_split": "generalization",
+          "reference_type": "published_render",
+          "reconstruction_provenance": "pretrained_public_3dgs"
+        }
+      },
+      "method": "llm",
+      "mode": "live",
+      "experiment_config_path": "outputs/reports/m22-generalization/configs/v2.yml",
+      "experiment_config": {
+        "method": "llm",
+        "mode": "live",
+        "model": "gpt_a",
+        "scene_registry": "data/scenes/registry.yml",
+        "model_registry": "configs/models/registry.yml",
+        "best_model": "configs/models/best_model.yml",
+        "gaussian_config": "configs/gaussian_architecture_m13.yml",
+        "agent_config": "configs/semantic_editing.yml",
+        "semantic_agent": "configs/agents/v2/semantic_agent.yml",
+        "grounding": null,
+        "sam_manifest": null,
+        "live_budget_phase": "m22_generalization",
+        "focus_run": null,
+        "max_iterations": null,
+        "early_stopping": true,
+        "resume_checkpoint": null,
+        "shared_perception": null,
+        "agent_version": "v2"
+      },
+      "model_request": "gpt_a",
+      "model_profile": {
+        "profile_id": "gpt_a",
+        "provider": "openai",
+        "model_id": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "max_output_tokens": 2800,
+        "max_tool_calls": 24,
+        "max_iterations": 2,
+        "api_budget_usd": 1.0,
+        "supported_features": [
+          "image_input",
+          "responses_tools",
+          "structured_outputs"
+        ],
+        "availability_status": "verified"
+      },
+      "resolved_model_id": "gpt-6-luna",
+      "actual_model_id": null,
+      "live_opt_in": true,
+      "campaign_id": "kirke-live-pilot-v1",
+      "budget_phase": "m22_generalization",
+      "agent_version": "v2",
+      "git_commit": "1a1cd12ee6052fb431aa2c75fce1a553bbeea020",
+      "agent_code_sha256": {
+        "src/agents/canonicalization_agent_v6.py": "0d4d859b1537e39703d8a67619d62fbe7d4fd946bde13da3fef3169cb5cb3f6d",
+        "src/agents/canonicalization_agent_v61.py": "4f0078fe52066f4cf1d5a2819f011295fc51b6d2b72af395bf9fc3688026da9e",
+        "src/agents/component_editor.py": "2566e565ca9b4149e3e52c6d669262dfbd6f7a20a0616c037725e2b9dbd3a542",
+        "src/agents/editing_tools.py": "be10587366f5badff514f321f5de1a2fd8a741a6d2df68551c883f693e90e66d",
+        "src/agents/editing_v4.py": "3b8e03adba2e4b88475f92f874756d809177e9db09fd4b137ff6285b91020e99",
+        "src/agents/frozen_material_agent_v62.py": "b35a920445880045609008b907f7bbea890ba8f3c426fe1f965d83fa24ba0a04",
+        "src/agents/functional_agent.py": "e085bff320d30e6e9dbcb317ce85dbc0d28fb49486f3de0f960a44240dd24970",
+        "src/agents/functional_tools.py": "daa72814271bbd8548926d30e92053271ff563fd8f02185e577aec2fbe04bb5c",
+        "src/agents/global_agent.py": "8e08d6ff9e10c3a5439c0adf00a793ce7417cb4c0688158dff4406aaaf7f8d54",
+        "src/agents/grounding/__init__.py": "362845f9643d4be18af0afcda26846d63ad61a0f5063f2913e71a47add852f81",
+        "src/agents/grounding/base.py": "674b5fb3913fec2d79079b29ce437026c70783486a9a259c311793791c1ef9b5",
+        "src/agents/grounding/candidate_regions.py": "8ef8c4167994abf1af636b580338423c5ee2b654bcc1fe5e86e856aedbc60f43",
+        "src/agents/grounding/canonicalization_v6.py": "e6ae2794d704af6bcc3d9a735c34487453fb46b0a332b5b63a31f5a211a7b241",
+        "src/agents/grounding/component_assembly.py": "efa4ad0901bbbcf5da3313ccae09636029155ac4396bb50f84b4f018aad9c7f7",
+        "src/agents/grounding/geometry_provider.py": "ee120c1f6e56e7d00d08602110abc21679597d49d196e2cc84478da0664e14fa",
+        "src/agents/grounding/identity.py": "79076a0b28f59470c17a6c3e88359cec9f52367c9168e89bfab3b403855f274f",
+        "src/agents/grounding/iterative_v5.py": "30f925f5b587471b6795ce445e14fa687a29e5b7a7b5a1ee3ca7a172606af5f5",
+        "src/agents/grounding/sam_adapter.py": "1c4ba69709b5fd9700f8bc420c450eeed06a456432ba617597fa909b86e624d3",
+        "src/agents/grounding/semantic_v4.py": "bd003b4097b3ddf8bd9abdbe72ed6e4dda42185c27ebd420d02260030e6727ea",
+        "src/agents/grounding/steep_roof_v61.py": "3965f4dd4ef365c0364caf8255584814beeb40fa588457e81304c155884d2eb2",
+        "src/agents/iterative_semantic_agent.py": "7413980be883eafc6c095a5d13fface644f6a3aeab7f3b14c2648f7cde6c4c16",
+        "src/agents/material_registry_v6.py": "b2030484c018838e9246622aad3f052034a994ae553a428e68af0bf3575403b6",
+        "src/agents/material_retrieval_v62.py": "7000a28da613c69c1271fc0332f322c17df3f845b0b0e7fb58adbbcb6d8287d3",
+        "src/agents/methods/__init__.py": "ebf2b1ab29442b0041b119eb277b0647ad506bd395b3a62014039914a86e6c32",
+        "src/agents/methods/base.py": "79f98447e91e326d10358b95fe9e228bb185994c452d6c4565be74136cd62535",
+        "src/agents/methods/baseline.py": "5c915b31946cc87590340790bf9ff2033cdecaaf498d8672f0cd113f3c6433f8",
+        "src/agents/methods/llm_agent.py": "d8259bde3c34059dc0437574742f56d821183f0b2ac900a9a834670514783e0d",
+        "src/agents/methods/llm_sam_agent.py": "3a8063496c89fd4a94a7eda96ec37d4a9a61bcb8fdb592a9d2f64651b5514c0f",
+        "src/agents/observation/__init__.py": "ea5ec278b90582160c13c5b1a91acfab758917c41e07974b43aa2e2d0fae5964",
+        "src/agents/observation/canonical_v6.py": "841012c8f812ce562b4731be2221be4a5c620a17d111a216f01eddc69afab396",
+        "src/agents/observation/gaussian_query.py": "e8f06e406d4264aaebc84746d691234953e885d96214d36893f2f71d585762a2",
+        "src/agents/observation/registered_v5.py": "7ae7ed2cbf9c4207b5c72744c715bb91120caf6a9f31151762cb6caac8537559",
+        "src/agents/openai_client.py": "177c2846dc954789791997f2e817e571d296010b0312714ed825b3cb6bc7ecf6",
+        "src/agents/refinement_v5.py": "48c64b6a9457954fe429089363da757da4f5323fd279a0c9691ae9b2cb7bbbd5",
+        "src/agents/roof_hierarchy_v61.py": "74b26f80460f92fc108e0553af97b1f6bb8cee8a81f6ab5b4a9fbd5c97cce426",
+        "src/agents/roof_materials_v61.py": "ca16b1dd53d693a36e70345d64c7d4deea3756925bb79435edb2ff9edffdb1c0",
+        "src/agents/semantic_editing.py": "9aff72ab6480bffda818160b244e4091725a76276368f3616c34df8988c3987a",
+        "src/agents/semantic_first_agent.py": "ea1b13fe417582767a24103c07be1f6d16a8b87a5daffe357c7ac27e6398adaf",
+        "src/agents/semantic_perception.py": "b95392f94dca55cb2f7019b8f4f55bb6376d785dbf4896a5135d146db1d5988b",
+        "src/agents/semantic_v4.py": "f2fbc8076931190fd74e009af418922cdd5fea9b0bbd6aca25f86cfdb4c35b8b"
+      },
+      "prompt_hashes": {
+        "critic.md": "2fa8b69acd191f456a4143ad2de0d15347140deffc3ae9d8471e9f590aaaf80f",
+        "perception.md": "39985c4d219ba5d879bad4727bddfc1160c3c0d1c2f0ba6d7da9681f263bb272",
+        "planning.md": "187a4c337b75d0c60276ced56ac814f19bfc5a836bb742b4cfa1bf783de614b3"
+      },
+      "policy_sha256": "575ebf9f6e774d139960f2c009cc5c29d245fd958b148a5ceab6f406174d611a",
+      "component_policy_sha256": null,
+      "tool_registry_sha256": "f3ca7fd246148dff9682b57b0b51304ffaf27e3b7ec193ee59a1fbf5af69cdb6",
+      "grounding_config_sha256": "d324bdbee3a492172189024466baf3fa298b107e4d23ef05467a2e9031947a66",
+      "sam_manifest_sha256": null,
+      "sam_checkpoint_sha256": null,
+      "sam_model_revision": null,
+      "campaign_budget_snapshot": {
+        "accounted_usd": 2.0376355945,
+        "authorized_ceiling_usd": 6.0,
+        "working_ceiling_usd": 5.8,
+        "authorized_remaining_usd": 3.9623644055,
+        "working_remaining_usd": 3.7623644055,
+        "known_generation_estimate_usd": 1.177812995,
+        "by_phase": {
+          "debug": 0.20669275,
+          "comparison": 0.0907954025,
+          "sam": 0.00842457,
+          "verification": 0,
+          "reserve": 0,
+          "v2_debug": 0.0101296525,
+          "v2_geometry": 0,
+          "v2_comparison": 0.273007075,
+          "v2_sam_preparation": 0,
+          "v2_sam": 0.088168575,
+          "v2_verification": 0,
+          "v3_development": 0.0054585025,
+          "v3_comparison": 0.005531812,
+          "v3_terra": 0.118436835,
+          "v3_correction": 0,
+          "v3_contingency": 0,
+          "m13_luna": 0.05413419,
+          "m13_models": 0.145874575,
+          "m13_functional": 0,
+          "m13_debug": 0.006001765,
+          "m13_contingency": 0,
+          "v4_perception": 0.003780535,
+          "v4_localization": 0.003512135,
+          "v4_editing": 0.006019145,
+          "v4_terra": 0,
+          "v4_verification": 0.0084500625,
+          "v4_contingency": 0,
+          "v5_debug": 0,
+          "v5_pair": 0.015670105,
+          "v5_extension": 0,
+          "v5_terra": 0,
+          "v5_contingency": 0,
+          "m16_perception": 0.1051534,
+          "m16_boxes": 0.4016078,
+          "m16_sam": 0.37242744,
+          "m16_contingency": 0,
+          "m17_materials": 0.0006563425,
+          "m18_roof_materials": 0.0007699175,
+          "m19_palette_retrieval": 0.0018531425,
+          "m21_resolution_boxes": 0.013985895,
+          "m22_generalization": 0.09109397
+        },
+        "unknown_or_in_progress_pairs": 0
+      },
+      "grounding_provider": "geometry",
+      "cost_preflight": {
+        "max_input_tokens_per_generation": 14000,
+        "max_output_tokens_per_generation": 2800,
+        "max_http_requests_in_current_flow": 10,
+        "reservation_per_pair_usd": 0.00539,
+        "raw_maximum_for_current_flow_usd": 0.02695,
+        "run_cap_usd": 1.0,
+        "phase_cap_usd": 1.0,
+        "campaign_target_cap_usd": 5.8
+      },
+      "best_model_record": null,
+      "agent_config_sha256": "cf54d380025b754afccf4be774848eaf634ef030ed09fbbdc54a0588851ad7d1",
+      "resolution": 64,
+      "requested_backend": "cpu",
+      "backend": "numpy-center-cpu-development",
+      "seed": null,
+      "seed_applied": false,
+      "reference_images": [
+        {
+          "path": "data/reconstruction/incoming/house-low-density/reference_images/publisher.webp",
+          "exists": true,
+          "sha256": "e48f76f58229982964de0627adb84985e93e61275c9725f4e2d6c50afbf68c34"
+        }
+      ],
+      "camera_metadata": null,
+      "input_fingerprint": "82d06e14e71a2f8caf3a812cbd492babc8051ee3cf74a9a80ea4a70679c56a37",
+      "initial_identity": {
+        "schema_version": 1,
+        "ply_sha256": "5022d74ebe2b5c3d835bc965f819af096c958fd523276a65e32e7a4c9df35e66",
+        "resolution": 64,
+        "backend": "numpy-center-cpu-development",
+        "up_axis": "-Y",
+        "units": "relative scene units",
+        "roi": [
+          [
+            -4.0,
+            -4.9,
+            -4.5
+          ],
+          [
+            3.85,
+            0.3,
+            4.7
+          ]
+        ],
+        "voxelization": {
+          "min_alpha": 0.05,
+          "max_scale": null,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "max_voxels": 300000,
+          "fallback_block": "minecraft:smooth_stone"
+        },
+        "palette": {
+          "source": "ObjToSchematic atlas with project entries for missing IDs",
+          "atlas_entries": [
+            "minecraft:bricks",
+            "minecraft:glass",
+            "minecraft:iron_block",
+            "minecraft:light_gray_concrete",
+            "minecraft:oak_planks",
+            "minecraft:polished_andesite",
+            "minecraft:smooth_stone",
+            "minecraft:stone_bricks",
+            "minecraft:white_concrete"
+          ],
+          "atlas_sha256": "e38b57a990b8256a2096d4b7214725656855fc380cf5f18285a01149d295ee6d",
+          "rgb": {
+            "minecraft:bricks": [
+              151,
+              98,
+              83
+            ],
+            "minecraft:glass": [
+              176,
+              214,
+              219
+            ],
+            "minecraft:iron_block": [
+              220,
+              220,
+              220
+            ],
+            "minecraft:light_gray_concrete": [
+              125,
+              125,
+              115
+            ],
+            "minecraft:oak_planks": [
+              162,
+              131,
+              79
+            ],
+            "minecraft:polished_andesite": [
+              132,
+              135,
+              134
+            ],
+            "minecraft:smooth_stone": [
+              159,
+              159,
+              159
+            ],
+            "minecraft:stone_bricks": [
+              122,
+              122,
+              122
+            ],
+            "minecraft:white_concrete": [
+              207,
+              213,
+              214
+            ]
+          },
+          "sha256": "01289e2fdf197f0637bf5fac263f52e33e5df6901e4d176090c139e0994e98af"
+        },
+        "converter_version": "047b2e6f3afa2bf7867ae13cb8ec8c8070a7498c21f9f984824154cb70315e83"
+      },
+      "status": "ready",
+      "requirements": [],
+      "run_id": "m22-v2-261212T003044Z-e8a5ed371804",
+      "run_name": "m22-v2",
+      "requested_repeats": 1,
+      "reference_images_consumed": false
+    },
+    "recovery_configuration": {
+      "scene_id": "house-low-density",
+      "scene": {
+        "scene_id": "house-low-density",
+        "display_name": "House (low density)",
+        "input_ply": "data/reconstruction/incoming/house-low-density/point_cloud.ply",
+        "source_type": "sog_decoded_ply",
+        "source_url": "https://superspl.at/scene/db2c9baa",
+        "license": "CC BY 4.0",
+        "reference_images": [
+          "data/reconstruction/incoming/house-low-density/reference_images/publisher.webp"
+        ],
+        "cameras": null,
+        "coordinate_system": null,
+        "roi": null,
+        "up_axis": null,
+        "supported_resolutions": [
+          64,
+          128
+        ],
+        "status": "available",
+        "metadata": {
+          "evaluation_split": "generalization",
+          "reference_type": "published_render",
+          "reconstruction_provenance": "pretrained_public_3dgs"
+        }
+      },
+      "method": "llm",
+      "mode": "live",
+      "experiment_config_path": "outputs/reports/m22-1-recovery/house-v2.yml",
+      "experiment_config": {
+        "method": "llm",
+        "mode": "live",
+        "model": "gpt_a",
+        "scene_registry": "data/scenes/registry.yml",
+        "model_registry": "configs/models/registry.yml",
+        "best_model": "configs/models/best_model.yml",
+        "gaussian_config": "configs/gaussian_architecture_m13.yml",
+        "agent_config": "configs/semantic_editing.yml",
+        "semantic_agent": "configs/agents/v2/semantic_agent.yml",
+        "grounding": null,
+        "sam_manifest": null,
+        "live_budget_phase": "m22_1_recovery",
+        "focus_run": null,
+        "max_iterations": null,
+        "early_stopping": true,
+        "resume_checkpoint": null,
+        "shared_perception": null,
+        "agent_version": "v2"
+      },
+      "model_request": "gpt_a",
+      "model_profile": {
+        "profile_id": "gpt_a",
+        "provider": "openai",
+        "model_id": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "max_output_tokens": 5600,
+        "max_tool_calls": 24,
+        "max_iterations": 2,
+        "api_budget_usd": 0.05,
+        "supported_features": [
+          "image_input",
+          "responses_tools",
+          "structured_outputs"
+        ],
+        "availability_status": "verified"
+      },
+      "resolved_model_id": "gpt-6-luna",
+      "actual_model_id": "gpt-6-luna",
+      "live_opt_in": true,
+      "campaign_id": "kirke-live-pilot-v1",
+      "budget_phase": "m22_1_recovery",
+      "agent_version": "v2",
+      "git_commit": "adf30a03565a4ff5dfdeaeb4e6ba3575388a461d",
+      "agent_code_sha256": {
+        "src/agents/canonicalization_agent_v6.py": "0d4d859b1537e39703d8a67619d62fbe7d4fd946bde13da3fef3169cb5cb3f6d",
+        "src/agents/canonicalization_agent_v61.py": "4f0078fe52066f4cf1d5a2819f011295fc51b6d2b72af395bf9fc3688026da9e",
+        "src/agents/component_editor.py": "2566e565ca9b4149e3e52c6d669262dfbd6f7a20a0616c037725e2b9dbd3a542",
+        "src/agents/editing_tools.py": "be10587366f5badff514f321f5de1a2fd8a741a6d2df68551c883f693e90e66d",
+        "src/agents/editing_v4.py": "3b8e03adba2e4b88475f92f874756d809177e9db09fd4b137ff6285b91020e99",
+        "src/agents/frozen_material_agent_v62.py": "b35a920445880045609008b907f7bbea890ba8f3c426fe1f965d83fa24ba0a04",
+        "src/agents/functional_agent.py": "fb6e6c2fa10b429ca75eb52c6a9aa44551662662573160889b98f5951d3ee1a7",
+        "src/agents/functional_tools.py": "daa72814271bbd8548926d30e92053271ff563fd8f02185e577aec2fbe04bb5c",
+        "src/agents/global_agent.py": "8e08d6ff9e10c3a5439c0adf00a793ce7417cb4c0688158dff4406aaaf7f8d54",
+        "src/agents/grounding/__init__.py": "362845f9643d4be18af0afcda26846d63ad61a0f5063f2913e71a47add852f81",
+        "src/agents/grounding/base.py": "674b5fb3913fec2d79079b29ce437026c70783486a9a259c311793791c1ef9b5",
+        "src/agents/grounding/candidate_regions.py": "8ef8c4167994abf1af636b580338423c5ee2b654bcc1fe5e86e856aedbc60f43",
+        "src/agents/grounding/canonicalization_v6.py": "e6ae2794d704af6bcc3d9a735c34487453fb46b0a332b5b63a31f5a211a7b241",
+        "src/agents/grounding/component_assembly.py": "efa4ad0901bbbcf5da3313ccae09636029155ac4396bb50f84b4f018aad9c7f7",
+        "src/agents/grounding/geometry_provider.py": "ee120c1f6e56e7d00d08602110abc21679597d49d196e2cc84478da0664e14fa",
+        "src/agents/grounding/identity.py": "79076a0b28f59470c17a6c3e88359cec9f52367c9168e89bfab3b403855f274f",
+        "src/agents/grounding/iterative_v5.py": "30f925f5b587471b6795ce445e14fa687a29e5b7a7b5a1ee3ca7a172606af5f5",
+        "src/agents/grounding/sam_adapter.py": "1c4ba69709b5fd9700f8bc420c450eeed06a456432ba617597fa909b86e624d3",
+        "src/agents/grounding/semantic_v4.py": "bd003b4097b3ddf8bd9abdbe72ed6e4dda42185c27ebd420d02260030e6727ea",
+        "src/agents/grounding/steep_roof_v61.py": "3965f4dd4ef365c0364caf8255584814beeb40fa588457e81304c155884d2eb2",
+        "src/agents/iterative_semantic_agent.py": "7413980be883eafc6c095a5d13fface644f6a3aeab7f3b14c2648f7cde6c4c16",
+        "src/agents/material_registry_v6.py": "b2030484c018838e9246622aad3f052034a994ae553a428e68af0bf3575403b6",
+        "src/agents/material_retrieval_v62.py": "7000a28da613c69c1271fc0332f322c17df3f845b0b0e7fb58adbbcb6d8287d3",
+        "src/agents/methods/__init__.py": "ebf2b1ab29442b0041b119eb277b0647ad506bd395b3a62014039914a86e6c32",
+        "src/agents/methods/base.py": "79f98447e91e326d10358b95fe9e228bb185994c452d6c4565be74136cd62535",
+        "src/agents/methods/baseline.py": "5c915b31946cc87590340790bf9ff2033cdecaaf498d8672f0cd113f3c6433f8",
+        "src/agents/methods/llm_agent.py": "d8259bde3c34059dc0437574742f56d821183f0b2ac900a9a834670514783e0d",
+        "src/agents/methods/llm_sam_agent.py": "3a8063496c89fd4a94a7eda96ec37d4a9a61bcb8fdb592a9d2f64651b5514c0f",
+        "src/agents/observation/__init__.py": "ea5ec278b90582160c13c5b1a91acfab758917c41e07974b43aa2e2d0fae5964",
+        "src/agents/observation/canonical_v6.py": "841012c8f812ce562b4731be2221be4a5c620a17d111a216f01eddc69afab396",
+        "src/agents/observation/gaussian_query.py": "e8f06e406d4264aaebc84746d691234953e885d96214d36893f2f71d585762a2",
+        "src/agents/observation/registered_v5.py": "7ae7ed2cbf9c4207b5c72744c715bb91120caf6a9f31151762cb6caac8537559",
+        "src/agents/openai_client.py": "177c2846dc954789791997f2e817e571d296010b0312714ed825b3cb6bc7ecf6",
+        "src/agents/refinement_v5.py": "48c64b6a9457954fe429089363da757da4f5323fd279a0c9691ae9b2cb7bbbd5",
+        "src/agents/roof_hierarchy_v61.py": "74b26f80460f92fc108e0553af97b1f6bb8cee8a81f6ab5b4a9fbd5c97cce426",
+        "src/agents/roof_materials_v61.py": "ca16b1dd53d693a36e70345d64c7d4deea3756925bb79435edb2ff9edffdb1c0",
+        "src/agents/semantic_editing.py": "9aff72ab6480bffda818160b244e4091725a76276368f3616c34df8988c3987a",
+        "src/agents/semantic_first_agent.py": "cc07fc59c4492095a9db0007199437e1d2c4fbad830140f393f628a204569cae",
+        "src/agents/semantic_perception.py": "b95392f94dca55cb2f7019b8f4f55bb6376d785dbf4896a5135d146db1d5988b",
+        "src/agents/semantic_v4.py": "f2fbc8076931190fd74e009af418922cdd5fea9b0bbd6aca25f86cfdb4c35b8b"
+      },
+      "prompt_hashes": {
+        "critic.md": "2fa8b69acd191f456a4143ad2de0d15347140deffc3ae9d8471e9f590aaaf80f",
+        "perception.md": "39985c4d219ba5d879bad4727bddfc1160c3c0d1c2f0ba6d7da9681f263bb272",
+        "planning.md": "187a4c337b75d0c60276ced56ac814f19bfc5a836bb742b4cfa1bf783de614b3"
+      },
+      "policy_sha256": "575ebf9f6e774d139960f2c009cc5c29d245fd958b148a5ceab6f406174d611a",
+      "component_policy_sha256": null,
+      "tool_registry_sha256": "f3ca7fd246148dff9682b57b0b51304ffaf27e3b7ec193ee59a1fbf5af69cdb6",
+      "grounding_config_sha256": "dee1e61934a1f244bc11121f7ce0e01101064a8efa6c225518bf88b96d0739b9",
+      "sam_manifest_sha256": null,
+      "sam_checkpoint_sha256": null,
+      "sam_model_revision": null,
+      "campaign_budget_snapshot": {
+        "accounted_usd": 2.111290082,
+        "authorized_ceiling_usd": 6.0,
+        "working_ceiling_usd": 5.8,
+        "authorized_remaining_usd": 3.888709918,
+        "working_remaining_usd": 3.688709918,
+        "known_generation_estimate_usd": 1.226887995,
+        "by_phase": {
+          "debug": 0.20669275,
+          "comparison": 0.0907954025,
+          "sam": 0.00842457,
+          "verification": 0,
+          "reserve": 0,
+          "v2_debug": 0.0101296525,
+          "v2_geometry": 0,
+          "v2_comparison": 0.273007075,
+          "v2_sam_preparation": 0,
+          "v2_sam": 0.088168575,
+          "v2_verification": 0,
+          "v3_development": 0.0054585025,
+          "v3_comparison": 0.005531812,
+          "v3_terra": 0.118436835,
+          "v3_correction": 0,
+          "v3_contingency": 0,
+          "m13_luna": 0.05413419,
+          "m13_models": 0.145874575,
+          "m13_functional": 0,
+          "m13_debug": 0.006001765,
+          "m13_contingency": 0,
+          "v4_perception": 0.003780535,
+          "v4_localization": 0.003512135,
+          "v4_editing": 0.006019145,
+          "v4_terra": 0,
+          "v4_verification": 0.0084500625,
+          "v4_contingency": 0,
+          "v5_debug": 0,
+          "v5_pair": 0.015670105,
+          "v5_extension": 0,
+          "v5_terra": 0,
+          "v5_contingency": 0,
+          "m16_perception": 0.1051534,
+          "m16_boxes": 0.4016078,
+          "m16_sam": 0.37242744,
+          "m16_contingency": 0,
+          "m17_materials": 0.0006563425,
+          "m18_roof_materials": 0.0007699175,
+          "m19_palette_retrieval": 0.0018531425,
+          "m21_resolution_boxes": 0.013985895,
+          "m22_generalization": 0.16290494,
+          "m22_1_recovery": 0.0018435175
+        },
+        "unknown_or_in_progress_pairs": 0
+      },
+      "grounding_provider": "geometry",
+      "cost_preflight": {
+        "max_input_tokens_per_generation": 14000,
+        "max_output_tokens_per_generation": 2800,
+        "max_http_requests_in_current_flow": 10,
+        "reservation_per_pair_usd": 0.00539,
+        "raw_maximum_for_current_flow_usd": 0.02695,
+        "run_cap_usd": 0.05,
+        "phase_cap_usd": 0.05,
+        "campaign_target_cap_usd": 5.8
+      },
+      "best_model_record": null,
+      "agent_config_sha256": "cf54d380025b754afccf4be774848eaf634ef030ed09fbbdc54a0588851ad7d1",
+      "resolution": 64,
+      "requested_backend": "cpu",
+      "backend": "numpy-center-cpu-development",
+      "seed": null,
+      "seed_applied": false,
+      "reference_images": [
+        {
+          "path": "data/reconstruction/incoming/house-low-density/reference_images/publisher.webp",
+          "exists": true,
+          "sha256": "e48f76f58229982964de0627adb84985e93e61275c9725f4e2d6c50afbf68c34"
+        }
+      ],
+      "camera_metadata": null,
+      "input_fingerprint": "82d06e14e71a2f8caf3a812cbd492babc8051ee3cf74a9a80ea4a70679c56a37",
+      "initial_identity": {
+        "schema_version": 1,
+        "ply_sha256": "5022d74ebe2b5c3d835bc965f819af096c958fd523276a65e32e7a4c9df35e66",
+        "resolution": 64,
+        "backend": "numpy-center-cpu-development",
+        "up_axis": "-Y",
+        "units": "relative scene units",
+        "roi": [
+          [
+            -4.0,
+            -4.9,
+            -4.5
+          ],
+          [
+            3.85,
+            0.3,
+            4.7
+          ]
+        ],
+        "voxelization": {
+          "min_alpha": 0.05,
+          "max_scale": null,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "max_voxels": 300000,
+          "fallback_block": "minecraft:smooth_stone"
+        },
+        "palette": {
+          "source": "ObjToSchematic atlas with project entries for missing IDs",
+          "atlas_entries": [
+            "minecraft:bricks",
+            "minecraft:glass",
+            "minecraft:iron_block",
+            "minecraft:light_gray_concrete",
+            "minecraft:oak_planks",
+            "minecraft:polished_andesite",
+            "minecraft:smooth_stone",
+            "minecraft:stone_bricks",
+            "minecraft:white_concrete"
+          ],
+          "atlas_sha256": "e38b57a990b8256a2096d4b7214725656855fc380cf5f18285a01149d295ee6d",
+          "rgb": {
+            "minecraft:bricks": [
+              151,
+              98,
+              83
+            ],
+            "minecraft:glass": [
+              176,
+              214,
+              219
+            ],
+            "minecraft:iron_block": [
+              220,
+              220,
+              220
+            ],
+            "minecraft:light_gray_concrete": [
+              125,
+              125,
+              115
+            ],
+            "minecraft:oak_planks": [
+              162,
+              131,
+              79
+            ],
+            "minecraft:polished_andesite": [
+              132,
+              135,
+              134
+            ],
+            "minecraft:smooth_stone": [
+              159,
+              159,
+              159
+            ],
+            "minecraft:stone_bricks": [
+              122,
+              122,
+              122
+            ],
+            "minecraft:white_concrete": [
+              207,
+              213,
+              214
+            ]
+          },
+          "sha256": "01289e2fdf197f0637bf5fac263f52e33e5df6901e4d176090c139e0994e98af"
+        },
+        "converter_version": "047b2e6f3afa2bf7867ae13cb8ec8c8070a7498c21f9f984824154cb70315e83"
+      },
+      "status": "ready",
+      "requirements": [],
+      "run_id": "m22-1-v2-261212T011039Z-e476b0c7553f",
+      "run_name": "m22-1-v2",
+      "requested_repeats": 1,
+      "reference_images_consumed": true
+    },
+    "verified_same_config_fields": {
+      "policy_sha256": "575ebf9f6e774d139960f2c009cc5c29d245fd958b148a5ceab6f406174d611a",
+      "prompt_hashes": {
+        "critic.md": "2fa8b69acd191f456a4143ad2de0d15347140deffc3ae9d8471e9f590aaaf80f",
+        "perception.md": "39985c4d219ba5d879bad4727bddfc1160c3c0d1c2f0ba6d7da9681f263bb272",
+        "planning.md": "187a4c337b75d0c60276ced56ac814f19bfc5a836bb742b4cfa1bf783de614b3"
+      },
+      "reference_images": [
+        {
+          "path": "data/reconstruction/incoming/house-low-density/reference_images/publisher.webp",
+          "exists": true,
+          "sha256": "e48f76f58229982964de0627adb84985e93e61275c9725f4e2d6c50afbf68c34"
+        }
+      ],
+      "input_fingerprint": "82d06e14e71a2f8caf3a812cbd492babc8051ee3cf74a9a80ea4a70679c56a37",
+      "grounding_provider": "geometry"
+    }
+  }
+}

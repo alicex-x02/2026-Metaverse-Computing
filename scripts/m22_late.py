@@ -134,7 +134,7 @@ def seed_source(scene, evidence, parent):
                            colors={key: rgb[key] for key in opts['surface_materials']}, config=CONFIG)
 
 
-def live_client(shared, tokens):
+def live_client(shared, tokens, phase=M22_PHASE):
     profile, issue = model_settings(Path.cwd(), MethodConfig(method='llm', mode='live'), 'gpt_a')
     if issue or not profile or profile.model_id != LUNA:
         raise ValueError('M-22 late decisions require the verified Luna alias.')
@@ -142,7 +142,7 @@ def live_client(shared, tokens):
                                        'max_output_tokens': tokens, 'max_requests': 2})
     context = SimpleNamespace(model=profile.model_copy(update={'api_budget_usd': .03, 'max_output_tokens': tokens}),
                               root=Path.cwd(), live_opt_in=True, output_dir=shared,
-                              campaign_id=PILOT_CAMPAIGN, budget_phase=M22_PHASE)
+                              campaign_id=PILOT_CAMPAIGN, budget_phase=phase)
     decision = LiveDecision(context, policy, shared)
     decision.run_id = f'{shared.parent.name}-{shared.name}'
     return decision, profile
@@ -239,7 +239,7 @@ def verified_palette(shared):
     return load_json(shared/'resolved_palette_metadata.json'), client
 
 
-def run_v62(scene, evidence, sources, shared):
+def run_v62(scene, evidence, sources, shared, *, cached=None, phase=M22_PHASE, report=REPORT):
     parent = Path(sources['v6.1']['run'])
     frozen = frozen_material_agent_v62
     read_masks = canonicalization_agent_v61.read_masks
@@ -260,7 +260,6 @@ def run_v62(scene, evidence, sources, shared):
         raise ValueError('Frozen masks supply no verified editable cells for reviewed reference roles.')
     shared.mkdir(parents=True, exist_ok=False)
     started = perf_counter()
-    palette, client_jar = verified_palette(shared)
     historical = load_json(parent/'canonical_material_registry.json')['components']
     source = SimpleNamespace(root=parent, masks=masks, excluded=excluded, reference=Path(evidence['reference']),
         data=BlockData.load_npz(parent/'block_data.npz'), historical=historical, input_manifest=signed,
@@ -269,20 +268,48 @@ def run_v62(scene, evidence, sources, shared):
     opts = read_yaml(run_agent_v62.CONFIG)
     opts['groups'] = {key: [key] for key in masks}
     opts['group_families'] = {key: key.rsplit('_', 1)[-1] for key in masks}
-    refs = material_retrieval_v62.reference(source.reference, shared, {key: [polygons[key]] for key in masks}, descriptions)
-    tables = material_retrieval_v62.rankings(palette, refs, opts, historical, shared)
-    with ZipFile(client_jar) as archive:
-        material_retrieval_v62.swatch_assets(Assets(archive), palette, {row['block'] for table in tables.values()
-                                             for row in table['shortlist']}, shared/'swatches')
-    sheets = []
-    for group, table in tables.items():
-        sheet = shared/f'{group}_texture.png'
-        montage([(run_agent_v62.label(row), material_retrieval_v62.swatch(shared, row['block']))
-                 for row in table['shortlist']], sheet, 2, 380, 100)
-        sheets.append(sheet)
+    sheets = [shared/f'{group}_texture.png' for group in masks]
+    if cached is None:
+        palette, client_jar = verified_palette(shared)
+        refs = material_retrieval_v62.reference(source.reference, shared, {key: [polygons[key]] for key in masks}, descriptions)
+        tables = material_retrieval_v62.rankings(palette, refs, opts, historical, shared)
+        with ZipFile(client_jar) as archive:
+            material_retrieval_v62.swatch_assets(Assets(archive), palette, {row['block'] for table in tables.values()
+                                                 for row in table['shortlist']}, shared/'swatches')
+        for (group, table), sheet in zip(tables.items(), sheets, strict=True):
+            montage([(run_agent_v62.label(row), material_retrieval_v62.swatch(shared, row['block']))
+                     for row in table['shortlist']], sheet, 2, 380, 100)
+    else:
+        manifest = load_json(run_agent_v62.REPORT/'shared/source_palette_manifest.json')
+        if load_json(cached/'source_palette_manifest.json') != manifest or any(
+                sha256_file(cached/name) != digest for name, digest in manifest['artifact_hashes'].items()):
+            raise ValueError('Recovery requires the original verified Java 1.19.2 palette.')
+        appearance = load_json(cached/'reference_appearance.json')
+        refs = appearance['components']
+        palette = load_json(cached/'resolved_palette_metadata.json')
+        tables = load_json(cached/'candidate_rankings.json')
+        if (appearance['reference_sha256'] != sha256_file(source.reference)
+                or set(refs) != set(masks) or set(tables) != set(masks)
+                or load_json(cached/'application_scope.json')['groups'] != opts['groups']):
+            raise ValueError('Cached appearance and grouping differ from the sealed recovery inputs.')
+        for role in masks:
+            expected = material_retrieval_v62.retrieve(palette, refs, opts['group_families'][role], [role], opts, historical[role])
+            if tables[role] != expected:
+                raise ValueError(f'Cached candidate rankings no longer verify for {role}.')
+        for name in (*frozen.SHARED, *(sheet.name for sheet in sheets), *(Path(item['crop']).name for item in refs.values())):
+            copyfile(cached/name, shared/name)
+        original = SceneMaterialPlan.model_validate(load_json(cached/'live_responses/01_palette_selection.json'))
+        try:
+            choices = frozen.validate_plan(original, tables, historical, opts)
+        except ValueError as error:
+            write_json(shared/'archived_response_review.json', {'reusable': False, 'reason': str(error)})
+        else:
+            write_json(shared/'archived_response_review.json', {'reusable': True})
+            return frozen.run(source, 'full', choices, {'response': original.model_dump(), 'model': LUNA},
+                              opts, tables, shared, report, {'preparation_and_selection_seconds': perf_counter()-started})
     write_json(shared/'application_scope.json', {'editable_roles': list(masks),
                'deferred_roles': sorted(set(ROLES)-set(masks)), 'groups': opts['groups']})
-    decision, _ = live_client(shared, 4000)
+    decision, _ = live_client(shared, 4000, phase)
     prompt = ('Select one eligible Minecraft material per supplied group using the publisher photo, paired '
               'surface crops and top/north texture swatches. Compare CIEDE2000, texture and architectural suitability. '
               'Photograph lighting is uncontrolled. Keep different surfaces separate. Include each supplied group '
@@ -293,13 +320,13 @@ def run_v62(scene, evidence, sources, shared):
     reference = {role: {key: item[key] for key in ('trimmed_median_rgb', 'lab', 'texture_description', 'crop_confidence',
                                                   'luma_std')} for role, item in refs.items()}
     payload = {'historical': {role: historical[role] for role in masks}, 'reference': reference, 'shortlists': scores}
-    photos = [source.reference, *(Path(item['crop']) for item in refs.values()), *sheets]
+    photos = [source.reference, *(shared/Path(item['crop']).name for item in refs.values()), *sheets]
     schema = material_plan_schema(tables)
     response = decision.request('palette_selection', prompt+json.dumps(payload), schema, tuple(map(image_input, photos)))
     write_json(shared/'api_summary.json', decision.usage())
     choices = frozen.validate_plan(response, tables, historical, opts)
     return frozen.run(source, 'full', choices, {'response': response.model_dump(), 'model': LUNA},
-                      opts, tables, shared, REPORT, {'preparation_and_selection_seconds': perf_counter()-started})
+                      opts, tables, shared, report, {'preparation_and_selection_seconds': perf_counter()-started})
 
 
 def collect(scene):

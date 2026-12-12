@@ -1,0 +1,33 @@
+{
+  "first_pass": 43,
+  "final": 45,
+  "total": 45,
+  "held_out_paired": [
+    {
+      "scene": "spandet-kirke",
+      "baseline": 15.107612968720513,
+      "v6.2": 6.2533812304342415,
+      "roles": 3
+    },
+    {
+      "scene": "museum-school-house",
+      "baseline": 16.439590397209308,
+      "v6.2": 10.347841058774709,
+      "roles": 2
+    },
+    {
+      "scene": "house-low-density",
+      "baseline": 22.812977458870577,
+      "v6.2": 6.461429450415309,
+      "roles": 1
+    },
+    {
+      "scene": "exterior-capture-house",
+      "baseline": 26.74013431141385,
+      "v6.2": 4.048006560063125,
+      "roles": 1
+    }
+  ],
+  "mean_baseline": 20.275078784053562,
+  "mean_v62": 6.777664574921846
+}

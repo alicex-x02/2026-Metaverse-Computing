@@ -1,5 +1,7 @@
 # M-22 multi-building generalization
 
+[M-22.1 recovery snapshot](M22_1_FAILED_CONDITION_RECOVERY.md) records the final 45/45 validation after the original 43/45 first pass.
+
 The controlled matrix covers five architectural Gaussian scenes, nine historical methods, the archived 64-block CPU Baseline per scene, Luna, and the Geometry or Boxes branch appropriate to each version. Seem Kirke is the development scene. The four held-out scenes are Spandet Kirke, Museum School House, House Low Density, and Exterior Capture 001 House.
 
 [Agent evolution benchmark](M22_AGENT_EVOLUTION_BENCHMARK.md) · [Failure analysis](M22_GENERALIZATION_FAILURE_ANALYSIS.md) · [Publisher provenance and CC BY 4.0 terms](ARCHITECTURAL_3DGS_DATASET.md) · [Full image gallery](results/galleries/m22-generalization/README.md)

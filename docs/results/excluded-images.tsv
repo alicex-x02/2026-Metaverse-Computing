@@ -1,4 +1,7 @@
 source	experiment	scene	agent	model	resolution	category	status	reason	source_bytes	source_sha256	published	published_bytes	published_sha256	encoding
+outputs/reports/m22-1-recovery/spandet-kirke/v6.2/main_wall_texture.png							excluded	Contains extracted Minecraft game textures or directly composited copies of those assets.	72699					not published
+outputs/reports/m22-1-recovery/spandet-kirke/v6.2/raised_roof_texture.png							excluded	Contains extracted Minecraft game textures or directly composited copies of those assets.	91340					not published
+outputs/reports/m22-1-recovery/spandet-kirke/v6.2/raised_wall_texture.png							excluded	Contains extracted Minecraft game textures or directly composited copies of those assets.	74881					not published
 outputs/reports/m22-generalization/shared_late/exterior-capture-house/v6.1/cyan_terracotta_texture.png							excluded	Contains extracted Minecraft game textures or directly composited copies of those assets.	952					not published
 outputs/reports/m22-generalization/shared_late/exterior-capture-house/v6.1/deepslate_tiles_texture.png							excluded	Contains extracted Minecraft game textures or directly composited copies of those assets.	639					not published
 outputs/reports/m22-generalization/shared_late/exterior-capture-house/v6.1/gray_concrete_texture.png							excluded	Contains extracted Minecraft game textures or directly composited copies of those assets.	504					not published

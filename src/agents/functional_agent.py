@@ -36,7 +36,13 @@ from src.agents.semantic_editing import (
     validate_observation_evidence,
 )
 from src.experiments.artifacts import write_json
-from src.experiments.budget import M16_PHASES, M22_PHASE, MODELS, BudgetLedger
+from src.experiments.budget import (
+    M16_PHASES,
+    M22_PHASE,
+    M22_RECOVERY,
+    MODELS,
+    BudgetLedger,
+)
 from src.experiments.registry import read_yaml
 from src.experiments.schemas import ExperimentResult, MethodContext
 from src.geometry.block_observation import BlockGeometry, bounding_box
@@ -143,11 +149,12 @@ class LiveDecision:
         return [json.loads(line) for line in self.log.read_text(encoding="utf-8").splitlines()] if self.log.is_file() else []
 
     def request(self, phase: str, prompt: str, schema, images: tuple[str, ...]):
+        max_tokens = min(5600, self.profile.max_output_tokens) if self.phase == M22_RECOVERY and phase == "perception" else self.max_tokens
         budget = GenerationBudget(self.policy.max_input_tokens, self.profile.api_budget_usd - self.reserved)
         measured_reservation = self.phase in M16_PHASES
         count_rate = max(self.price.input, self.price.cache_write)
         reserve = (1.1 * budget.max_input_tokens * count_rate / 1_000_000 if measured_reservation else
-                   budget.estimate(self.price, budget.max_input_tokens, self.max_tokens))
+                   budget.estimate(self.price, budget.max_input_tokens, max_tokens))
         if 2 * (len(self.calls) + 1) > self.policy.max_requests or self.reserved + reserve > self.profile.api_budget_usd:
             raise ValueError("API request or estimated cost ceiling reached before sending.")
         token = self.ledger.reserve(amount=reserve, phase=self.phase, operation=phase,
@@ -167,7 +174,7 @@ class LiveDecision:
 
         try:
             value = self.client.generate("functional_editing", prompt, schema=schema, image_urls=images,
-                                         max_output_tokens=self.max_tokens, budget=budget, image_detail="low",
+                                         max_output_tokens=max_tokens, budget=budget, image_detail="low",
                                          **({"reserve_generation": reserve_generation} if measured_reservation else {}))
         except Exception as error:  # noqa: BLE001 - Keep SDK bodies and image payloads out of logs.
             if measured_reservation and isinstance(error, ValueError) and "budget" in str(error).lower():
@@ -179,7 +186,7 @@ class LiveDecision:
             observed = next((r["estimated_cost_usd"] for r in rows if r["endpoint"] == "responses"), None)
             counted = next((r["input_tokens"] for r in rows if r["endpoint"] == "responses.input_tokens.count"), None)
             count_only = (measured_reservation and all(row["endpoint"] != "responses" for row in rows)
-                          or self.phase == M22_PHASE and len(rows) == 1
+                          or self.phase in {M22_PHASE, M22_RECOVERY} and len(rows) == 1
                           and rows[0]["endpoint"] == "responses.input_tokens.count"
                           and rows[0]["status"] == "budget_exceeded")
             actual = None
@@ -300,7 +307,7 @@ class FunctionalAgent:
         for step in steps:
             if step.stage != stage:
                 continue
-            if self.context.budget_phase == M22_PHASE and step.command.tool in {
+            if self.context.budget_phase in {M22_PHASE, M22_RECOVERY} and step.command.tool in {
                     'place_door', 'remove_door', 'place_window', 'replace_window_with_panes', 'place_stairs',
                     'refine_staircase', 'place_slab', 'place_railing', 'hollow_interior', 'ensure_walkable_floor', 'carve_region'}:
                 self.attempts.append({'state': 'rejected', 'reason_code': 'm22_functional_exclusion',
