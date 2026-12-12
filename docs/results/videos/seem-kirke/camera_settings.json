@@ -1,253 +1,251 @@
 {
-    "minecraft":  "Java 1.19.2",
-    "source_world":  "Reality2Craft Experimen",
-    "source_snapshot":  "Byte-verified copy used for filming",
-    "original_world_files_verified":  70,
-    "width":  1920,
-    "height":  1080,
-    "fps":  30,
-    "duration_seconds":  12,
-    "codec":  "H.264",
-    "audio_tracks":  0,
-    "orbit":  "Clockwise on a north-up map, one full turn with 1 degree between output frames",
-    "horizontal_radius_blocks":  88,
-    "camera_height_above_base_blocks":  79,
-    "look_target_above_base_blocks":  27,
-    "world_camera_y":  19,
-    "world_target_y":  -33,
-    "vertical_fov_degrees":  70,
-    "pitch_down_degrees":  30.58,
-    "starting_yaw_degrees":  -45,
-    "starting_azimuth":  "northwest of each building, -135 degrees in XZ",
-    "source_frame":  "1920x1080 native game framebuffer",
-    "captures":  {
-                     "value":  [
-                                   {
-                                       "version":  "baseline",
-                                       "exhibit":  "baseline",
-                                       "origin":  [
-                                                      0,
-                                                      -60,
-                                                      0
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_baseline.mp4",
-                                       "thumbnail":  "seem_kirke_baseline.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  18097335,
-                                       "sha256":  "9e1619f1f2d489cc4723ae82b0eaa3da54fb12abb7c449b512897985f47e19fb",
-                                       "thumbnail_sha256":  "efea4102c4de39f0acb8642d855fc6ee6407436c7c6b3be37ab0f2f89f469aeb"
-                                   },
-                                   {
-                                       "version":  "v1",
-                                       "exhibit":  "baseline",
-                                       "origin":  [
-                                                      0,
-                                                      -60,
-                                                      0
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v1.mp4",
-                                       "thumbnail":  "seem_kirke_v1.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  18112747,
-                                       "sha256":  "0bbee42a292c5f7ebf066254e3cdf5df515f17d03f489e24f30b67e025504bdc",
-                                       "thumbnail_sha256":  "5c87726578f8fb7b076a0c244d96b71223dcdf20d99e523aeba01e6a491d0ba2"
-                                   },
-                                   {
-                                       "version":  "v2",
-                                       "exhibit":  "v2",
-                                       "origin":  [
-                                                      906,
-                                                      -60,
-                                                      0
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v2.mp4",
-                                       "thumbnail":  "seem_kirke_v2.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  17257814,
-                                       "sha256":  "1cc37fe4b03a7479f9df8b186678afef07c0662c40daf1488ef5019699b638a2",
-                                       "thumbnail_sha256":  "e790c0af123ccf95f391c8b61468234aa2ba5ebd013f50c4e0f7ae1cc68da7c6"
-                                   },
-                                   {
-                                       "version":  "v3",
-                                       "exhibit":  "v3-geometry",
-                                       "origin":  [
-                                                      110,
-                                                      -60,
-                                                      0
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v3.mp4",
-                                       "thumbnail":  "seem_kirke_v3.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  16564590,
-                                       "sha256":  "ea9149ec4f2f7f27ea839b093c5769261a549d06f1d6598b1f83b2728673add5",
-                                       "thumbnail_sha256":  "d1fb15f367d725c60e0ecb4fb7d112b013cc493c538ad2a626eec715e245d34c"
-                                   },
-                                   {
-                                       "version":  "v4",
-                                       "exhibit":  "v4",
-                                       "origin":  [
-                                                      1022,
-                                                      -60,
-                                                      0
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v4.mp4",
-                                       "thumbnail":  "seem_kirke_v4.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  15929210,
-                                       "sha256":  "88b834b3d9b91cf72b6a561ce2a60a5d5af9e07284bccf8f949d15458c532694",
-                                       "thumbnail_sha256":  "50f9594f8e5d5cfc52b4e01266f3ee62a1d7188a9f730f72238aff9dbfd586b7"
-                                   },
-                                   {
-                                       "version":  "v5",
-                                       "exhibit":  "v5-luna",
-                                       "origin":  [
-                                                      0,
-                                                      -60,
-                                                      90
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v5.mp4",
-                                       "thumbnail":  "seem_kirke_v5.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  17755868,
-                                       "sha256":  "5665ae549ed573868fb7b5b00fccce1647932205f019406193fce9d6ab7f9abe",
-                                       "thumbnail_sha256":  "502227150b2ca0b50e5ba6dc86e6e25ff10d6d7029714b2daa169a03e946ae2e"
-                                   },
-                                   {
-                                       "version":  "v6",
-                                       "exhibit":  "v6-boxes",
-                                       "origin":  [
-                                                      110,
-                                                      -60,
-                                                      90
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v6.mp4",
-                                       "thumbnail":  "seem_kirke_v6.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  16618531,
-                                       "sha256":  "79db38eba6aeb55c214c29101b742ed73b17f2b4a619c8371c3da9b8b77c4a37",
-                                       "thumbnail_sha256":  "aff8460ceab3cd51acd452bc278843b491be8181f3b7c3dc6cbcbf7369d0fe18"
-                                   },
-                                   {
-                                       "version":  "v6.1",
-                                       "exhibit":  "v61-full",
-                                       "origin":  [
-                                                      0,
-                                                      -60,
-                                                      180
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v6_1.mp4",
-                                       "thumbnail":  "seem_kirke_v6_1.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  15906034,
-                                       "sha256":  "a6e4891b54b6aa5b2fa1c0d746bc54be9a58d5125d7ebed7923f16c7450b2119",
-                                       "thumbnail_sha256":  "b0d5a93c5f160c12f9a7705f6f10306e15b7a99fd3eb8313ef9a75b788684363"
-                                   },
-                                   {
-                                       "version":  "v6.2",
-                                       "exhibit":  "v62-full",
-                                       "origin":  [
-                                                      110,
-                                                      -60,
-                                                      180
-                                                  ],
-                                       "size":  [
-                                                    64,
-                                                    58,
-                                                    26
-                                                ],
-                                       "blocks":  7972,
-                                       "filename":  "seem_kirke_v6_2.mp4",
-                                       "thumbnail":  "seem_kirke_v6_2.png",
-                                       "width":  1920,
-                                       "height":  1080,
-                                       "fps":  30,
-                                       "duration_seconds":  12,
-                                       "decoded_frames":  360,
-                                       "bytes":  15399281,
-                                       "sha256":  "0f501c9b97fa0f4f9444ba0839a991958161e37510ed03cbdaba4d862c9874bc",
-                                       "thumbnail_sha256":  "e99849a423cf2cc649c585eb23a5e269685c6784fa2582fa956eca32c1c0e76e"
-                                   }
-                               ],
-                     "Count":  9
-                 }
+  "minecraft": "Java 1.19.2",
+  "source_world": "Reality2Craft Experimen",
+  "source_snapshot": "Separate copy used for filming. Original save files verified before and after.",
+  "original_world_files_verified": 70,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_seconds": 12,
+  "codec": "H.264",
+  "audio_tracks": 0,
+  "orbit": "Clockwise on a north-up map, one full turn with 1 degree between output frames",
+  "horizontal_radius_blocks": 88,
+  "camera_height_above_base_blocks": 79,
+  "look_target_above_base_blocks": 27,
+  "world_camera_y": 19,
+  "world_target_y": -33,
+  "vertical_fov_degrees": 70,
+  "pitch_down_degrees": 30.58,
+  "starting_yaw_degrees": -45,
+  "starting_azimuth": "northwest of each building, -135 degrees in XZ",
+  "source_frame": "1920x1080 native game framebuffer",
+  "captures": [
+    {
+      "version": "baseline",
+      "exhibit": "baseline",
+      "origin": [
+        0,
+        -60,
+        0
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_baseline.mp4",
+      "thumbnail": "seem_kirke_baseline.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 18097335,
+      "sha256": "9e1619f1f2d489cc4723ae82b0eaa3da54fb12abb7c449b512897985f47e19fb",
+      "thumbnail_sha256": "efea4102c4de39f0acb8642d855fc6ee6407436c7c6b3be37ab0f2f89f469aeb"
+    },
+    {
+      "version": "v1",
+      "exhibit": "baseline",
+      "origin": [
+        0,
+        -60,
+        0
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v1.mp4",
+      "thumbnail": "seem_kirke_v1.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 18112747,
+      "sha256": "0bbee42a292c5f7ebf066254e3cdf5df515f17d03f489e24f30b67e025504bdc",
+      "thumbnail_sha256": "5c87726578f8fb7b076a0c244d96b71223dcdf20d99e523aeba01e6a491d0ba2"
+    },
+    {
+      "version": "v2",
+      "exhibit": "v2",
+      "origin": [
+        906,
+        -60,
+        0
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v2.mp4",
+      "thumbnail": "seem_kirke_v2.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 17257814,
+      "sha256": "1cc37fe4b03a7479f9df8b186678afef07c0662c40daf1488ef5019699b638a2",
+      "thumbnail_sha256": "e790c0af123ccf95f391c8b61468234aa2ba5ebd013f50c4e0f7ae1cc68da7c6"
+    },
+    {
+      "version": "v3",
+      "exhibit": "v3-geometry",
+      "origin": [
+        110,
+        -60,
+        0
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v3.mp4",
+      "thumbnail": "seem_kirke_v3.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 16564590,
+      "sha256": "ea9149ec4f2f7f27ea839b093c5769261a549d06f1d6598b1f83b2728673add5",
+      "thumbnail_sha256": "d1fb15f367d725c60e0ecb4fb7d112b013cc493c538ad2a626eec715e245d34c"
+    },
+    {
+      "version": "v4",
+      "exhibit": "v4",
+      "origin": [
+        1022,
+        -60,
+        0
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v4.mp4",
+      "thumbnail": "seem_kirke_v4.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 15929210,
+      "sha256": "88b834b3d9b91cf72b6a561ce2a60a5d5af9e07284bccf8f949d15458c532694",
+      "thumbnail_sha256": "50f9594f8e5d5cfc52b4e01266f3ee62a1d7188a9f730f72238aff9dbfd586b7"
+    },
+    {
+      "version": "v5",
+      "exhibit": "v5-luna",
+      "origin": [
+        0,
+        -60,
+        90
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v5.mp4",
+      "thumbnail": "seem_kirke_v5.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 17755868,
+      "sha256": "5665ae549ed573868fb7b5b00fccce1647932205f019406193fce9d6ab7f9abe",
+      "thumbnail_sha256": "502227150b2ca0b50e5ba6dc86e6e25ff10d6d7029714b2daa169a03e946ae2e"
+    },
+    {
+      "version": "v6",
+      "exhibit": "v6-boxes",
+      "origin": [
+        110,
+        -60,
+        90
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v6.mp4",
+      "thumbnail": "seem_kirke_v6.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 16618531,
+      "sha256": "79db38eba6aeb55c214c29101b742ed73b17f2b4a619c8371c3da9b8b77c4a37",
+      "thumbnail_sha256": "aff8460ceab3cd51acd452bc278843b491be8181f3b7c3dc6cbcbf7369d0fe18"
+    },
+    {
+      "version": "v6.1",
+      "exhibit": "v61-full",
+      "origin": [
+        0,
+        -60,
+        180
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v6_1.mp4",
+      "thumbnail": "seem_kirke_v6_1.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 15906034,
+      "sha256": "a6e4891b54b6aa5b2fa1c0d746bc54be9a58d5125d7ebed7923f16c7450b2119",
+      "thumbnail_sha256": "b0d5a93c5f160c12f9a7705f6f10306e15b7a99fd3eb8313ef9a75b788684363"
+    },
+    {
+      "version": "v6.2",
+      "exhibit": "v62-full",
+      "origin": [
+        110,
+        -60,
+        180
+      ],
+      "size": [
+        64,
+        58,
+        26
+      ],
+      "blocks": 7972,
+      "filename": "seem_kirke_v6_2.mp4",
+      "thumbnail": "seem_kirke_v6_2.png",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_seconds": 12,
+      "decoded_frames": 360,
+      "bytes": 15399281,
+      "sha256": "0f501c9b97fa0f4f9444ba0839a991958161e37510ed03cbdaba4d862c9874bc",
+      "thumbnail_sha256": "e99849a423cf2cc649c585eb23a5e269685c6784fa2582fa956eca32c1c0e76e"
+    }
+  ],
+  "capture_note": "V3 was retaken after preloading the surrounding chunks; only the complete pass is included."
 }

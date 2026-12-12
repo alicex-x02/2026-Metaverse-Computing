@@ -6,6 +6,8 @@ The camera starts northwest of each exhibit at the same 3/4 angle, then makes on
 
 Baseline and V1 share the same existing exhibit because their block states match. They were recorded in separate passes. The recordings used a separate copy of the exhibition save. The original save files passed a before-and-after SHA-256 comparison.
 
+The V3 capture was restarted after preloading the surrounding chunks.
+
 | Condition | Existing exhibit origin (XYZ) | Original MP4 | First frame | Size |
 | --- | --- | --- | --- | ---: |
 | BASELINE | 0, -60, 0 | [seem_kirke_baseline.mp4](seem_kirke_baseline.mp4) | [PNG](seem_kirke_baseline.png) | 17.3 MiB |
